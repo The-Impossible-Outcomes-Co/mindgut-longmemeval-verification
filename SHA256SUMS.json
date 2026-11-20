@@ -1,0 +1,20 @@
+{
+  "files": {
+    "MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf": "cc699f3284edfdc5ec978b84c6f597be054f3866fce224a77078561dec172b36",
+    "README.md": "3e60ca8b0ac7e7e54642bba22b97ddc68b02418b660920dbb4e206a405250cc9",
+    "WHITEPAPER.md": "ee34cbbdd8b334b33190ed93dabb190326faffb89f5941b0982615725ed74ce8",
+    "arena.html": "631d25ca94b2f5b979a67c6b2551afb678e1682c9e663ee8cbb847a16f7162b5",
+    "harness/evaluate_qa_and_judge.py": "8b6d0a77fd8d8810d3c85eba868318a29ef2f82ca6054c3f9e8cc519d4abc5ed",
+    "live_arena.py": "cd2cdd64df6e99ea69262970ff8a788bcc02a2d168c560299ff6c7db0fc854dd",
+    "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": "c54fb4b95176c2436fc6ddebf1d14b40e26283bfa271bf4e27c571812b0da710",
+    "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": "c86417a440f6ec4be3590b3ec1c9531c6d76b67d2d7e32725cbabf268a7472a6",
+    "predictions/lme_s_claude-sonnet-4-6_predictions.jsonl": "ff5b7dfa562738591327e8703c831617cd802841c683b7bff7c1e2f8cd0bd4d4",
+    "predictions/lme_s_gemini-4-argon_predictions.jsonl": "1efc164ed36279d64e584a000be30a854f40a36d11782dc0f0af961b5570eb94",
+    "predictions/lme_s_gemini-4-hydrogen_predictions.jsonl": "66d1584eba4e2fdb6014406f863206a293d3309df1c66b805853c7e5d1880384",
+    "predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl": "9268bc98b7ecdf5b786c084ac4b3238db30c22ce668dcc7cb47d42c2f540a6b0",
+    "reference/official_ground_truth.json.gz": "52564546590c56aa158d073c63e600c877da85166bd3bf945c3f87c93d162034",
+    "retrieval/lme_m_retrieval.json": "091fc45ed02a9ba2dbccd54d9eb73326a816b8644cc2e51cabe6d5277436db10",
+    "retrieval/lme_s_retrieval.json": "5b96a4652343f8c5a0876dfbbaeb1988a85b1670bfb3f20c97d613ab33c29539",
+    "verify_longmemeval.py": "f0823982741d02c124e8a42950907f55f96c9dabc212ffdd70f1cb7ba9428651"
+  }
+}

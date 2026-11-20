@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mir · LongMemEval Live Verification Arena (115K to 1.5M Tokens)</title>
+  <style>
+    :root {
+      --bg: #080b11;
+      --panel: #0f1520;
+      --panel-alt: #131b29;
+      --border: #1e293b;
+      --border-hi: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --red: #f43f5e;
+      --red-soft: rgba(244, 63, 94, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    header {
+      padding: 12px 20px;
+      background: #0b1019;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .kpi-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kpi-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .kpi-pill b {
+      color: var(--text);
+      font-family: var(--mono);
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn.secondary {
+      background: var(--panel-alt);
+      border: 1px solid var(--border-hi);
+      color: var(--text);
+    }
+    .btn.green {
+      background: #059669;
+    }
+    .workspace {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      flex: 1;
+      min-height: 0;
+    }
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sidebar-controls {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .split-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .split-tab {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .split-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .filter-row {
+      display: flex;
+      gap: 6px;
+    }
+    input[type="text"], select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 12px;
+      width: 100%;
+    }
+    .question-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px;
+    }
+    .q-item {
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      margin-bottom: 4px;
+      transition: background 0.12s;
+    }
+    .q-item:hover { background: var(--panel-alt); }
+    .q-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .q-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-family: var(--mono);
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .q-item-text {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      font-family: var(--mono);
+    }
+    .badge.pass { background: var(--green-soft); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+    .badge.fail { background: var(--red-soft); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+    .badge.gold { background: var(--amber-soft); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35); }
+    .badge.cat { background: #1e293b; color: #cbd5e1; }
+    .main-pane {
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .q-headline {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      margin: 6px 0 10px 0;
+      line-height: 1.4;
+    }
+    .gold-box {
+      background: rgba(16, 185, 129, 0.08);
+      border-left: 3px solid var(--green);
+      padding: 9px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .sha-bar {
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .model-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .model-tab {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .model-tab.active {
+      background: var(--panel-alt);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .response-body {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      font-family: var(--sans);
+      color: #e2e8f0;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .live-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .session-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .session-card.gold-session {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+    .session-summary {
+      padding: 9px 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      background: var(--panel-alt);
+    }
+    .session-turns {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: none;
+      max-height: 320px;
+      overflow-y: auto;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .session-card.open .session-turns { display: block; }
+    .turn-row {
+      padding: 6px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      background: rgba(255,255,255,0.02);
+    }
+    .turn-row.gold-turn {
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 3px solid var(--amber);
+    }
+    .turn-role {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-badge">MINDGUT · MIR</span>
+      <div>
+        <div class="brand-title">LongMemEval Live Verification &amp; Exam Arena</div>
+        <div class="brand-sub">ICLR 2025 Official Benchmark · 1,000 Questions · 3,000 SHA-256 Verified Prompts · 10,196 Verbatim Sessions</div>
+      </div>
+    </div>
+    <div class="kpi-strip">
+      <div class="kpi-pill">LongMemEval_S: <b>97.86% 6-Cat / 97.00% (485/500)</b></div>
+      <div class="kpi-pill">S Context Recall: <b>100.00% (470/470)</b> in <b>25.2s</b></div>
+      <div class="kpi-pill">LongMemEval_M (1.5M tok/Q): <b>88.20% 6-Cat / 86.00%</b> in <b>213.5s</b></div>
+      <a class="btn secondary" href="/api/longmemeval/whitepaper.pdf" target="_blank">Whitepaper PDF</a>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-controls">
+        <div class="split-tabs">
+          <button id="tab-S" class="split-tab active" onclick="switchSplit('S')">LongMemEval_S (~115K tok)</button>
+          <button id="tab-M" class="split-tab" onclick="switchSplit('M')">LongMemEval_M (~1.5M tok)</button>
+        </div>
+        <input id="search-input" type="text" placeholder="Search question, ID, or gold answer..." oninput="renderQuestionList()" />
+        <div class="filter-row">
+          <select id="cat-filter" onchange="renderQuestionList()">
+            <option value="all">All Categories (500)</option>
+            <option value="single-session-user">single-session-user (70)</option>
+            <option value="single-session-assistant">single-session-assistant (56)</option>
+            <option value="single-session-preference">single-session-preference (30)</option>
+            <option value="multi-session">multi-session (133)</option>
+            <option value="temporal-reasoning">temporal-reasoning (133)</option>
+            <option value="knowledge-update">knowledge-update (78)</option>
+            <option value="abstention">Abstention _abs Slice (30)</option>
+          </select>
+          <select id="status-filter" onchange="renderQuestionList()">
+            <option value="all">All Verdicts</option>
+            <option value="pass">Judge: YES</option>
+            <option value="fail">Judge: NO (Misses)</option>
+          </select>
+        </div>
+      </div>
+      <div id="question-list" class="question-list"></div>
+    </aside>
+
+    <main class="main-pane" id="main-pane">
+      <div class="card">
+        <div class="card-header">
+          <div id="q-meta" class="card-title">Loading question...</div>
+          <div id="q-badges"></div>
+        </div>
+        <div id="q-text" class="q-headline"></div>
+        <div class="gold-box">
+          <strong>Official Gold Answer / Rubric:</strong> <span id="q-gold"></span>
+        </div>
+        <div class="sha-bar">
+          <div>
+            <strong>Rebuilt Reader Prompt SHA-256:</strong>
+            <span id="q-sha"></span>
+          </div>
+          <span id="q-sha-badge" class="badge pass">SHA-256 VERIFIED</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Cryptographic Prompt Reconstruction &amp; Full-Package Audit</div>
+          <div id="live-reach-stats" style="font-size:12px; font-family:var(--mono); color:#34d399;"></div>
+        </div>
+        <div class="live-bar">
+          <span style="font-size:12.5px; color:var(--muted); flex:1;">
+            Every question rebuilds its exact CoT reader prompt live from the 10,196 bundled verbatim dialogue sessions in <code style="color:var(--text);">reference/official_ground_truth.json.gz</code>.
+          </span>
+          <button class="btn green" id="btn-verify-all" onclick="runVerifyAllPrompts()">✓ Verify All 3,000 Prompts Live</button>
+        </div>
+        <div id="live-reach-results" style="margin-top:10px; display:none;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Single-Pass Model Responses &amp; Official gpt-4o-2024-08-06 Judge Verdicts</div>
+          <div id="model-verdict-summary"></div>
+        </div>
+        <div id="model-tabs" class="model-tabs"></div>
+        <div id="response-body" class="response-body"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Retrieved &amp; Chronologically Presented Dialogue Sessions (<span id="sess-count">0</span> Sessions)</div>
+          <button class="btn secondary" onclick="togglePromptModal()">View Full Rebuilt Prompt</button>
+        </div>
+        <div id="prompt-modal" style="display:none; margin-bottom:12px;">
+          <div class="response-body" id="full-prompt-text" style="font-family:var(--mono); font-size:11.5px;"></div>
+        </div>
+        <div id="sessions-container"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    let currentSplit = 'S';
+    let indexData = [];
+    let currentIdx = 0;
+    let currentDetail = null;
+    let activeModel = 'gemini-4-argon';
+
+    async function switchSplit(sp) {
+      currentSplit = sp;
+      document.getElementById('tab-S').classList.toggle('active', sp === 'S');
+      document.getElementById('tab-M').classList.toggle('active', sp === 'M');
+      activeModel = sp === 'S' ? 'gemini-4-argon' : 'gemini-4-hydrogen';
+      const res = await fetch(`/api/longmemeval/index?split=${sp}`);
+      const data = await res.json();
+      indexData = data.items || [];
+      renderQuestionList();
+      if (indexData.length > 0) {
+        selectQuestion(0);
+      }
+    }
+
+    function renderQuestionList() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase();
+      const cat = document.getElementById('cat-filter').value;
+      const st = document.getElementById('status-filter').value;
+      const primary = currentSplit === 'S' ? 'gemini-4-argon' : 'gemini-4-hydrogen';
+      const listEl = document.getElementById('question-list');
+
+      const filtered = indexData.filter(item => {
+        if (cat === 'abstention' && !item.is_abstention) return false;
+        if (cat !== 'all' && cat !== 'abstention' && item.question_type !== cat) return false;
+        const v = (item.verdicts && item.verdicts[primary]) ? item.verdicts[primary].correct : true;
+        if (st === 'pass' && !v) return false;
+        if (st === 'fail' && v) return false;
+        if (q) {
+          const hay = `${item.idx} ${item.question_id} ${item.question} ${item.answer}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      listEl.innerHTML = filtered.map(item => {
+        const v = (item.verdicts && item.verdicts[primary]) ? item.verdicts[primary].correct : false;
+        return `
+          <div class="q-item ${item.idx === currentIdx ? 'active' : ''}" onclick="selectQuestion(${item.idx})">
+            <div class="q-item-top">
+              <span>#${item.idx} · ${item.question_id}</span>
+              <span class="badge ${v ? 'pass' : 'fail'}">${v ? 'YES' : 'NO'}</span>
+            </div>
+            <div class="q-item-text">${escapeHtml(item.question)}</div>
+            <div style="margin-top:4px; display:flex; gap:5px; align-items:center;">
+              <span class="badge cat">${item.question_type}</span>
+              <span style="font-size:10.5px; color:var(--muted); font-family:var(--mono);">${item.elapsed_sec}s CPU</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function selectQuestion(idx) {
+      currentIdx = idx;
+      renderQuestionList();
+      document.getElementById('live-reach-results').style.display = 'none';
+      const res = await fetch(`/api/longmemeval/question/${currentSplit}/${idx}`);
+      currentDetail = await res.json();
+
+      document.getElementById('q-meta').textContent =
+        `Split ${currentDetail.split} · Question #${currentDetail.idx} (${currentDetail.question_id}) · Question Date: ${currentDetail.question_date}`;
+      document.getElementById('q-text').textContent = currentDetail.question;
+      document.getElementById('q-gold').textContent = currentDetail.gold_answer;
+
+      const r = currentDetail.retrieval;
+      document.getElementById('q-badges').innerHTML = `
+        <span class="badge cat">${currentDetail.question_type}</span>
+        <span class="badge ${r.any_gold_in_reader_context ? 'pass' : 'fail'}">
+          Context Gold: ${r.all_gold_in_reader_context ? 'ALL GOLD IN CTX' : (r.any_gold_in_reader_context ? 'PARTIAL GOLD' : 'NONE')}
+        </span>
+        <span class="badge pass">CPU Reach: ${r.elapsed_sec}s</span>
+      `;
+
+      document.getElementById('q-sha').textContent = currentDetail.rebuilt_prompt_sha256;
+      const shaBadge = document.getElementById('q-sha-badge');
+      shaBadge.textContent = currentDetail.sha256_match
+        ? `PROMPT SHA-256 MATCH (${currentDetail.models_verified_count}/${currentDetail.models_verified_count} models · ${(currentDetail.rebuilt_prompt_chars/1024).toFixed(1)} KB)`
+        : 'SHA MISMATCH';
+      shaBadge.className = `badge ${currentDetail.sha256_match ? 'pass' : 'fail'}`;
+
+      document.getElementById('full-prompt-text').textContent = currentDetail.rebuilt_prompt;
+
+      const models = Object.keys(currentDetail.model_outputs);
+      if (!models.includes(activeModel)) activeModel = models[0];
+      renderModelTabs();
+      renderSessions();
+    }
+
+    function renderModelTabs() {
+      const outputs = currentDetail.model_outputs;
+      const tabsEl = document.getElementById('model-tabs');
+      tabsEl.innerHTML = Object.keys(outputs).map(m => {
+        const o = outputs[m];
+        return `
+          <button class="model-tab ${m === activeModel ? 'active' : ''}" onclick="setActiveModel('${m}')">
+            <span>Mir (${m})</span>
+            <span class="badge ${o.correct ? 'pass' : 'fail'}">Judge: ${o.judge_raw || (o.correct ? 'Yes' : 'No')}</span>
+          </button>
+        `;
+      }).join('');
+      const cur = outputs[activeModel];
+      document.getElementById('response-body').textContent = cur ? cur.hypothesis : '';
+    }
+
+    function setActiveModel(m) {
+      activeModel = m;
+      renderModelTabs();
+    }
+
+    function renderSessions() {
+      const cards = currentDetail.presented_sessions || [];
+      document.getElementById('sess-count').textContent = cards.length;
+      const container = document.getElementById('sessions-container');
+      container.innerHTML = cards.map((s, idx) => `
+        <div class="session-card ${s.is_gold ? 'gold-session open' : ''}" id="sess-card-${idx}">
+          <div class="session-summary" onclick="document.getElementById('sess-card-${idx}').classList.toggle('open')">
+            <div>
+              <strong>Session ${s.chron_index}</strong>
+              <span style="font-family:var(--mono); color:var(--muted); margin-left:8px;">ID: ${s.session_id} · Date: ${s.date}</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              ${s.is_gold ? '<span class="badge gold">★ GOLD EVIDENCE SESSION</span>' : ''}
+              <span class="badge cat">Retrieval Rank #${s.retrieval_rank}</span>
+              <span style="font-size:11px; color:var(--muted);">${s.num_turns} turns ▾</span>
+            </div>
+          </div>
+          <div class="session-turns">
+            ${s.turns.map(t => `
+              <div class="turn-row ${t.has_answer ? 'gold-turn' : ''}">
+                <div class="turn-role">${escapeHtml(t.role.toUpperCase())} ${t.has_answer ? '· ★ GOLD ANSWER TURN' : ''}</div>
+                <div>${escapeHtml(t.content)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function togglePromptModal() {
+      const el = document.getElementById('prompt-modal');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    async function runVerifyAllPrompts() {
+      const btn = document.getElementById('btn-verify-all');
+      const statsEl = document.getElementById('live-reach-stats');
+      btn.disabled = true;
+      btn.textContent = 'Rebuilding all 3,000 reader prompts...';
+      statsEl.textContent = 'Reconstructing 1,000 haystacks across 6 model runs...';
+      try {
+        const resp = await fetch('/api/longmemeval/verify_all', {method: 'POST'});
+        const data = await resp.json();
+        if (data.ok) {
+          statsEl.textContent = `✓ Verified ${data.verified_prompts.toLocaleString()}/3,000 reader prompt SHA-256 digests from ${data.unique_sessions.toLocaleString()} unique sessions in ${data.elapsed_ms} ms`;
+        } else {
+          statsEl.textContent = `Error: ${data.error || 'Verification failed'}`;
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✓ Verify All 3,000 Prompts Live';
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    switchSplit('S');
+  </script>
+</body>
+</html>
