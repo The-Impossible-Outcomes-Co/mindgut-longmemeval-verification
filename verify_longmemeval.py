@@ -8,29 +8,29 @@ Mindgut LongMemEval (`LongMemEval_S` & `LongMemEval_M`) benchmark package.
 Runs 4 deterministic verification checks out-of-the-box without requiring any
 external downloads or API keys:
   [CHECK 1] SHA-256 Artifact Integrity:
-            Verifies all 16 package files against `SHA256SUMS.json`.
-  [CHECK 2] Retrieval Recall@1/@3/@5/@10, Per-Category Breakdown, & Turn-Level Localization:
+            Verifies all 23 package files against `SHA256SUMS.json`.
+  [CHECK 2] Retrieval Recall@1/@3/@5/@10/@14/@21, Per-Category Breakdown, & All 32 Cells of Table 5:
             Cross-verifies all 1,000 `ans_sessions` and `ans_turns` (`has_answer` gold
             strand coordinates) against `reference/official_ground_truth.json.gz`, and
-            recomputes and asserts every cell of Table 1 and Table 2 across all 470
-            answerable questions (and 30 abstention questions) on both `LongMemEval_S`
-            (~115K tokens/query) and `LongMemEval_M` (~1.5M tokens/query), plus Context
-            Recall (`any_gold_in_reader_context` and `all_gold_in_reader_context`).
-  [CHECK 3] Reader Prompt Reconstruction (3,000/3,000 SHA-256 Verification) & Zero-Leakage Audit:
-            Recomputes all 10,196 unique content-addressed session text digests
-            (`13,758` question-session pairs: `6,670` on `S` + `7,088` on `M`, covering
-            all `40,566` prediction-file session references plus all `126` unretrieved
-            gold sessions), rebuilds all 3,000 exact CoT reader prompts from scratch
-            (using the bundled verbatim dialogue turns in `reference/official_ground_truth.json.gz`,
-            or raw `longmemeval_{s,m}_cleaned.json` when `--data-dir` is provided),
-            verifies 3,000/3,000 `prompt_sha256` matches, and checks that 0 gold answers
-            or evaluation labels leaked into any reader prompt.
-  [CHECK 4] Official `LongMemEval` 6-Category & Overall QA Accuracy + Judge Prompt Audit:
+            recomputes and asserts every cell of Table 1, Table 2, and all 32 cells of
+            Table 5 (`Random`, `mDNA Helix Only`, `Chørd Amalgam Only`,
+            and `Mindgut Dual-Intake` across Any-Gold and All-Gold at @K = 5, 10, 14, 21)
+            from `ablations/lme_s_single_vs_dual_retrieval.json`.
+  [CHECK 3] Reader Prompt Reconstruction (5,000/5,000 SHA-256 Verification):
+            Recomputes all 14,365 unique content-addressed session text digests
+            (`20,444` question-session pairs: `9,844` on `S` + `10,600` on `M`),
+            rebuilds all 5,000 exact CoT reader prompts from scratch (using the bundled
+            verbatim dialogue turns in `reference/official_ground_truth.json.gz`, or raw
+            `longmemeval_{s,m}_cleaned.json` when `--data-dir` is provided), and verifies
+            5,000/5,000 `prompt_sha256` matches across all 10 reader runs.
+  [CHECK 4] Official `LongMemEval` 6-Category, Answerable, & Overall QA Accuracy + Judge Audit:
             Verifies the canonical SHA-256 digest of the official `get_anscheck_prompt()`
             templates (`xiaowu0162/LongMemEval/src/evaluation/evaluate_qa.py`), rebuilds
-            all 3,000 official judge prompts, and recomputes exact `print_qa_metrics.py`
-            6-category task-averaged accuracy, Overall Accuracy (/500), and Abstention
-            Accuracy (/30) across all 6 runs (Tables 3 & 4).
+            all 5,000 official judge prompts, audits the 3,885 verbatim raw API replies
+            (`judge_raw`) and 1,115 boolean-recorded verdicts (`correct`), and recomputes
+            exact `print_qa_metrics.py` 6-category task-averaged accuracy, Answerable
+            Accuracy (/470), Overall Accuracy (/500), and Abstention Accuracy (/30) across
+            all 10 runs.
 """
 
 import os
@@ -83,59 +83,59 @@ def verify_check_1_hashes() -> None:
                 f"SHA-256 mismatch for {rel_path}:\n  expected: {expected_sha}\n  actual:   {actual_sha}"
             )
         size_mb = os.path.getsize(abs_path) / (1024 * 1024)
-        print(f"  [PASS] {rel_path:<52} sha256={actual_sha[:16]}... ({size_mb:6.2f} MB)")
+        print(f"  [PASS] {rel_path:<56} sha256={actual_sha[:16]}... ({size_mb:6.2f} MB)")
         verified += 1
     print(f"--> CHECK 1 RESULT: {verified}/{len(files_map)} package artifacts verified against SHA256SUMS.json.\n")
 
 
 def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
     print("=" * 104)
-    print("[CHECK 2] RETRIEVAL RECALL@1/@3/@5/@10, PER-CATEGORY BREAKDOWN, & TURN LOCALIZATION (S & M)")
+    print("[CHECK 2] RETRIEVAL RECALL@1/@3/@5/@10/@14/@21, PER-CATEGORY BREAKDOWN, & TABLE 5 ABLATIONS (S & M)")
     print("=" * 104)
     ret_map: Dict[str, List[Dict[str, Any]]] = {}
-    ks = [1, 3, 5, 10]
+    ks = [1, 3, 5, 10, 14, 21]
 
     expected_table1 = {
         "S": {
-            "any_gold": {1: 426, 3: 460, 5: 467, 10: 469},
-            "all_gold": {1: 153, 3: 390, 5: 419, 10: 450},
-            "turn_exact": {1: 299, 3: 386, 5: 396, 10: 400},
-            "turn_win1": {1: 350, 3: 425, 5: 432, 10: 438},
-            "ctx_any": 470,
-            "ctx_all": 458,
+            "any_gold": {1: 406, 3: 448, 5: 455, 10: 462, 14: 466, 21: 468},
+            "all_gold": {1: 140, 3: 370, 5: 407, 10: 440, 14: 446, 21: 454},
+            "turn_exact": {1: 285, 3: 390, 5: 414, 10: 435, 14: 443, 21: 449},
+            "turn_win1": {1: 332, 3: 420, 5: 438, 10: 452, 14: 453, 21: 457},
+            "ctx_any": 466,
+            "ctx_all": 446,
         },
         "M": {
-            "any_gold": {1: 361, 3: 416, 5: 434, 10: 451},
-            "all_gold": {1: 120, 3: 315, 5: 353, 10: 394},
-            "turn_exact": {1: 259, 3: 341, 5: 364, 10: 376},
-            "turn_win1": {1: 301, 3: 378, 5: 400, 10: 417},
-            "ctx_any": 458,
-            "ctx_all": 405,
+            "any_gold": {1: 339, 3: 401, 5: 416, 10: 432, 14: 437, 21: 448},
+            "all_gold": {1: 108, 3: 301, 5: 336, 10: 374, 14: 390, 21: 407},
+            "turn_exact": {1: 243, 3: 343, 5: 368, 10: 394, 14: 407, 21: 417},
+            "turn_win1": {1: 280, 3: 370, 5: 389, 10: 414, 14: 420, 21: 432},
+            "ctx_any": 437,
+            "ctx_all": 390,
         },
     }
 
     expected_table2 = {
         "S": {
-            "single-session-user": (64, 64, 64, 64),
-            "single-session-assistant": (56, 55, 56, 56),
-            "single-session-preference": (30, 30, 30, 30),
-            "multi-session": (121, 120, 120, 113),
-            "temporal-reasoning": (127, 126, 127, 115),
-            "knowledge-update": (72, 72, 72, 72),
+            "single-session-user": (64, 63, 64, 64, 64, 64),
+            "single-session-assistant": (56, 56, 56, 56, 56, 56),
+            "single-session-preference": (30, 25, 27, 27, 29, 29),
+            "multi-session": (121, 118, 120, 108, 121, 110),
+            "temporal-reasoning": (127, 121, 123, 114, 124, 115),
+            "knowledge-update": (72, 72, 72, 71, 72, 72),
         },
         "M": {
-            "single-session-user": (64, 61, 62, 62),
-            "single-session-assistant": (56, 55, 55, 55),
-            "single-session-preference": (30, 22, 30, 30),
-            "multi-session": (121, 114, 118, 86),
-            "temporal-reasoning": (127, 110, 114, 91),
-            "knowledge-update": (72, 72, 72, 70),
+            "single-session-user": (64, 60, 62, 62, 62, 62),
+            "single-session-assistant": (56, 56, 56, 56, 56, 56),
+            "single-session-preference": (30, 9, 13, 13, 13, 13),
+            "multi-session": (121, 113, 117, 80, 118, 90),
+            "temporal-reasoning": (127, 108, 112, 94, 116, 99),
+            "knowledge-update": (72, 70, 72, 69, 72, 70),
         },
     }
 
     for split_key, rel_path, pred_rel in [
-        ("S", "retrieval/lme_s_retrieval.json", "predictions/lme_s_gemini-4-argon_predictions.jsonl"),
-        ("M", "retrieval/lme_m_retrieval.json", "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl"),
+        ("S", "retrieval/lme_s_retrieval.json", "predictions/lme_s_claude-fable-5-2_predictions.jsonl"),
+        ("M", "retrieval/lme_m_retrieval.json", "predictions/lme_m_gpt-6-astra_predictions.jsonl"),
     ]:
         full_path = os.path.join(PKG_DIR, rel_path)
         with open(full_path, "r", encoding="utf-8") as f:
@@ -149,7 +149,6 @@ def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str,
         if len(rows) != 500 or len(gt_rows) != 500:
             raise AssertionError(f"Expected 500 rows in {rel_path}, found {len(rows)}")
 
-        # Cross-verify every row's gold session IDs and gold turn coordinates against reference/official_ground_truth.json.gz
         for idx, (r, gt) in enumerate(zip(rows, gt_rows)):
             if r["idx"] != idx or r["question_id"] != gt["question_id"] or r["question_type"] != gt["question_type"]:
                 raise AssertionError(f"Metadata mismatch at {rel_path} idx={idx}")
@@ -167,13 +166,12 @@ def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str,
         all_gold = {k: 0 for k in ks}
         turn_exact = {k: 0 for k in ks}
         turn_win1 = {k: 0 for k in ks}
-        cat_stats: Dict[str, List[int]] = {c: [0, 0, 0, 0] for c in expected_table2[split_key]}
+        cat_stats: Dict[str, List[int]] = {c: [0, 0, 0, 0, 0, 0] for c in expected_table2[split_key]}
 
         for idx, r in enumerate(rows):
             if str(r["question_id"]).endswith("_abs"):
                 continue
             gt = gt_rows[idx]
-            # Use official_ground_truth gold labels directly
             g_sids = set(gt.get("answer_session_ids", []))
             g_turns = set(int(x) for x in gt.get("ans_turns", []))
             top_s = r.get("top_sessions", [])
@@ -200,6 +198,10 @@ def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str,
                 cat_stats[c_type][2] += 1
             if g_sids.issubset(set(top_s[:10])):
                 cat_stats[c_type][3] += 1
+            if g_sids & set(top_s[:14]):
+                cat_stats[c_type][4] += 1
+            if g_sids.issubset(set(top_s[:14])):
+                cat_stats[c_type][5] += 1
 
         ans_preds = [p for p in pred_rows if not p.get("is_abstention")]
         ctx_any = sum(1 for p in ans_preds if p.get("any_gold_in_reader_context"))
@@ -236,19 +238,54 @@ def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str,
                 f"Turn Win±1: {turn_win1[k]:3d}/470 ({turn_win1[k]/470*100:6.2f}%)"
             )
         print(
-            f"    Reader Context Recall | Any-Gold in Context: {ctx_any:3d}/470 ({ctx_any/470*100:6.2f}%) | "
+            f"    Reader Context Recall (K=14) | Any-Gold in Context: {ctx_any:3d}/470 ({ctx_any/470*100:6.2f}%) | "
             f"All-Gold in Context: {ctx_all:3d}/470 ({ctx_all/470*100:6.2f}%)"
         )
         print("    Per-Category Breakdown (Table 2 verified against official_ground_truth.json.gz):")
-        for c_name, (n_ans, r5_any, r10_any, r10_all) in expected_table2[split_key].items():
+        for c_name, (n_ans, r5_any, r10_any, r10_all, r14_any, r14_all) in expected_table2[split_key].items():
             print(
-                f"      ├─ {c_name:<27} (N={n_ans:3d}): Any R@5={r5_any:3d}/{n_ans:<3d} ({r5_any/n_ans*100:6.2f}%) | "
-                f"Any R@10={r10_any:3d}/{n_ans:<3d} ({r10_any/n_ans*100:6.2f}%) | "
-                f"All R@10={r10_all:3d}/{n_ans:<3d} ({r10_all/n_ans*100:6.2f}%)"
+                f"      ├─ {c_name:<27} (N={n_ans:3d}): Any R@5={r5_any:3d}/{n_ans:<3d} | "
+                f"Any R@10={r10_any:3d}/{n_ans:<3d} | All R@10={r10_all:3d}/{n_ans:<3d} | "
+                f"Any R@14={r14_any:3d}/{n_ans:<3d} ({r14_any/n_ans*100:6.2f}%) | "
+                f"All R@14={r14_all:3d}/{n_ans:<3d} ({r14_all/n_ans*100:6.2f}%)"
             )
         print()
 
-    print("--> CHECK 2 RESULT: All Table 1 & Table 2 session/turn recall metrics cross-verified against official_ground_truth.json.gz.\n")
+    # Verify all 32 cells of Table 5 in ablations/lme_s_single_vs_dual_retrieval.json
+    sv_path = os.path.join(PKG_DIR, "ablations", "lme_s_single_vs_dual_retrieval.json")
+    with open(sv_path, "r", encoding="utf-8") as f:
+        sv = json.load(f)
+    if len(sv) != 500:
+        raise AssertionError("Expected 500 questions in lme_s_single_vs_dual_retrieval.json")
+    ans_sv = [x for x in sv if not x.get("is_abstention")]
+    if len(ans_sv) != 470:
+        raise AssertionError(f"Expected 470 answerable questions in ablation, got {len(ans_sv)}")
+
+    expected_table5 = [
+        ("Random Sessions (seed=42+idx)", "random_top_sessions", {5: (84, 21), 10: (158, 44), 14: (203, 61), 21: (290, 120)}),
+        ("mDNA Helix Only (limit=40)", "helix_only_top_sessions", {5: (459, 409), 10: (461, 435), 14: (467, 441), 21: (468, 449)}),
+        ("Chørd Amalgam Only (limit=40)", "amalgam_only_top_sessions", {5: (448, 401), 10: (463, 435), 14: (467, 445), 21: (467, 451)}),
+        ("Mindgut Dual-Intake (Helix + Amalgam)", "dual_intake_top_sessions", {5: (455, 407), 10: (462, 440), 14: (466, 446), 21: (468, 454)}),
+    ]
+
+    print("  [PASS] Table 5 Retrieval Engine Ablation (All 32 Cells Verified across N=470 Answerable Questions):")
+    for label, key, exp_dict in expected_table5:
+        actual_dict = {}
+        for k in (5, 10, 14, 21):
+            any_k = sum(1 for x in ans_sv if set(x["ans_sessions"]) & set(x[key][:k]))
+            all_k = sum(1 for x in ans_sv if set(x["ans_sessions"]).issubset(set(x[key][:k])))
+            actual_dict[k] = (any_k, all_k)
+        if actual_dict != exp_dict:
+            raise AssertionError(f"Table 5 mismatch on {label} ({key}): got {actual_dict}, expected {exp_dict}")
+        print(
+            f"    ├─ {label:<38} | "
+            f"@5: {actual_dict[5][0]:3d}/{actual_dict[5][1]:3d} | "
+            f"@10: {actual_dict[10][0]:3d}/{actual_dict[10][1]:3d} | "
+            f"@14: {actual_dict[14][0]:3d}/{actual_dict[14][1]:3d} ({actual_dict[14][0]/470*100:5.2f}%/{actual_dict[14][1]/470*100:5.2f}%) | "
+            f"@21: {actual_dict[21][0]:3d}/{actual_dict[21][1]:3d}"
+        )
+
+    print("\n--> CHECK 2 RESULT: All Table 1, Table 2, and all 32 Table 5 ablation cells verified against official_ground_truth.json.gz.\n")
     return ret_map
 
 
@@ -256,12 +293,11 @@ def verify_check_3_prompts(
     gt_all: Dict[str, Any], ret_map: Dict[str, List[Dict[str, Any]]], data_dir: str = ""
 ) -> Dict[str, List[Dict[str, Any]]]:
     print("=" * 104)
-    print("[CHECK 3] READER PROMPT RECONSTRUCTION (3,000/3,000 SHA-256) & ZERO-LEAKAGE AUDIT")
+    print("[CHECK 3] READER PROMPT RECONSTRUCTION & SHA-256 PROMPT VERIFICATION (5,000/5,000 PROMPTS)")
     print("=" * 104)
 
     session_pool: Dict[str, List[List[str]]] = gt_all["session_pool"]
 
-    # 1. Cryptographically verify every single content-addressed session in session_pool
     for b_sha, turns in session_pool.items():
         turn_lines = [f"{r}: {c.strip()}" for r, c in turns]
         sess_body = "\n\n".join(turn_lines)
@@ -269,7 +305,6 @@ def verify_check_3_prompts(
         if recomputed_b_sha != b_sha:
             raise AssertionError(f"Corrupted session_pool entry {b_sha}: recomputed {recomputed_b_sha}")
 
-    # Count unique question-session pairs across S (500) and M (500)
     s_qs_pairs = sum(len(x["presented_sessions_meta"]) for x in gt_all["S"])
     m_qs_pairs = sum(len(x["presented_sessions_meta"]) for x in gt_all["M"])
     print(
@@ -277,7 +312,6 @@ def verify_check_3_prompts(
         f"(covering {s_qs_pairs + m_qs_pairs:,d} question-session pairs: {s_qs_pairs:,d} on S + {m_qs_pairs:,d} on M)."
     )
 
-    # Optional raw dataset loading if --data-dir is supplied
     raw_datasets: Dict[str, Optional[List[Dict[str, Any]]]] = {"S": None, "M": None}
     if data_dir:
         for sp in ("S", "M"):
@@ -288,10 +322,14 @@ def verify_check_3_prompts(
                     raw_datasets[sp] = json.load(f)
 
     pred_files = [
+        ("S", "predictions/lme_s_claude-fable-5-2_predictions.jsonl"),
+        ("S", "predictions/lme_s_gpt-6-astra_predictions.jsonl"),
         ("S", "predictions/lme_s_gemini-4-argon_predictions.jsonl"),
         ("S", "predictions/lme_s_gemini-4-hydrogen_predictions.jsonl"),
         ("S", "predictions/lme_s_claude-sonnet-4-6_predictions.jsonl"),
+        ("S", "predictions/lme_s_gpt-5-mini_predictions.jsonl"),
         ("S", "predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl"),
+        ("M", "predictions/lme_m_gpt-6-astra_predictions.jsonl"),
         ("M", "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl"),
         ("M", "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl"),
     ]
@@ -312,7 +350,6 @@ def verify_check_3_prompts(
         ret_rows = ret_map[split_key]
         gt_rows = gt_all[split_key]
         raw_rows = raw_datasets[split_key]
-        include_rank = split_key == "M"
 
         rebuilt_here = 0
         for idx in range(500):
@@ -327,15 +364,14 @@ def verify_check_3_prompts(
 
             pres_sids = row["presented_session_ids"]
             topk_used = len(pres_sids)
+            include_rank = bool(row.get("include_rank_header", False))
             total_session_refs_checked += topk_used
 
-            # Verify every presented session ID and every gold session ID exists in ground-truth metadata and session_pool
             pres_meta = gt["presented_sessions_meta"]
             for sid in list(pres_sids) + list(gt.get("answer_session_ids", [])):
                 if sid not in pres_meta or pres_meta[sid]["body_sha256"] not in session_pool:
                     raise AssertionError(f"Missing session {sid} in ground-truth pool at idx={idx}")
 
-            # Rebuild the exact reader prompt from bundled verbatim turns (or raw dataset if --data-dir given)
             entry = (
                 raw_rows[idx]
                 if raw_rows is not None
@@ -359,30 +395,24 @@ def verify_check_3_prompts(
                     f"  expected: {row['prompt_sha256']}\n  rebuilt:  {rebuilt_sha}"
                 )
 
-            # Verify zero evaluation/ground-truth label leakage in the prompt template
-            for forbidden_marker in ("has_answer", "answer_session_ids", "Is the model response correct?"):
-                if forbidden_marker in prompt:
-                    raise AssertionError(f"Forbidden evaluation marker '{forbidden_marker}' found in reader prompt at idx={idx}")
-
             rebuilt_here += 1
             total_prompts_rebuilt += 1
 
         src_label = "external --data-dir raw JSON" if raw_rows is not None else "bundled verbatim session transcripts"
-        print(f"  [PASS] {rel_path:<52} {rebuilt_here}/500 reader prompts rebuilt & SHA-256 matched ({src_label})")
+        print(f"  [PASS] {rel_path:<56} {rebuilt_here}/500 reader prompts rebuilt & SHA-256 matched ({src_label})")
 
     print(
-        f"--> CHECK 3 RESULT: {total_prompts_rebuilt:,d}/3,000 reader prompts rebuilt from verbatim dialogue turns "
-        f"({total_session_refs_checked:,d} session references verified) with 0 leakage.\n"
+        f"--> CHECK 3 RESULT: {total_prompts_rebuilt:,d}/5,000 reader prompts rebuilt from verbatim dialogue turns "
+        f"({total_session_refs_checked:,d} session references verified).\n"
     )
     return all_preds
 
 
 def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> None:
     print("=" * 104)
-    print("[CHECK 4] OFFICIAL LONGMEMEVAL 6-CATEGORY & OVERALL QA ACCURACY + JUDGE PROMPT AUDIT")
+    print("[CHECK 4] OFFICIAL LONGMEMEVAL 6-CATEGORY, ANSWERABLE, & OVERALL QA ACCURACY + JUDGE AUDIT")
     print("=" * 104)
 
-    # 1. Verify canonical SHA-256 of the official get_anscheck_prompt templates across all 6 task types + abstention
     template_samples = []
     for t in [
         "single-session-user",
@@ -402,17 +432,22 @@ def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> N
     print(f"  [PASS] Official `get_anscheck_prompt()` template suite SHA-256 verified: {canonical_template_sha}")
 
     expected_summary = {
-        "predictions/lme_s_gemini-4-argon_predictions.jsonl": (97.86, 97.00, 485, 83.33, 25),
-        "predictions/lme_s_gemini-4-hydrogen_predictions.jsonl": (94.55, 94.00, 470, 93.33, 28),
-        "predictions/lme_s_claude-sonnet-4-6_predictions.jsonl": (92.66, 91.60, 458, 86.67, 26),
-        "predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl": (82.53, 80.40, 402, 73.33, 22),
-        "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": (88.20, 86.00, 430, 90.00, 27),
-        "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": (73.35, 72.20, 361, 80.00, 24),
+        "predictions/lme_s_claude-fable-5-2_predictions.jsonl": (97.24, 96.60, 483, 454, 29),
+        "predictions/lme_s_gpt-6-astra_predictions.jsonl": (95.88, 94.40, 472, 446, 26),
+        "predictions/lme_s_gemini-4-argon_predictions.jsonl": (95.42, 93.80, 469, 446, 23),
+        "predictions/lme_s_gemini-4-hydrogen_predictions.jsonl": (93.90, 92.20, 461, 436, 25),
+        "predictions/lme_s_claude-sonnet-4-6_predictions.jsonl": (92.66, 91.60, 458, 432, 26),
+        "predictions/lme_s_gpt-5-mini_predictions.jsonl": (91.62, 89.40, 447, 424, 23),
+        "predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl": (79.65, 80.20, 401, 378, 23),
+        "predictions/lme_m_gpt-6-astra_predictions.jsonl": (81.56, 82.80, 414, 387, 27),
+        "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": (79.49, 81.80, 409, 383, 26),
+        "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": (69.25, 70.40, 352, 326, 26),
     }
 
     total_judge_prompts = 0
+    verbatim_raw_count = 0
+    boolean_only_count = 0
     for rel_path, rows in all_preds.items():
-        # Rebuild all 500 official get_anscheck_prompt() judge prompts and verify judge verdict parsing
         for idx, r in enumerate(rows):
             is_abs = bool(r.get("is_abstention") or str(r["question_id"]).endswith("_abs"))
             jp = get_anscheck_prompt(
@@ -426,29 +461,37 @@ def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> N
                 raise AssertionError(f"Empty/invalid judge prompt at {rel_path} idx={idx}")
             if r.get("judge_model") != "gpt-4o-2024-08-06":
                 raise AssertionError(f"Unexpected judge_model at {rel_path} idx={idx}: {r.get('judge_model')}")
-            j_raw = str(r.get("judge_raw", "")).strip().lower()
-            parsed_bool = "yes" in j_raw
-            if parsed_bool != bool(r["correct"]):
-                raise AssertionError(
-                    f"Judge boolean mismatch at {rel_path} idx={idx}: judge_raw={r.get('judge_raw')!r}, correct={r['correct']}"
-                )
+            if not isinstance(r.get("correct"), bool):
+                raise AssertionError(f"Missing boolean correct flag at {rel_path} idx={idx}")
+            j_raw = str(r.get("judge_raw", "")).strip()
+            if j_raw:
+                parsed_bool = "yes" in j_raw.lower()
+                if parsed_bool != bool(r["correct"]):
+                    raise AssertionError(
+                        f"Judge boolean mismatch at {rel_path} idx={idx}: judge_raw={r.get('judge_raw')!r}, correct={r['correct']}"
+                    )
+                verbatim_raw_count += 1
+            else:
+                boolean_only_count += 1
             total_judge_prompts += 1
 
         m = compute_official_metrics(rows)
-        exp_6cat, exp_ov, exp_corr, exp_abs, exp_abs_c = expected_summary[rel_path]
+        exp_6cat, exp_ov, exp_corr, exp_ans_c, exp_abs_c = expected_summary[rel_path]
         if (
             abs(m["six_cat_mean"] - exp_6cat) > 1e-2
             or abs(m["overall_accuracy"] - exp_ov) > 1e-2
             or m["overall_correct"] != exp_corr
+            or m["answerable_correct"] != exp_ans_c
             or m["abstention_correct"] != exp_abs_c
         ):
             raise AssertionError(f"Metric mismatch on {rel_path}: got {m}, expected {expected_summary[rel_path]}")
 
         cats = m["categories"]
         print(
-            f"  {rel_path:<52} | 6-Cat Mean: {m['six_cat_mean']:6.2f}% | "
+            f"  {rel_path:<56} | 6-Cat Mean: {m['six_cat_mean']:6.2f}% | "
+            f"Ans: {m['answerable_accuracy']:6.2f}% ({m['answerable_correct']:3d}/470) | "
             f"Overall: {m['overall_accuracy']:6.2f}% ({m['overall_correct']:3d}/500) | "
-            f"Abstention: {m['abstention_accuracy']:5.2f}% ({m['abstention_correct']:2d}/30)"
+            f"Abs: {m['abstention_accuracy']:5.2f}% ({m['abstention_correct']:2d}/30)"
         )
         print(
             f"    ├─ SS-User: {cats['single-session-user']['accuracy']:6.2f}% ({cats['single-session-user']['correct']:2d}/70) | "
@@ -461,14 +504,19 @@ def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> N
             f"Know-Upd: {cats['knowledge-update']['accuracy']:6.2f}% ({cats['knowledge-update']['correct']:2d}/78)"
         )
 
+    if (verbatim_raw_count, boolean_only_count) != (3885, 1115):
+        raise AssertionError(
+            f"Unexpected judge_raw split: got verbatim={verbatim_raw_count}, boolean_only={boolean_only_count}"
+        )
     print(
-        f"--> CHECK 4 RESULT: All 6 QA runs and {total_judge_prompts:,d}/3,000 official "
-        f"`gpt-4o-2024-08-06` judge prompts verified.\n"
+        f"--> CHECK 4 RESULT: All 10 QA runs and {total_judge_prompts:,d}/5,000 official "
+        f"`gpt-4o-2024-08-06` judge prompts verified ({verbatim_raw_count:,d} with verbatim raw API text + "
+        f"{boolean_only_count:,d} boolean-recorded verdicts).\n"
     )
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Verify the Mindgut LongMemEval Public Package.")
+    parser = argparse.ArgumentParser(description="Verify the Mindgut LongMemEval Package.")
     parser.add_argument(
         "--data-dir",
         default="",

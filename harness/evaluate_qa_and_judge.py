@@ -3,12 +3,13 @@
 Mindgut LongMemEval — Public QA Prompt Builder & Official Judge Evaluator
 =========================================================================
 Public evaluation harness containing:
-  1. `build_qa_prompt()`: Exact CoT reader prompt builder used across all 6 runs,
+  1. `build_qa_prompt()`: Exact CoT reader prompt builder used across all 10 runs,
      sorting retrieved sessions chronologically and formatting session headers.
   2. `get_anscheck_prompt()`: Exact unmodified official `LongMemEval` judge prompt
      templates from `xiaowu0162/LongMemEval/src/evaluation/evaluate_qa.py`.
-  3. `compute_official_metrics()`: Exact 6-category task-averaged accuracy and
-     overall accuracy calculator matching `print_qa_metrics.py`.
+  3. `compute_official_metrics()`: Exact 6-category task-averaged accuracy,
+     answerable accuracy (/470), overall accuracy (/500), and abstention accuracy (/30)
+     matching `print_qa_metrics.py`.
 
 Can be imported by `verify_longmemeval.py` or run directly as a CLI tool to verify
 all 500 `prompt_sha256` hashes for any prediction file (either standalone using the
@@ -183,6 +184,7 @@ def compute_official_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     """
     Computes exact metrics matching official `xiaowu0162/LongMemEval/src/evaluation/print_qa_metrics.py`:
       - 6-Category Task-Averaged Mean (retaining `_abs` questions inside their categories)
+      - Answerable Accuracy across the 470 answerable questions
       - Overall Accuracy across all 500 questions
       - Abstention Accuracy across the 30 `_abs` questions
     """
@@ -196,12 +198,15 @@ def compute_official_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
     ]
     by_cat = {c: [] for c in cats}
     abs_items = []
+    ans_items = []
     for r in rows:
         qt = r["question_type"]
         if qt in by_cat:
             by_cat[qt].append(r)
         if r.get("is_abstention") or str(r.get("question_id", "")).endswith("_abs"):
             abs_items.append(r)
+        else:
+            ans_items.append(r)
 
     cat_metrics = {}
     for c in cats:
@@ -211,6 +216,8 @@ def compute_official_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         cat_metrics[c] = {"correct": corr, "total": len(items), "accuracy": round(acc, 2)}
 
     six_cat_mean = sum((cat_metrics[c]["correct"] / cat_metrics[c]["total"] * 100.0) for c in cats if cat_metrics[c]["total"]) / len(cats)
+    ans_corr = sum(1 for x in ans_items if x["correct"])
+    ans_acc = (ans_corr / len(ans_items) * 100.0) if ans_items else 0.0
     overall_corr = sum(1 for x in rows if x["correct"])
     overall_acc = (overall_corr / len(rows) * 100.0) if rows else 0.0
     abs_corr = sum(1 for x in abs_items if x["correct"])
@@ -218,6 +225,9 @@ def compute_official_metrics(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
 
     return {
         "six_cat_mean": round(six_cat_mean, 2),
+        "answerable_correct": ans_corr,
+        "answerable_total": len(ans_items),
+        "answerable_accuracy": round(ans_acc, 2),
         "overall_correct": overall_corr,
         "overall_total": len(rows),
         "overall_accuracy": round(overall_acc, 2),
@@ -299,7 +309,6 @@ def main() -> None:
         gt_data = gt_all[args.split]
         session_pool = gt_all["session_pool"]
 
-    include_rank = args.split == "M"
     verified = 0
     for idx, (row, ret) in enumerate(zip(pred_rows, ret_rows)):
         if raw_data is not None:
@@ -308,7 +317,7 @@ def main() -> None:
             entry = _reconstruct_entry_from_ground_truth(gt_data[idx], session_pool)
 
         topk_used = len(row["presented_session_ids"])
-        # Pass retrieval-rank-ordered top_sessions so Rank #1..#k headers on Split M match the exact run
+        include_rank = bool(row.get("include_rank_header", False))
         rank_ordered_sids = ret["top_sessions"][:topk_used]
         prompt, chron_sids = build_qa_prompt(
             entry,
@@ -329,6 +338,7 @@ def main() -> None:
     print(f"Verified {verified}/{len(pred_rows)} reader prompt SHA-256 hashes on Split {args.split} ({os.path.basename(args.predictions)}).")
     print(
         f"Official 6-Cat Mean: {m['six_cat_mean']:.2f}% | "
+        f"Answerable: {m['answerable_accuracy']:.2f}% ({m['answerable_correct']}/{m['answerable_total']}) | "
         f"Overall: {m['overall_accuracy']:.2f}% ({m['overall_correct']}/{m['overall_total']}) | "
         f"Abstention: {m['abstention_accuracy']:.2f}% ({m['abstention_correct']}/{m['abstention_total']})"
     )

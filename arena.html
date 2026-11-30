@@ -366,13 +366,13 @@
       <span class="brand-badge">MINDGUT · MIR</span>
       <div>
         <div class="brand-title">LongMemEval Live Verification &amp; Exam Arena</div>
-        <div class="brand-sub">ICLR 2025 Official Benchmark · 1,000 Questions · 3,000 SHA-256 Verified Prompts · 10,196 Verbatim Sessions</div>
+        <div class="brand-sub">ICLR 2025 Official Benchmark · 1,000 Questions · 5,000 SHA-256 Verified Prompts · 14,365 Verbatim Sessions</div>
       </div>
     </div>
     <div class="kpi-strip">
-      <div class="kpi-pill">LongMemEval_S: <b>97.86% 6-Cat / 97.00% (485/500)</b></div>
-      <div class="kpi-pill">S Context Recall: <b>100.00% (470/470)</b> in <b>25.2s</b></div>
-      <div class="kpi-pill">LongMemEval_M (1.5M tok/Q): <b>88.20% 6-Cat / 86.00%</b> in <b>213.5s</b></div>
+      <div class="kpi-pill">LongMemEval_S: <b>97.24% 6-Cat / 96.60% (483/500)</b></div>
+      <div class="kpi-pill">S Context Recall: <b>99.15% Any / 94.89% All</b> in <b>61.9s</b></div>
+      <div class="kpi-pill">LongMemEval_M (1.5M tok/Q): <b>81.56% 6-Cat / 82.80% (414/500)</b></div>
       <a class="btn secondary" href="/api/longmemeval/whitepaper.pdf" target="_blank">Whitepaper PDF</a>
     </div>
   </header>
@@ -432,9 +432,9 @@
         </div>
         <div class="live-bar">
           <span style="font-size:12.5px; color:var(--muted); flex:1;">
-            Every question rebuilds its exact CoT reader prompt live from the 10,196 bundled verbatim dialogue sessions in <code style="color:var(--text);">reference/official_ground_truth.json.gz</code>.
+            Every question rebuilds its exact CoT reader prompt live from the 14,365 bundled verbatim dialogue sessions in <code style="color:var(--text);">reference/official_ground_truth.json.gz</code>.
           </span>
-          <button class="btn green" id="btn-verify-all" onclick="runVerifyAllPrompts()">✓ Verify All 3,000 Prompts Live</button>
+          <button class="btn green" id="btn-verify-all" onclick="runVerifyAllPrompts()">✓ Verify All 5,000 Prompts Live</button>
         </div>
         <div id="live-reach-results" style="margin-top:10px; display:none;"></div>
       </div>
@@ -466,13 +466,13 @@
     let indexData = [];
     let currentIdx = 0;
     let currentDetail = null;
-    let activeModel = 'gemini-4-argon';
+    let activeModel = 'claude-fable-5-2';
 
     async function switchSplit(sp) {
       currentSplit = sp;
       document.getElementById('tab-S').classList.toggle('active', sp === 'S');
       document.getElementById('tab-M').classList.toggle('active', sp === 'M');
-      activeModel = sp === 'S' ? 'gemini-4-argon' : 'gemini-4-hydrogen';
+      activeModel = sp === 'S' ? 'claude-fable-5-2' : 'gpt-6-astra';
       const res = await fetch(`/api/longmemeval/index?split=${sp}`);
       const data = await res.json();
       indexData = data.items || [];
@@ -486,7 +486,7 @@
       const q = (document.getElementById('search-input').value || '').toLowerCase();
       const cat = document.getElementById('cat-filter').value;
       const st = document.getElementById('status-filter').value;
-      const primary = currentSplit === 'S' ? 'gemini-4-argon' : 'gemini-4-hydrogen';
+      const primary = currentSplit === 'S' ? 'claude-fable-5-2' : 'gpt-6-astra';
       const listEl = document.getElementById('question-list');
 
       const filtered = indexData.filter(item => {
@@ -615,19 +615,19 @@
       const btn = document.getElementById('btn-verify-all');
       const statsEl = document.getElementById('live-reach-stats');
       btn.disabled = true;
-      btn.textContent = 'Rebuilding all 3,000 reader prompts...';
-      statsEl.textContent = 'Reconstructing 1,000 haystacks across 6 model runs...';
+      btn.textContent = 'Rebuilding all 5,000 reader prompts...';
+      statsEl.textContent = 'Reconstructing 1,000 haystacks across 10 model runs...';
       try {
         const resp = await fetch('/api/longmemeval/verify_all', {method: 'POST'});
         const data = await resp.json();
         if (data.ok) {
-          statsEl.textContent = `✓ Verified ${data.verified_prompts.toLocaleString()}/3,000 reader prompt SHA-256 digests from ${data.unique_sessions.toLocaleString()} unique sessions in ${data.elapsed_ms} ms`;
+          statsEl.textContent = `✓ Verified ${data.verified_prompts.toLocaleString()}/5,000 reader prompt SHA-256 digests from ${data.unique_sessions.toLocaleString()} unique sessions in ${data.elapsed_ms} ms`;
         } else {
           statsEl.textContent = `Error: ${data.error || 'Verification failed'}`;
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = '✓ Verify All 3,000 Prompts Live';
+        btn.textContent = '✓ Verify All 5,000 Prompts Live';
       }
     }
 

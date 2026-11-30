@@ -5,10 +5,10 @@ Standalone Zero-Dependency Local Web Server for the Mindgut LongMemEval Arena
 Run:
   python3 live_arena.py --port 8090
 Then open http://localhost:8090 in your browser to browse all 1,000 questions
-(500 LongMemEval_S + 500 LongMemEval_M), inspect all 10,196 verbatim dialogue
+(500 LongMemEval_S + 500 LongMemEval_M), inspect all 14,365 verbatim dialogue
 sessions (with gold evidence sessions and gold `has_answer` turns highlighted),
-verify all 3,000 reader prompt SHA-256 hashes in real time, and compare all
-4 reader model outputs and official gpt-4o-2024-08-06 verdicts side by side.
+verify all 5,000 reader prompt SHA-256 hashes in real time, and compare all
+10 reader model runs and official gpt-4o-2024-08-06 verdicts side by side.
 """
 import os, sys, json, gzip, hashlib, time, argparse
 from http.server import HTTPServer, BaseHTTPRequestHandler
@@ -32,15 +32,19 @@ for sp, mp in [
     (
         "S",
         {
+            "claude-fable-5-2": "lme_s_claude-fable-5-2_predictions.jsonl",
+            "gpt-6-astra": "lme_s_gpt-6-astra_predictions.jsonl",
             "gemini-4-argon": "lme_s_gemini-4-argon_predictions.jsonl",
             "gemini-4-hydrogen": "lme_s_gemini-4-hydrogen_predictions.jsonl",
             "claude-sonnet-4-6": "lme_s_claude-sonnet-4-6_predictions.jsonl",
+            "gpt-5-mini": "lme_s_gpt-5-mini_predictions.jsonl",
             "gpt-4o-2024-08-06": "lme_s_gpt-4o-2024-08-06_predictions.jsonl",
         },
     ),
     (
         "M",
         {
+            "gpt-6-astra": "lme_m_gpt-6-astra_predictions.jsonl",
             "gemini-4-hydrogen": "lme_m_gemini-4-hydrogen_predictions.jsonl",
             "gpt-4o-2024-08-06": "lme_m_gpt-4o-2024-08-06_predictions.jsonl",
         },
@@ -108,12 +112,12 @@ class ArenaHandler(BaseHTTPRequestHandler):
             sp, idx = parts[-2].upper(), int(parts[-1])
             gt = GT[sp][idx]
             ret = RET[sp][idx]
-            primary = "gemini-4-argon" if sp == "S" else "gemini-4-hydrogen"
+            primary = "claude-fable-5-2" if sp == "S" else "gpt-6-astra"
             pr = PREDS[sp][primary][idx]
             topk_used = len(pr["presented_session_ids"])
             entry = _reconstruct_entry_from_ground_truth(gt, GT["session_pool"])
             prompt, chron_sids = build_qa_prompt(
-                entry, ret["top_sessions"][:topk_used], topk=topk_used, include_rank_header=(sp == "M")
+                entry, ret["top_sessions"][:topk_used], topk=topk_used, include_rank_header=False
             )
             rebuilt_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
             gold_set = set(gt.get("answer_session_ids", []))
@@ -135,17 +139,23 @@ class ArenaHandler(BaseHTTPRequestHandler):
                         for t_idx, (r, c) in enumerate(turns)
                     ],
                 })
-            m_out = {
-                m: {
-                    "reader_model": rows[idx].get("reader_model", m),
-                    "hypothesis": rows[idx].get("hypothesis", ""),
-                    "judge_raw": rows[idx].get("judge_raw", ""),
-                    "correct": bool(rows[idx].get("correct")),
-                    "prompt_sha256": rows[idx].get("prompt_sha256", ""),
-                    "sha256_match": rebuilt_sha == rows[idx].get("prompt_sha256", ""),
+            m_out = {}
+            for m, rows in PREDS[sp].items():
+                r_m = rows[idx]
+                inc_rank = bool(r_m.get("include_rank_header", False))
+                p_m, _ = build_qa_prompt(
+                    entry, ret["top_sessions"][:len(r_m["presented_session_ids"])],
+                    topk=len(r_m["presented_session_ids"]), include_rank_header=inc_rank
+                )
+                sha_m = hashlib.sha256(p_m.encode("utf-8")).hexdigest()
+                m_out[m] = {
+                    "reader_model": r_m.get("reader_model", m),
+                    "hypothesis": r_m.get("hypothesis", ""),
+                    "judge_raw": r_m.get("judge_raw", ""),
+                    "correct": bool(r_m.get("correct")),
+                    "prompt_sha256": r_m.get("prompt_sha256", ""),
+                    "sha256_match": sha_m == r_m.get("prompt_sha256", ""),
                 }
-                for m, rows in PREDS[sp].items()
-            }
             all_models_match = all(v["sha256_match"] for v in m_out.values())
             self._send_json({
                 "split": sp,
@@ -180,16 +190,16 @@ class ArenaHandler(BaseHTTPRequestHandler):
                 for idx in range(500):
                     gt = GT[sp][idx]
                     ret = RET[sp][idx]
-                    primary = "gemini-4-argon" if sp == "S" else "gemini-4-hydrogen"
-                    pr = PREDS[sp][primary][idx]
-                    topk_used = len(pr["presented_session_ids"])
                     entry = _reconstruct_entry_from_ground_truth(gt, GT["session_pool"])
-                    prompt, _ = build_qa_prompt(
-                        entry, ret["top_sessions"][:topk_used], topk=topk_used, include_rank_header=(sp == "M")
-                    )
-                    rebuilt_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
                     for m_name, rows in PREDS[sp].items():
-                        if rebuilt_sha != rows[idx]["prompt_sha256"]:
+                        r_m = rows[idx]
+                        topk_used = len(r_m["presented_session_ids"])
+                        inc_rank = bool(r_m.get("include_rank_header", False))
+                        prompt, _ = build_qa_prompt(
+                            entry, ret["top_sessions"][:topk_used], topk=topk_used, include_rank_header=inc_rank
+                        )
+                        rebuilt_sha = hashlib.sha256(prompt.encode("utf-8")).hexdigest()
+                        if rebuilt_sha != r_m["prompt_sha256"]:
                             self._send_json({"ok": False, "error": f"Mismatch at {sp} {idx} {m_name}"}, 500)
                             return
                         verified_prompts += 1

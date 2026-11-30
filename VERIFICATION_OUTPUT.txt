@@ -1,92 +1,125 @@
 ========================================================================================================
 [CHECK 1] SHA-256 ARTIFACT INTEGRITY VERIFICATION
 ========================================================================================================
-  [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                   sha256=cc699f3284edfdc5... (  0.02 MB)
-  [PASS] README.md                                            sha256=3e60ca8b0ac7e7e5... (  0.01 MB)
-  [PASS] WHITEPAPER.md                                        sha256=ee34cbbdd8b334b3... (  0.03 MB)
-  [PASS] arena.html                                           sha256=631d25ca94b2f5b9... (  0.02 MB)
-  [PASS] harness/evaluate_qa_and_judge.py                     sha256=8b6d0a77fd8d8810... (  0.01 MB)
-  [PASS] live_arena.py                                        sha256=cd2cdd64df6e99ea... (  0.01 MB)
-  [PASS] predictions/lme_m_gemini-4-hydrogen_predictions.jsonl sha256=c54fb4b95176c243... (  0.81 MB)
-  [PASS] predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl sha256=c86417a440f6ec4b... (  0.87 MB)
-  [PASS] predictions/lme_s_claude-sonnet-4-6_predictions.jsonl sha256=ff5b7dfa56273859... (  0.93 MB)
-  [PASS] predictions/lme_s_gemini-4-argon_predictions.jsonl   sha256=1efc164ed36279d6... (  1.06 MB)
-  [PASS] predictions/lme_s_gemini-4-hydrogen_predictions.jsonl sha256=66d1584eba4e2fdb... (  0.82 MB)
-  [PASS] predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl sha256=9268bc98b7ecdf5b... (  0.88 MB)
-  [PASS] reference/official_ground_truth.json.gz              sha256=52564546590c56aa... ( 39.75 MB)
-  [PASS] retrieval/lme_m_retrieval.json                       sha256=091fc45ed02a9ba2... (  0.76 MB)
-  [PASS] retrieval/lme_s_retrieval.json                       sha256=5b96a4652343f8c5... (  0.73 MB)
-  [PASS] verify_longmemeval.py                                sha256=f0823982741d02c1... (  0.02 MB)
---> CHECK 1 RESULT: 16/16 package artifacts verified against SHA256SUMS.json.
+  [PASS] README.md                                                sha256=6f6251cc67ebc1a1... (  0.01 MB)
+  [PASS] OVERVIEW.md                                              sha256=7dbcab3a7ed336d2... (  0.02 MB)
+  [PASS] MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                         sha256=cd885e5c6c8e9a90... (  0.01 MB)
+  [PASS] WHITEPAPER.md                                            sha256=e489d2b208d8b482... (  0.02 MB)
+  [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=0e6149ce922e88a0... (  0.02 MB)
+  [PASS] verify_longmemeval.py                                    sha256=3fd2764dfcbaa169... (  0.03 MB)
+  [PASS] live_arena.py                                            sha256=7793374b7784b97c... (  0.01 MB)
+  [PASS] arena.html                                               sha256=b2876023a0ad1d94... (  0.02 MB)
+  [PASS] harness/evaluate_qa_and_judge.py                         sha256=4fbec33679a62ef9... (  0.02 MB)
+  [PASS] reference/official_ground_truth.json.gz                  sha256=d5ec1d482c99b12f... ( 54.61 MB)
+  [PASS] retrieval/lme_s_retrieval.json                           sha256=9c567c067c1b096a... (  0.95 MB)
+  [PASS] retrieval/lme_m_retrieval.json                           sha256=c85ffb0157f446fb... (  0.94 MB)
+  [PASS] ablations/lme_s_single_vs_dual_retrieval.json            sha256=365ee30910bd7039... (  1.03 MB)
+  [PASS] predictions/lme_s_claude-fable-5-2_predictions.jsonl     sha256=f88778a6fb5eea18... (  0.89 MB)
+  [PASS] predictions/lme_s_gpt-6-astra_predictions.jsonl          sha256=47088bcec6f16db3... (  0.68 MB)
+  [PASS] predictions/lme_s_gemini-4-argon_predictions.jsonl       sha256=10d8e66dba9f714f... (  1.10 MB)
+  [PASS] predictions/lme_s_gemini-4-hydrogen_predictions.jsonl    sha256=59e818d2ed6971e4... (  0.86 MB)
+  [PASS] predictions/lme_s_claude-sonnet-4-6_predictions.jsonl    sha256=49a3d2dfe257e5be... (  0.97 MB)
+  [PASS] predictions/lme_s_gpt-5-mini_predictions.jsonl           sha256=6ae54c2065854df5... (  0.85 MB)
+  [PASS] predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl    sha256=7c15ae695447bc4e... (  0.91 MB)
+  [PASS] predictions/lme_m_gpt-6-astra_predictions.jsonl          sha256=2b182bc9959f3f33... (  0.68 MB)
+  [PASS] predictions/lme_m_gemini-4-hydrogen_predictions.jsonl    sha256=16a467b607a446de... (  0.84 MB)
+  [PASS] predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl    sha256=c02f314e867a3520... (  0.91 MB)
+--> CHECK 1 RESULT: 23/23 package artifacts verified against SHA256SUMS.json.
 
 ========================================================================================================
-[CHECK 2] RETRIEVAL RECALL@1/@3/@5/@10, PER-CATEGORY BREAKDOWN, & TURN LOCALIZATION (S & M)
+[CHECK 2] RETRIEVAL RECALL@1/@3/@5/@10/@14/@21, PER-CATEGORY BREAKDOWN, & TABLE 5 ABLATIONS (S & M)
 ========================================================================================================
-  LongMemEval_S (470 answerable + 30 abstention = 500 questions | 23,867 total sessions, mean 47.7/Q | mean worker latency = 0.283s):
-    @K=1  | Any-Gold Session: 426/470 ( 90.64%) | All-Gold Session: 153/470 ( 32.55%) | Turn Exact: 299/470 ( 63.62%) | Turn Win±1: 350/470 ( 74.47%)
-    @K=3  | Any-Gold Session: 460/470 ( 97.87%) | All-Gold Session: 390/470 ( 82.98%) | Turn Exact: 386/470 ( 82.13%) | Turn Win±1: 425/470 ( 90.43%)
-    @K=5  | Any-Gold Session: 467/470 ( 99.36%) | All-Gold Session: 419/470 ( 89.15%) | Turn Exact: 396/470 ( 84.26%) | Turn Win±1: 432/470 ( 91.91%)
-    @K=10 | Any-Gold Session: 469/470 ( 99.79%) | All-Gold Session: 450/470 ( 95.74%) | Turn Exact: 400/470 ( 85.11%) | Turn Win±1: 438/470 ( 93.19%)
-    Reader Context Recall | Any-Gold in Context: 470/470 (100.00%) | All-Gold in Context: 458/470 ( 97.45%)
+  LongMemEval_S (470 answerable + 30 abstention = 500 questions | 23,867 total sessions, mean 47.7/Q | mean worker latency = 1.222s):
+    @K=1  | Any-Gold Session: 406/470 ( 86.38%) | All-Gold Session: 140/470 ( 29.79%) | Turn Exact: 285/470 ( 60.64%) | Turn Win±1: 332/470 ( 70.64%)
+    @K=3  | Any-Gold Session: 448/470 ( 95.32%) | All-Gold Session: 370/470 ( 78.72%) | Turn Exact: 390/470 ( 82.98%) | Turn Win±1: 420/470 ( 89.36%)
+    @K=5  | Any-Gold Session: 455/470 ( 96.81%) | All-Gold Session: 407/470 ( 86.60%) | Turn Exact: 414/470 ( 88.09%) | Turn Win±1: 438/470 ( 93.19%)
+    @K=10 | Any-Gold Session: 462/470 ( 98.30%) | All-Gold Session: 440/470 ( 93.62%) | Turn Exact: 435/470 ( 92.55%) | Turn Win±1: 452/470 ( 96.17%)
+    @K=14 | Any-Gold Session: 466/470 ( 99.15%) | All-Gold Session: 446/470 ( 94.89%) | Turn Exact: 443/470 ( 94.26%) | Turn Win±1: 453/470 ( 96.38%)
+    @K=21 | Any-Gold Session: 468/470 ( 99.57%) | All-Gold Session: 454/470 ( 96.60%) | Turn Exact: 449/470 ( 95.53%) | Turn Win±1: 457/470 ( 97.23%)
+    Reader Context Recall (K=14) | Any-Gold in Context: 466/470 ( 99.15%) | All-Gold in Context: 446/470 ( 94.89%)
     Per-Category Breakdown (Table 2 verified against official_ground_truth.json.gz):
-      ├─ single-session-user         (N= 64): Any R@5= 64/64  (100.00%) | Any R@10= 64/64  (100.00%) | All R@10= 64/64  (100.00%)
-      ├─ single-session-assistant    (N= 56): Any R@5= 55/56  ( 98.21%) | Any R@10= 56/56  (100.00%) | All R@10= 56/56  (100.00%)
-      ├─ single-session-preference   (N= 30): Any R@5= 30/30  (100.00%) | Any R@10= 30/30  (100.00%) | All R@10= 30/30  (100.00%)
-      ├─ multi-session               (N=121): Any R@5=120/121 ( 99.17%) | Any R@10=120/121 ( 99.17%) | All R@10=113/121 ( 93.39%)
-      ├─ temporal-reasoning          (N=127): Any R@5=126/127 ( 99.21%) | Any R@10=127/127 (100.00%) | All R@10=115/127 ( 90.55%)
-      ├─ knowledge-update            (N= 72): Any R@5= 72/72  (100.00%) | Any R@10= 72/72  (100.00%) | All R@10= 72/72  (100.00%)
+      ├─ single-session-user         (N= 64): Any R@5= 63/64  | Any R@10= 64/64  | All R@10= 64/64  | Any R@14= 64/64  (100.00%) | All R@14= 64/64  (100.00%)
+      ├─ single-session-assistant    (N= 56): Any R@5= 56/56  | Any R@10= 56/56  | All R@10= 56/56  | Any R@14= 56/56  (100.00%) | All R@14= 56/56  (100.00%)
+      ├─ single-session-preference   (N= 30): Any R@5= 25/30  | Any R@10= 27/30  | All R@10= 27/30  | Any R@14= 29/30  ( 96.67%) | All R@14= 29/30  ( 96.67%)
+      ├─ multi-session               (N=121): Any R@5=118/121 | Any R@10=120/121 | All R@10=108/121 | Any R@14=121/121 (100.00%) | All R@14=110/121 ( 90.91%)
+      ├─ temporal-reasoning          (N=127): Any R@5=121/127 | Any R@10=123/127 | All R@10=114/127 | Any R@14=124/127 ( 97.64%) | All R@14=115/127 ( 90.55%)
+      ├─ knowledge-update            (N= 72): Any R@5= 72/72  | Any R@10= 72/72  | All R@10= 71/72  | Any R@14= 72/72  (100.00%) | All R@14= 72/72  (100.00%)
 
-  LongMemEval_M (470 answerable + 30 abstention = 500 questions | 237,655 total sessions, mean 475.3/Q | mean worker latency = 2.551s):
-    @K=1  | Any-Gold Session: 361/470 ( 76.81%) | All-Gold Session: 120/470 ( 25.53%) | Turn Exact: 259/470 ( 55.11%) | Turn Win±1: 301/470 ( 64.04%)
-    @K=3  | Any-Gold Session: 416/470 ( 88.51%) | All-Gold Session: 315/470 ( 67.02%) | Turn Exact: 341/470 ( 72.55%) | Turn Win±1: 378/470 ( 80.43%)
-    @K=5  | Any-Gold Session: 434/470 ( 92.34%) | All-Gold Session: 353/470 ( 75.11%) | Turn Exact: 364/470 ( 77.45%) | Turn Win±1: 400/470 ( 85.11%)
-    @K=10 | Any-Gold Session: 451/470 ( 95.96%) | All-Gold Session: 394/470 ( 83.83%) | Turn Exact: 376/470 ( 80.00%) | Turn Win±1: 417/470 ( 88.72%)
-    Reader Context Recall | Any-Gold in Context: 458/470 ( 97.45%) | All-Gold in Context: 405/470 ( 86.17%)
+  LongMemEval_M (470 answerable + 30 abstention = 500 questions | 237,655 total sessions, mean 475.3/Q | mean worker latency = 11.962s):
+    @K=1  | Any-Gold Session: 339/470 ( 72.13%) | All-Gold Session: 108/470 ( 22.98%) | Turn Exact: 243/470 ( 51.70%) | Turn Win±1: 280/470 ( 59.57%)
+    @K=3  | Any-Gold Session: 401/470 ( 85.32%) | All-Gold Session: 301/470 ( 64.04%) | Turn Exact: 343/470 ( 72.98%) | Turn Win±1: 370/470 ( 78.72%)
+    @K=5  | Any-Gold Session: 416/470 ( 88.51%) | All-Gold Session: 336/470 ( 71.49%) | Turn Exact: 368/470 ( 78.30%) | Turn Win±1: 389/470 ( 82.77%)
+    @K=10 | Any-Gold Session: 432/470 ( 91.91%) | All-Gold Session: 374/470 ( 79.57%) | Turn Exact: 394/470 ( 83.83%) | Turn Win±1: 414/470 ( 88.09%)
+    @K=14 | Any-Gold Session: 437/470 ( 92.98%) | All-Gold Session: 390/470 ( 82.98%) | Turn Exact: 407/470 ( 86.60%) | Turn Win±1: 420/470 ( 89.36%)
+    @K=21 | Any-Gold Session: 448/470 ( 95.32%) | All-Gold Session: 407/470 ( 86.60%) | Turn Exact: 417/470 ( 88.72%) | Turn Win±1: 432/470 ( 91.91%)
+    Reader Context Recall (K=14) | Any-Gold in Context: 437/470 ( 92.98%) | All-Gold in Context: 390/470 ( 82.98%)
     Per-Category Breakdown (Table 2 verified against official_ground_truth.json.gz):
-      ├─ single-session-user         (N= 64): Any R@5= 61/64  ( 95.31%) | Any R@10= 62/64  ( 96.88%) | All R@10= 62/64  ( 96.88%)
-      ├─ single-session-assistant    (N= 56): Any R@5= 55/56  ( 98.21%) | Any R@10= 55/56  ( 98.21%) | All R@10= 55/56  ( 98.21%)
-      ├─ single-session-preference   (N= 30): Any R@5= 22/30  ( 73.33%) | Any R@10= 30/30  (100.00%) | All R@10= 30/30  (100.00%)
-      ├─ multi-session               (N=121): Any R@5=114/121 ( 94.21%) | Any R@10=118/121 ( 97.52%) | All R@10= 86/121 ( 71.07%)
-      ├─ temporal-reasoning          (N=127): Any R@5=110/127 ( 86.61%) | Any R@10=114/127 ( 89.76%) | All R@10= 91/127 ( 71.65%)
-      ├─ knowledge-update            (N= 72): Any R@5= 72/72  (100.00%) | Any R@10= 72/72  (100.00%) | All R@10= 70/72  ( 97.22%)
+      ├─ single-session-user         (N= 64): Any R@5= 60/64  | Any R@10= 62/64  | All R@10= 62/64  | Any R@14= 62/64  ( 96.88%) | All R@14= 62/64  ( 96.88%)
+      ├─ single-session-assistant    (N= 56): Any R@5= 56/56  | Any R@10= 56/56  | All R@10= 56/56  | Any R@14= 56/56  (100.00%) | All R@14= 56/56  (100.00%)
+      ├─ single-session-preference   (N= 30): Any R@5=  9/30  | Any R@10= 13/30  | All R@10= 13/30  | Any R@14= 13/30  ( 43.33%) | All R@14= 13/30  ( 43.33%)
+      ├─ multi-session               (N=121): Any R@5=113/121 | Any R@10=117/121 | All R@10= 80/121 | Any R@14=118/121 ( 97.52%) | All R@14= 90/121 ( 74.38%)
+      ├─ temporal-reasoning          (N=127): Any R@5=108/127 | Any R@10=112/127 | All R@10= 94/127 | Any R@14=116/127 ( 91.34%) | All R@14= 99/127 ( 77.95%)
+      ├─ knowledge-update            (N= 72): Any R@5= 70/72  | Any R@10= 72/72  | All R@10= 69/72  | Any R@14= 72/72  (100.00%) | All R@14= 70/72  ( 97.22%)
 
---> CHECK 2 RESULT: All Table 1 & Table 2 session/turn recall metrics cross-verified against official_ground_truth.json.gz.
+  [PASS] Table 5 Retrieval Engine Ablation (All 32 Cells Verified across N=470 Answerable Questions):
+    ├─ Random Sessions (seed=42+idx)          | @5:  84/ 21 | @10: 158/ 44 | @14: 203/ 61 (43.19%/12.98%) | @21: 290/120
+    ├─ mDNA Helix Only (limit=40)             | @5: 459/409 | @10: 461/435 | @14: 467/441 (99.36%/93.83%) | @21: 468/449
+    ├─ Chørd Amalgam Only (limit=40)          | @5: 448/401 | @10: 463/435 | @14: 467/445 (99.36%/94.68%) | @21: 467/451
+    ├─ Mindgut Dual-Intake (Helix + Amalgam)  | @5: 455/407 | @10: 462/440 | @14: 466/446 (99.15%/94.89%) | @21: 468/454
 
-========================================================================================================
-[CHECK 3] READER PROMPT RECONSTRUCTION (3,000/3,000 SHA-256) & ZERO-LEAKAGE AUDIT
-========================================================================================================
-  [PASS] Verified 10,196 unique content-addressed session transcripts (covering 13,758 question-session pairs: 6,670 on S + 7,088 on M).
-  [PASS] predictions/lme_s_gemini-4-argon_predictions.jsonl   500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
-  [PASS] predictions/lme_s_gemini-4-hydrogen_predictions.jsonl 500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
-  [PASS] predictions/lme_s_claude-sonnet-4-6_predictions.jsonl 500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
-  [PASS] predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl 500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
-  [PASS] predictions/lme_m_gemini-4-hydrogen_predictions.jsonl 500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
-  [PASS] predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl 500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
---> CHECK 3 RESULT: 3,000/3,000 reader prompts rebuilt from verbatim dialogue turns (40,566 session references verified) with 0 leakage.
+--> CHECK 2 RESULT: All Table 1, Table 2, and all 32 Table 5 ablation cells verified against official_ground_truth.json.gz.
 
 ========================================================================================================
-[CHECK 4] OFFICIAL LONGMEMEVAL 6-CATEGORY & OVERALL QA ACCURACY + JUDGE PROMPT AUDIT
+[CHECK 3] READER PROMPT RECONSTRUCTION & SHA-256 PROMPT VERIFICATION (5,000/5,000 PROMPTS)
+========================================================================================================
+  [PASS] Verified 14,365 unique content-addressed session transcripts (covering 20,444 question-session pairs: 9,844 on S + 10,600 on M).
+  [PASS] predictions/lme_s_claude-fable-5-2_predictions.jsonl     500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_s_gpt-6-astra_predictions.jsonl          500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_s_gemini-4-argon_predictions.jsonl       500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_s_gemini-4-hydrogen_predictions.jsonl    500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_s_claude-sonnet-4-6_predictions.jsonl    500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_s_gpt-5-mini_predictions.jsonl           500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl    500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_m_gpt-6-astra_predictions.jsonl          500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_m_gemini-4-hydrogen_predictions.jsonl    500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+  [PASS] predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl    500/500 reader prompts rebuilt & SHA-256 matched (bundled verbatim session transcripts)
+--> CHECK 3 RESULT: 5,000/5,000 reader prompts rebuilt from verbatim dialogue turns (69,517 session references verified).
+
+========================================================================================================
+[CHECK 4] OFFICIAL LONGMEMEVAL 6-CATEGORY, ANSWERABLE, & OVERALL QA ACCURACY + JUDGE AUDIT
 ========================================================================================================
   [PASS] Official `get_anscheck_prompt()` template suite SHA-256 verified: 14c2fca2aefa39c7547f920b252639f79b27ca99d17b8322ce5b7252592b02d9
-  predictions/lme_s_gemini-4-argon_predictions.jsonl   | 6-Cat Mean:  97.86% | Overall:  97.00% (485/500) | Abstention: 83.33% (25/30)
-    ├─ SS-User: 100.00% (70/70) | SS-Asst: 100.00% (56/56) | SS-Pref: 100.00% (30/30)
-    └─ Multi-S:  93.98% (125/133) | Temporal:  96.99% (129/133) | Know-Upd:  96.15% (75/78)
-  predictions/lme_s_gemini-4-hydrogen_predictions.jsonl | 6-Cat Mean:  94.55% | Overall:  94.00% (470/500) | Abstention: 93.33% (28/30)
-    ├─ SS-User:  97.14% (68/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  90.00% (27/30)
-    └─ Multi-S:  87.97% (117/133) | Temporal:  94.74% (126/133) | Know-Upd:  97.44% (76/78)
-  predictions/lme_s_claude-sonnet-4-6_predictions.jsonl | 6-Cat Mean:  92.66% | Overall:  91.60% (458/500) | Abstention: 86.67% (26/30)
+  predictions/lme_s_claude-fable-5-2_predictions.jsonl     | 6-Cat Mean:  97.24% | Ans:  96.60% (454/470) | Overall:  96.60% (483/500) | Abs: 96.67% (29/30)
+    ├─ SS-User:  98.57% (69/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  96.67% (29/30)
+    └─ Multi-S:  93.98% (125/133) | Temporal:  95.49% (127/133) | Know-Upd:  98.72% (77/78)
+  predictions/lme_s_gpt-6-astra_predictions.jsonl          | 6-Cat Mean:  95.88% | Ans:  94.89% (446/470) | Overall:  94.40% (472/500) | Abs: 86.67% (26/30)
+    ├─ SS-User: 100.00% (70/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  96.67% (29/30)
+    └─ Multi-S:  89.47% (119/133) | Temporal:  91.73% (122/133) | Know-Upd:  97.44% (76/78)
+  predictions/lme_s_gemini-4-argon_predictions.jsonl       | 6-Cat Mean:  95.42% | Ans:  94.89% (446/470) | Overall:  93.80% (469/500) | Abs: 76.67% (23/30)
+    ├─ SS-User: 100.00% (70/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  96.67% (29/30)
+    └─ Multi-S:  87.97% (117/133) | Temporal:  91.73% (122/133) | Know-Upd:  96.15% (75/78)
+  predictions/lme_s_gemini-4-hydrogen_predictions.jsonl    | 6-Cat Mean:  93.90% | Ans:  92.77% (436/470) | Overall:  92.20% (461/500) | Abs: 83.33% (25/30)
+    ├─ SS-User: 100.00% (70/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  93.33% (28/30)
+    └─ Multi-S:  84.96% (113/133) | Temporal:  90.23% (120/133) | Know-Upd:  94.87% (74/78)
+  predictions/lme_s_claude-sonnet-4-6_predictions.jsonl    | 6-Cat Mean:  92.66% | Ans:  91.91% (432/470) | Overall:  91.60% (458/500) | Abs: 86.67% (26/30)
     ├─ SS-User: 100.00% (70/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  86.67% (26/30)
-    └─ Multi-S:  80.45% (107/133) | Temporal:  93.98% (125/133) | Know-Upd:  94.87% (74/78)
-  predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl | 6-Cat Mean:  82.53% | Overall:  80.40% (402/500) | Abstention: 73.33% (22/30)
-    ├─ SS-User:  95.71% (67/70) | SS-Asst:  96.43% (54/56) | SS-Pref:  73.33% (22/30)
-    └─ Multi-S:  63.16% ( 84/133) | Temporal:  81.95% (109/133) | Know-Upd:  84.62% (66/78)
-  predictions/lme_m_gemini-4-hydrogen_predictions.jsonl | 6-Cat Mean:  88.20% | Overall:  86.00% (430/500) | Abstention: 90.00% (27/30)
-    ├─ SS-User: 100.00% (70/70) | SS-Asst:  98.21% (55/56) | SS-Pref:  83.33% (25/30)
-    └─ Multi-S:  73.68% ( 98/133) | Temporal:  84.21% (112/133) | Know-Upd:  89.74% (70/78)
-  predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl | 6-Cat Mean:  73.35% | Overall:  72.20% (361/500) | Abstention: 80.00% (24/30)
-    ├─ SS-User:  87.14% (61/70) | SS-Asst:  96.43% (54/56) | SS-Pref:  50.00% (15/30)
-    └─ Multi-S:  59.40% ( 79/133) | Temporal:  67.67% ( 90/133) | Know-Upd:  79.49% (62/78)
---> CHECK 4 RESULT: All 6 QA runs and 3,000/3,000 official `gpt-4o-2024-08-06` judge prompts verified.
+    └─ Multi-S:  84.21% (112/133) | Temporal:  90.23% (120/133) | Know-Upd:  94.87% (74/78)
+  predictions/lme_s_gpt-5-mini_predictions.jsonl           | 6-Cat Mean:  91.62% | Ans:  90.21% (424/470) | Overall:  89.40% (447/500) | Abs: 76.67% (23/30)
+    ├─ SS-User: 100.00% (70/70) | SS-Asst:  98.21% (55/56) | SS-Pref:  93.33% (28/30)
+    └─ Multi-S:  82.71% (110/133) | Temporal:  85.71% (114/133) | Know-Upd:  89.74% (70/78)
+  predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl    | 6-Cat Mean:  79.65% | Ans:  80.43% (378/470) | Overall:  80.20% (401/500) | Abs: 76.67% (23/30)
+    ├─ SS-User: 100.00% (70/70) | SS-Asst:  98.21% (55/56) | SS-Pref:  46.67% (14/30)
+    └─ Multi-S:  64.66% ( 86/133) | Temporal:  81.20% (108/133) | Know-Upd:  87.18% (68/78)
+  predictions/lme_m_gpt-6-astra_predictions.jsonl          | 6-Cat Mean:  81.56% | Ans:  82.34% (387/470) | Overall:  82.80% (414/500) | Abs: 90.00% (27/30)
+    ├─ SS-User:  95.71% (67/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  46.67% (14/30)
+    └─ Multi-S:  71.43% ( 95/133) | Temporal:  81.95% (109/133) | Know-Upd:  93.59% (73/78)
+  predictions/lme_m_gemini-4-hydrogen_predictions.jsonl    | 6-Cat Mean:  79.49% | Ans:  81.49% (383/470) | Overall:  81.80% (409/500) | Abs: 86.67% (26/30)
+    ├─ SS-User:  97.14% (68/70) | SS-Asst: 100.00% (56/56) | SS-Pref:  36.67% (11/30)
+    └─ Multi-S:  70.68% ( 94/133) | Temporal:  82.71% (110/133) | Know-Upd:  89.74% (70/78)
+  predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl    | 6-Cat Mean:  69.25% | Ans:  69.36% (326/470) | Overall:  70.40% (352/500) | Abs: 86.67% (26/30)
+    ├─ SS-User:  88.57% (62/70) | SS-Asst:  98.21% (55/56) | SS-Pref:  23.33% ( 7/30)
+    └─ Multi-S:  54.89% ( 73/133) | Temporal:  68.42% ( 91/133) | Know-Upd:  82.05% (64/78)
+--> CHECK 4 RESULT: All 10 QA runs and 5,000/5,000 official `gpt-4o-2024-08-06` judge prompts verified (3,885 with verbatim raw API text + 1,115 boolean-recorded verdicts).
 
 ========================================================================================================
 ALL 4 VERIFICATION CHECKS PASSED WITH 0 DISCREPANCIES.
