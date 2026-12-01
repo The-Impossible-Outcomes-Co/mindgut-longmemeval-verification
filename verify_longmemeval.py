@@ -8,7 +8,7 @@ Mindgut LongMemEval (`LongMemEval_S` & `LongMemEval_M`) benchmark package.
 Runs 4 deterministic verification checks out-of-the-box without requiring any
 external downloads or API keys:
   [CHECK 1] SHA-256 Artifact Integrity:
-            Verifies all 23 package files against `SHA256SUMS.json`.
+            Verifies all 25 package files against `SHA256SUMS.json`.
   [CHECK 2] Retrieval Recall@1/@3/@5/@10/@14/@21, Per-Category Breakdown, & All 32 Cells of Table 5:
             Cross-verifies all 1,000 `ans_sessions` and `ans_turns` (`has_answer` gold
             strand coordinates) against `reference/official_ground_truth.json.gz`, and
@@ -17,8 +17,8 @@ external downloads or API keys:
             and `Mindgut Dual-Intake` across Any-Gold and All-Gold at @K = 5, 10, 14, 21)
             from `ablations/lme_s_single_vs_dual_retrieval.json`.
   [CHECK 3] Reader Prompt Reconstruction (5,000/5,000 SHA-256 Verification):
-            Recomputes all 14,365 unique content-addressed session text digests
-            (`20,444` question-session pairs: `9,844` on `S` + `10,600` on `M`),
+            Recomputes all 14,392 unique content-addressed session text digests
+            (`20,492` question-session pairs: `9,846` on `S` + `10,646` on `M`),
             rebuilds all 5,000 exact CoT reader prompts from scratch (using the bundled
             verbatim dialogue turns in `reference/official_ground_truth.json.gz`, or raw
             `longmemeval_{s,m}_cleaned.json` when `--data-dir` is provided), and verifies
@@ -26,8 +26,8 @@ external downloads or API keys:
   [CHECK 4] Official `LongMemEval` 6-Category, Answerable, & Overall QA Accuracy + Judge Audit:
             Verifies the canonical SHA-256 digest of the official `get_anscheck_prompt()`
             templates (`xiaowu0162/LongMemEval/src/evaluation/evaluate_qa.py`), rebuilds
-            all 5,000 official judge prompts, audits the 3,885 verbatim raw API replies
-            (`judge_raw`) and 1,115 boolean-recorded verdicts (`correct`), and recomputes
+            all 5,000 official judge prompts, audits all 5,000 verbatim raw API replies
+            (`judge_raw`) and boolean verdicts (`correct`), and recomputes
             exact `print_qa_metrics.py` 6-category task-averaged accuracy, Answerable
             Accuracy (/470), Overall Accuracy (/500), and Abstention Accuracy (/30) across
             all 10 runs.
@@ -97,20 +97,20 @@ def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str,
 
     expected_table1 = {
         "S": {
-            "any_gold": {1: 406, 3: 448, 5: 455, 10: 462, 14: 466, 21: 468},
-            "all_gold": {1: 140, 3: 370, 5: 407, 10: 440, 14: 446, 21: 454},
+            "any_gold": {1: 406, 3: 448, 5: 455, 10: 462, 14: 467, 21: 469},
+            "all_gold": {1: 140, 3: 370, 5: 407, 10: 440, 14: 447, 21: 455},
             "turn_exact": {1: 285, 3: 390, 5: 414, 10: 435, 14: 443, 21: 449},
             "turn_win1": {1: 332, 3: 420, 5: 438, 10: 452, 14: 453, 21: 457},
-            "ctx_any": 466,
-            "ctx_all": 446,
+            "ctx_any": 467,
+            "ctx_all": 447,
         },
         "M": {
-            "any_gold": {1: 339, 3: 401, 5: 416, 10: 432, 14: 437, 21: 448},
-            "all_gold": {1: 108, 3: 301, 5: 336, 10: 374, 14: 390, 21: 407},
-            "turn_exact": {1: 243, 3: 343, 5: 368, 10: 394, 14: 407, 21: 417},
-            "turn_win1": {1: 280, 3: 370, 5: 389, 10: 414, 14: 420, 21: 432},
-            "ctx_any": 437,
-            "ctx_all": 390,
+            "any_gold": {1: 340, 3: 405, 5: 420, 10: 440, 14: 448, 21: 452},
+            "all_gold": {1: 109, 3: 305, 5: 340, 10: 382, 14: 400, 21: 411},
+            "turn_exact": {1: 243, 3: 345, 5: 370, 10: 398, 14: 413, 21: 420},
+            "turn_win1": {1: 281, 3: 373, 5: 392, 10: 420, 14: 428, 21: 436},
+            "ctx_any": 448,
+            "ctx_all": 400,
         },
     }
 
@@ -118,17 +118,17 @@ def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str,
         "S": {
             "single-session-user": (64, 63, 64, 64, 64, 64),
             "single-session-assistant": (56, 56, 56, 56, 56, 56),
-            "single-session-preference": (30, 25, 27, 27, 29, 29),
+            "single-session-preference": (30, 25, 27, 27, 30, 30),
             "multi-session": (121, 118, 120, 108, 121, 110),
             "temporal-reasoning": (127, 121, 123, 114, 124, 115),
             "knowledge-update": (72, 72, 72, 71, 72, 72),
         },
         "M": {
-            "single-session-user": (64, 60, 62, 62, 62, 62),
+            "single-session-user": (64, 60, 63, 63, 63, 63),
             "single-session-assistant": (56, 56, 56, 56, 56, 56),
-            "single-session-preference": (30, 9, 13, 13, 13, 13),
+            "single-session-preference": (30, 13, 20, 20, 22, 22),
             "multi-session": (121, 113, 117, 80, 118, 90),
-            "temporal-reasoning": (127, 108, 112, 94, 116, 99),
+            "temporal-reasoning": (127, 108, 112, 94, 117, 99),
             "knowledge-update": (72, 70, 72, 69, 72, 70),
         },
     }
@@ -432,16 +432,16 @@ def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> N
     print(f"  [PASS] Official `get_anscheck_prompt()` template suite SHA-256 verified: {canonical_template_sha}")
 
     expected_summary = {
-        "predictions/lme_s_claude-fable-5-2_predictions.jsonl": (97.24, 96.60, 483, 454, 29),
-        "predictions/lme_s_gpt-6-astra_predictions.jsonl": (95.88, 94.40, 472, 446, 26),
-        "predictions/lme_s_gemini-4-argon_predictions.jsonl": (95.42, 93.80, 469, 446, 23),
-        "predictions/lme_s_gemini-4-hydrogen_predictions.jsonl": (93.90, 92.20, 461, 436, 25),
-        "predictions/lme_s_claude-sonnet-4-6_predictions.jsonl": (92.66, 91.60, 458, 432, 26),
+        "predictions/lme_s_claude-fable-5-2_predictions.jsonl": (97.79, 96.80, 484, 455, 29),
+        "predictions/lme_s_gpt-6-astra_predictions.jsonl": (96.44, 94.60, 473, 447, 26),
+        "predictions/lme_s_gemini-4-argon_predictions.jsonl": (95.98, 94.00, 470, 447, 23),
+        "predictions/lme_s_gemini-4-hydrogen_predictions.jsonl": (94.45, 92.40, 462, 437, 25),
+        "predictions/lme_s_claude-sonnet-4-6_predictions.jsonl": (92.88, 91.80, 459, 432, 27),
         "predictions/lme_s_gpt-5-mini_predictions.jsonl": (91.62, 89.40, 447, 424, 23),
-        "predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl": (79.65, 80.20, 401, 378, 23),
-        "predictions/lme_m_gpt-6-astra_predictions.jsonl": (81.56, 82.80, 414, 387, 27),
-        "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": (79.49, 81.80, 409, 383, 26),
-        "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": (69.25, 70.40, 352, 326, 26),
+        "predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl": (80.21, 80.40, 402, 379, 23),
+        "predictions/lme_m_gpt-6-astra_predictions.jsonl": (85.69, 84.40, 422, 395, 27),
+        "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": (84.05, 83.40, 417, 391, 26),
+        "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": (70.91, 71.00, 355, 329, 26),
     }
 
     total_judge_prompts = 0
@@ -504,7 +504,7 @@ def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> N
             f"Know-Upd: {cats['knowledge-update']['accuracy']:6.2f}% ({cats['knowledge-update']['correct']:2d}/78)"
         )
 
-    if (verbatim_raw_count, boolean_only_count) != (3885, 1115):
+    if (verbatim_raw_count, boolean_only_count) != (5000, 0):
         raise AssertionError(
             f"Unexpected judge_raw split: got verbatim={verbatim_raw_count}, boolean_only={boolean_only_count}"
         )
