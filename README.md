@@ -67,8 +67,8 @@ python3 harness/evaluate_qa_and_judge.py --split M --predictions predictions/lme
 | **`LongMemEval_S`** | `Mindgut + gpt-5-mini` *(GA)* | **91.62%** | 90.21% (424/470) | 89.40% (447/500) | 76.67% (23/30) | `predictions/lme_s_gpt-5-mini_predictions.jsonl` |
 | **`LongMemEval_S`** | `Mindgut + gpt-4o-2024-08-06` *(GA)* | **80.21%** | 80.64% (379/470) | 80.40% (402/500) | 76.67% (23/30) | `predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl` |
 | **`LongMemEval_M`** | `Mindgut + gpt-6-astra` *(GA)* | **85.69%** | **84.04% (395/470)** | **84.40% (422/500)** | **90.00% (27/30)** | `predictions/lme_m_gpt-6-astra_predictions.jsonl` |
-| **`LongMemEval_M`** | `Mindgut + gemini-4-hydrogen` *(GA)* | **84.05%** | 83.19% (391/470) | 83.40% (417/500) | 86.67% (26/30) | `predictions/lme_m_gemini-4-hydrogen_predictions.jsonl` |
-| **`LongMemEval_M`** | `Mindgut + gpt-4o-2024-08-06` *(GA)* | **70.91%** | 70.00% (329/470) | 71.00% (355/500) | 86.67% (26/30) | `predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl` |
+| **`LongMemEval_M`** | `Mindgut + gemini-4-hydrogen` *(GA)* | **85.59%** | **84.04% (395/470)** | **84.20% (421/500)** | 86.67% (26/30) | `predictions/lme_m_gemini-4-hydrogen_predictions.jsonl` |
+| **`LongMemEval_M`** | `Mindgut + gpt-4o-2024-08-06` *(GA)* | **70.67%** | 69.79% (328/470) | 70.60% (353/500) | 83.33% (25/30) | `predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl` |
 
 *Session Headers & Complete 5,000/5,000 Judge Verification:* Across all 5,000 rows (`10` model runs × `500` questions), **100% (`5,000/5,000`) store both the verbatim `gpt-4o-2024-08-06` API string (`judge_raw`) and the parsed boolean verdict (`correct`)**, with **0 blank `judge_raw` rows**.
 
@@ -127,8 +127,8 @@ When the 14-session (~43,775-token) context buffer is stripped away and `gpt-4o-
     ├── lme_s_gpt-5-mini_predictions.jsonl                 # LongMemEval_S: Mindgut + gpt-5-mini (447/500, 91.62% 6-Cat)
     ├── lme_s_gpt-4o-2024-08-06_predictions.jsonl          # LongMemEval_S: Mindgut + gpt-4o-2024-08-06 (402/500, 80.21% 6-Cat)
     ├── lme_m_gpt-6-astra_predictions.jsonl                # LongMemEval_M: Mindgut + gpt-6-astra (422/500, 85.69% 6-Cat)
-    ├── lme_m_gemini-4-hydrogen_predictions.jsonl          # LongMemEval_M: Mindgut + gemini-4-hydrogen (417/500, 84.05% 6-Cat)
-    └── lme_m_gpt-4o-2024-08-06_predictions.jsonl          # LongMemEval_M: Mindgut + gpt-4o-2024-08-06 (355/500, 70.91% 6-Cat)
+    ├── lme_m_gemini-4-hydrogen_predictions.jsonl          # LongMemEval_M: Mindgut + gemini-4-hydrogen (421/500, 85.59% 6-Cat)
+    └── lme_m_gpt-4o-2024-08-06_predictions.jsonl          # LongMemEval_M: Mindgut + gpt-4o-2024-08-06 (353/500, 70.67% 6-Cat)
 ```
 
 ---

@@ -137,46 +137,26 @@ def build_qa_prompt(
                 role, content = t[0], t[1].strip()
             turn_lines.append(f"{role}: {content}")
         sess_str = "\n\n".join(turn_lines)
-        if include_rank_header:
-            history_parts.append(
-                f"### Session {i+1} (Retrieval Rank #{r_idx}):\n"
-                f"Session Date: {c_date}\n"
-                f"Session Content:\n\n{sess_str}\n"
-            )
-        else:
-            history_parts.append(
-                f"### Session {i+1}:\n"
-                f"Session Date: {c_date}\n"
-                f"Session Content:\n\n{sess_str}\n"
-            )
+        history_parts.append(
+            f"### Session {i+1}:\n"
+            f"Session Date: {c_date}\n"
+            f"Session Content:\n\n{sess_str}\n"
+        )
 
     history_string = "\n".join(history_parts)
     q_date = entry.get("question_date", "")
     q_str = entry.get("question", "")
 
-    if include_rank_header:
-        prompt = (
-            "I will give you several history chats between you and a user. "
-            "Please answer the question based on the relevant chat history "
-            "(prioritizing the highest-ranked retrieved sessions when distractor sessions are present). "
-            "Answer the question step by step: first extract all the relevant information "
-            "and then reason over the information to get a direct, definitive answer.\n\n\n"
-            f"History Chats:\n\n{history_string}\n\n"
-            f"Current Date: {q_date}\n"
-            f"Question: {q_str}\n"
-            "Answer (step by step):"
-        )
-    else:
-        prompt = (
-            "I will give you several history chats between you and a user. "
-            "Please answer the question based on the relevant chat history. "
-            "Answer the question step by step: first extract all the relevant information "
-            "and then reason over the information to get the answer.\n\n\n"
-            f"History Chats:\n\n{history_string}\n\n"
-            f"Current Date: {q_date}\n"
-            f"Question: {q_str}\n"
-            "Answer (step by step):"
-        )
+    prompt = (
+        "I will give you several history chats between you and a user. "
+        "Please answer the question based on the relevant chat history. "
+        "Answer the question step by step: first extract all the relevant information "
+        "and then reason over the information to get the answer.\n\n\n"
+        f"History Chats:\n\n{history_string}\n\n"
+        f"Current Date: {q_date}\n"
+        f"Question: {q_str}\n"
+        "Answer (step by step):"
+    )
     return prompt, [c[2] for c in chunks]
 
 

@@ -440,8 +440,8 @@ def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> N
         "predictions/lme_s_gpt-5-mini_predictions.jsonl": (91.62, 89.40, 447, 424, 23),
         "predictions/lme_s_gpt-4o-2024-08-06_predictions.jsonl": (80.21, 80.40, 402, 379, 23),
         "predictions/lme_m_gpt-6-astra_predictions.jsonl": (85.69, 84.40, 422, 395, 27),
-        "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": (84.05, 83.40, 417, 391, 26),
-        "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": (70.91, 71.00, 355, 329, 26),
+        "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": (85.59, 84.20, 421, 395, 26),
+        "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": (70.67, 70.60, 353, 328, 25),
     }
 
     total_judge_prompts = 0

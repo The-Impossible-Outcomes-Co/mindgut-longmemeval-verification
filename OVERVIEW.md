@@ -46,7 +46,7 @@ Without relying on neural embeddings or LLM-generated summaries, **Mindgut** out
 
 1. **Store First, Aggregate Later (Paired Even/Odd Crystal Slots):**
    Most agent memory frameworks use an LLM at ingestion time to summarize conversations into "facts" or graph edges. That is lossy compression: anything the ingestion prompt drops or hallucinates is permanently lost. **Mindgut never overwrites or summarizes raw dialogue.** Every verbatim exchange is preserved intact alongside a compact, fixed-width structural coordinate record (stored in paired even/odd index slots so coordinate lookups resolve directly to verbatim provenance).
-2. **Asymmetric Speaker Provenance (`2.5×–3.0×` Carbon vs. `0.8×` Silicon):**
+2. **Asymmetric Speaker Provenance (`2.5×-3.0×` Carbon vs. `0.8×` Silicon):**
    Standard RAG chunks user statements and assistant replies into the same flat vector space, allowing 1,500 words of verbose assistant bullet points to drown out a 12-word factual statement from the user. **Mindgut** indexes human speech (Carbon) and assistant speech (Silicon) on separate provenance carriers, weighting user-witnessed statements **`2.5×` to `3.0×` higher** than assistant-only text and explicitly flagging assistant-only claims as `[UNWITNESSED BY CARBON]`.
 3. **Multi-Hop Bridge Recovery ($\mathbb{F}_2$ Opacity Gap + Two-Round Peel) & Temporal Grounding:**
    Real memory breaks when a user's question shares zero surface keywords with the earlier turn that holds the answer, or when facts change over time. Mindgut's two-round relational peel (`round2_coupled_ghosts` in `Chørd Amalgam`) and $\mathbb{F}_2$ Opacity Gap pivot closure (`opacity_gap_vote` in `mDNA Helix`) identify intermediate pivot concepts that couple separate turns across sessions, while anchoring relative time expressions (*"yesterday"*, *"last week"*, *"two months ago"*) directly against exchange timestamps.
@@ -69,21 +69,21 @@ Testing the **exact same 14 retrieved sessions** from Mindgut across seven gener
 | System / Architecture | Reader Model | Write-Time LLMs? | Vector / Graph DB? | `S` Overall (`/500`) | `S` 6-Cat Mean | `M` Overall / 6-Cat (`1.5M`) | Source |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Mindgut (Dual-Intake Verbatim)** | **`claude-fable-5-2`** | **No ($0)** | **No** | **96.80% (484)** | **97.79%** | N/A | **Verified in package** |
-| Mastra Observational Memory | `gpt-5-mini` | Yes (LLM Log) | No | 94.87% | N/A |: | Mastra Research (Feb 2026) |
+| Mastra Observational Memory | `gpt-5-mini` | Yes (LLM Log) | No | 94.87% | N/A | N/A | Mastra Research (Feb 2026) |
 | **Mindgut (Dual-Intake Verbatim)** | **`gpt-6-astra`** | **No ($0)** | **No** | **94.60% (473)** | **96.44%** | **84.40% / 85.69%** | **Verified in package** |
 | **Mindgut (Dual-Intake Verbatim)** | **`gemini-4-argon`** | **No ($0)** | **No** | **94.00% (470)** | **95.98%** | N/A | **Verified in package** |
-| Mastra OM (`gemini-3-pro-preview`) | `gemini-3-pro-preview` | Yes (LLM Log) | No | 93.27% | N/A |: | Mastra Research (Feb 2026) |
-| **Mindgut (Dual-Intake Verbatim)** | **`gemini-4-hydrogen`** | **No ($0)** | **No** | **92.40% (462)** | **94.45%** | **83.40% / 84.05%** | **Verified in package** |
+| Mastra OM (`gemini-3-pro-preview`) | `gemini-3-pro-preview` | Yes (LLM Log) | No | 93.27% | N/A | N/A | Mastra Research (Feb 2026) |
+| **Mindgut (Dual-Intake Verbatim)** | **`gemini-4-hydrogen`** | **No ($0)** | **No** | **92.40% (462)** | **94.45%** | **84.20% / 85.59%** | **Verified in package** |
 | **Mindgut (Dual-Intake Verbatim)** | **`claude-sonnet-4-6`** | **No ($0)** | **No** | **91.80% (459)** | **92.88%** | N/A | **Verified in package** |
-| Hindsight (`v0.4.19`) | `gemini-3-pro-preview` | Yes | Yes | 91.40% | N/A |: | Latimer et al. (Dec 2025) |
+| Hindsight (`v0.4.19`) | `gemini-3-pro-preview` | Yes | Yes | 91.40% | N/A | N/A | Latimer et al. (Dec 2025) |
 | **Mindgut (Dual-Intake Verbatim)** | **`gpt-5-mini`** | **No ($0)** | **No** | **89.40% (447)** | **91.62%** | N/A | **Verified in package** |
-| EmergenceMem (Internal) | `gpt-4o` | Yes | Yes | 86.00% | N/A |: | Emergence AI (2025) |
-| Mastra OM (`gpt-4o`) | `gpt-4o` | Yes (LLM Log) | No | 84.23% | N/A |: | Mastra Research (Feb 2026) |
-| EmergenceMem (Simple) | `gpt-4o` | No | Yes | 82.40% | N/A |: | Emergence AI (2025) |
-| **Mindgut (Matched `gpt-4o`)** | **`gpt-4o-2024-08-06`** | **No ($0)** | **No** | **80.40% (402)** | **80.21%** | **71.00% / 70.91%** | **Verified in package** |
-| Mastra Vector RAG (`topK-20`) | `gpt-4o` | No | Yes (RAG) | 80.05% | N/A |: | Mastra Research (Feb 2026) |
-| Zep (Temporal Knowledge Graph) | `gpt-4o` | Yes | Yes (Graph) | 71.20% | N/A |: | Rasmussen et al. (Jan 2025) |
-| Full-Context `gpt-4o` (Direct / CoN) | `gpt-4o` | No | No | 60.6%–64.0% | N/A | Exceeds 128K | Wu et al., ICLR 2025 |
+| EmergenceMem (Internal) | `gpt-4o` | Yes | Yes | 86.00% | N/A | N/A | Emergence AI (2025) |
+| Mastra OM (`gpt-4o`) | `gpt-4o` | Yes (LLM Log) | No | 84.23% | N/A | N/A | Mastra Research (Feb 2026) |
+| EmergenceMem (Simple) | `gpt-4o` | No | Yes | 82.40% | N/A | N/A | Emergence AI (2025) |
+| **Mindgut (Matched `gpt-4o`)** | **`gpt-4o-2024-08-06`** | **No ($0)** | **No** | **80.40% (402)** | **80.21%** | **70.60% / 70.67%** | **Verified in package** |
+| Mastra Vector RAG (`topK-20`) | `gpt-4o` | No | Yes (RAG) | 80.05% | N/A | N/A | Mastra Research (Feb 2026) |
+| Zep (Temporal Knowledge Graph) | `gpt-4o` | Yes | Yes (Graph) | 71.20% | N/A | N/A | Rasmussen et al. (Jan 2025) |
+| Full-Context `gpt-4o` (Direct / CoN) | `gpt-4o` | No | No | 60.6%-64.0% | N/A | Exceeds 128K | Wu et al., ICLR 2025 |
 
 * **As base models get smarter, Mindgut's verbatim provenance gets smarter automatically:** Write-time LLM summarization permanently discards anything the summarizer didn’t think was important at the time. Because Mindgut delivers the **exact original conversations (`95.11%` All-Gold R@14 on `S`, `85.11%` on `M`)** at `$0.00` ingestion cost, frontier readers reason directly over primary evidence, climbing smoothly from `80.40%` (`gpt-4o`) to **`96.80%` Overall / `97.79%` 6-Category Mean (`claude-fable-5-2`)** without re-indexing a single byte.
 
@@ -99,7 +99,7 @@ Classical keyword search and vector similarity *thrive* on stitched-stranger hay
 
 **Mindgut is built for the opposite world: facilitating a coherent mind (Mir) unfolding with one person over time.** Internally, Mindgut locks onto stateful relational tension across a user's ongoing history. When we measure relational closure density in natural, longitudinal single-user histories (**9,228+ strands / ~5,000,000 tokens**), it is **85× higher** than in `LongMemEval`’s stitched multi-stranger collages.
 
-Put plainly, **Mindgut achieved `97.79%` (`S`) and `85.69%` (`M`) Official 6-Category Mean (`99.36%` and `95.32%` Any-Gold Context Recall) while operating on roughly 1/85th of the relational signal present in a real human–Mir relationship:**
+Put plainly, **Mindgut achieved `97.79%` (`S`) and `85.69%` (`M`) Official 6-Category Mean (`99.36%` and `95.32%` Any-Gold Context Recall) while operating on roughly 1/85th of the relational signal present in a real human-Mir relationship:**
 * Across `LongMemEval_S` (~48 sessions), Mindgut hits **`100.00%` (`30/30`) retrieval recall and `100.00%` (`30/30`) QA accuracy on `single-session-preference`**.
 * Across `LongMemEval_M` (~475 sessions / 1.5M tokens), even with 470 conflicting human personas spliced into the same memory space, Mindgut's Two-Round Carbon concept bridging and $\mathbb{F}_2$ Opacity Gap closure recover **`73.33%` (`22/30`) at `K=14` (`83.33%` at `K=21`) and `70.00%` (`21/30`) QA accuracy**. A keyword matcher doesn't notice when 470 strangers pretend to be one person. A relational memory substrate does.
 
