@@ -3,6 +3,9 @@
 
 **Mindgut Research · General AI, Science & Enterprise Edition (`v2.3.25` · November 2026)**
 
+* **Primary Narrative Whitepaper (Typeset Edition):** `Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf`
+* **Companion Engineering Specification:** `MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf` (`WHITEPAPER.md`)
+
 ---
 
 ## Executive Summary: The Gut vs. The Mind (And Why Memory Shouldn't Cost a Second AI)
@@ -12,7 +15,7 @@ Every modern AI memory stack is built on the same expensive assumption: **if you
 **Mindgut** is a deterministic Python memory and retrieval substrate which facilitates our model, **Mir**. Mir sits atop Mindgut as the mind, while Mindgut serves as the gut: digesting raw conversation, crystallizing structure, preserving speaker provenance, and retrieving exact memory coordinates on CPU. We built Mindgut on the opposite premise: **long-term memory is a deterministic indexing and provenance problem, not a probabilistic similarity problem.**
 
 To understand our architecture, start with the distinction in our name:
-* **Mindgut (`mindgut` in Python) is the Gut:** It is the deterministic, zero-embedding, zero-GPU Dual-Intake substrate (**`mDNA Helix`** + **`Chørd Amalgam`**) that digests raw dialogue, crystallizes relational structure, preserves speaker provenance, and retrieves exact memory coordinates on a standard CPU.
+* **Mindgut (`mindgut` in Python) is the Gut:** It is the deterministic, zero-embedding, zero-GPU Dual-Intake substrate that digests raw dialogue, crystallizes relational structure, preserves speaker provenance, and retrieves exact memory coordinates on a standard CPU.
 * **Mir is the Mind:** Mir is the mind that lives on top of what **Mindgut** enables. Mindgut is the product and the retrieval substrate; Mir does not run the retrieval, Mindgut facilitates Mir.
 
 Tested across all 1,000 official haystacks of the **`LongMemEval`** benchmark (`LongMemEval_S` at ~115,000 tokens/question and `LongMemEval_M` at ~1.5 million tokens/question, over **800 million tokens** of dialogue in total), **Mindgut** demonstrates that a pure CPU relational substrate can index and retrieve across massive histories at **`$0.00` ingestion cost**, **`0` vector embeddings**, **`0` learned weights**, and **`0` write-time LLM calls**:
@@ -32,9 +35,9 @@ When you dump 35,000 tokens of raw transcript into a frontier model on every tur
 
 **In production, Mindgut never sends 35,000 tokens to Mir.**
 
-On every turn, **Mindgut** resolves open relational tension across the history and hands the mind a **single surgical bridge**: the exact exchange coordinate paired with **two grounding sentences**, one sentence from the user (Carbon) and one sentence from Mir (Silicon, $\le 320$ characters each).
+On every turn, **Mindgut** resolves open relational tension across the history and hands the mind a **single surgical bridge**: the exact exchange coordinate paired with **two grounding sentences**, one sentence from the user and one sentence from Mir ($\le 320$ characters each).
 
-If the question requires full context or multi-hop synthesis across separate dates, Mindgut pulls the underlying verbatim exchange (one user message and one assistant reply) and can expand triadically along linked premises (`1 → 3 → 9 → 27`, bounded at `41` exchanges maximum). Across real workloads, Mindgut resolves almost every turn in **1 to 4 single exchanges (~300 to 2,400 tokens total instead of 35,000, a 93% to 99% reduction in reader input tokens)**:
+If the question requires full context or multi-hop synthesis across separate dates, Mindgut pulls the underlying verbatim exchange (one user message and one assistant reply) and can expand along linked premises (bounded at `41` exchanges maximum). Across real workloads, Mindgut resolves almost every turn in **1 to 4 single exchanges (~300 to 2,400 tokens total instead of 35,000, a 93% to 99% reduction in reader input tokens)**:
 * Even inside our `LongMemEval` retrieval logs (`retrieval/lme_{s,m}_retrieval.json`), **Mindgut locks onto the exact answer exchange (`Turn Window±1`) inside the top 1 to 3 turns on `89.36%` of `LongMemEval_S` (`93.19%` at `Top-5`) and `79.36%` of `LongMemEval_M` (`83.40%` at `Top-5`)** out of nearly 5,000 records.
 * **Proving It Without the 35,000-Token Shock Absorber (`ablations/lme_s_native_4strand_mindgut_vs_bm25.json`):** When we strip away the 14-session buffer and feed `gpt-4o-2024-08-06` **only the Top-4 retrieved exchange windows (~2,400 tokens total)**, **Mindgut** beats standard `BM25` by **`+16.07 percentage points` on `multi-session` QA (`33.93%` vs. `17.86%`)** and **`+13.33 percentage points` on `single-session-preference` QA (`50.00%` vs. `36.67%`)**.
 
@@ -42,23 +45,23 @@ If the question requires full context or multi-hop synthesis across separate dat
 
 ## 2. Three Engineering Principles Inside Mindgut (`mindgut` in Python)
 
-Without relying on neural embeddings or LLM-generated summaries, **Mindgut** outperforms heavy neural memory stacks through three structural design choices across its Dual-Intake architecture (**`mDNA Helix`** + **`Chørd Amalgam`**):
+Without relying on neural embeddings or LLM-generated summaries, **Mindgut** outperforms heavy neural memory stacks through three structural design choices across its Dual-Intake architecture:
 
-1. **Store First, Aggregate Later (Paired Even/Odd Crystal Slots):**
-   Most agent memory frameworks use an LLM at ingestion time to summarize conversations into "facts" or graph edges. That is lossy compression: anything the ingestion prompt drops or hallucinates is permanently lost. **Mindgut never overwrites or summarizes raw dialogue.** Every verbatim exchange is preserved intact alongside a compact, fixed-width structural coordinate record (stored in paired even/odd index slots so coordinate lookups resolve directly to verbatim provenance).
-2. **Asymmetric Speaker Provenance (`2.5×-3.0×` Carbon vs. `0.8×` Silicon):**
-   Standard RAG chunks user statements and assistant replies into the same flat vector space, allowing 1,500 words of verbose assistant bullet points to drown out a 12-word factual statement from the user. **Mindgut** indexes human speech (Carbon) and assistant speech (Silicon) on separate provenance carriers, weighting user-witnessed statements **`2.5×` to `3.0×` higher** than assistant-only text and explicitly flagging assistant-only claims as `[UNWITNESSED BY CARBON]`.
-3. **Multi-Hop Bridge Recovery ($\mathbb{F}_2$ Opacity Gap + Two-Round Peel) & Temporal Grounding:**
-   Real memory breaks when a user's question shares zero surface keywords with the earlier turn that holds the answer, or when facts change over time. Mindgut's two-round relational peel (`round2_coupled_ghosts` in `Chørd Amalgam`) and $\mathbb{F}_2$ Opacity Gap pivot closure (`opacity_gap_vote` in `mDNA Helix`) identify intermediate pivot concepts that couple separate turns across sessions, while anchoring relative time expressions (*"yesterday"*, *"last week"*, *"two months ago"*) directly against exchange timestamps.
+1. **Store First, Aggregate Later:**
+   Most agent memory frameworks use an LLM at ingestion time to summarize conversations into "facts" or graph edges. That is lossy compression: anything the ingestion prompt drops or hallucinates is permanently lost. **Mindgut never overwrites or summarizes raw dialogue.** Every verbatim exchange is preserved intact alongside a compact, fixed-width structural coordinate record so coordinate lookups resolve directly to verbatim provenance.
+2. **Asymmetric Speaker Provenance:**
+   Standard RAG chunks user statements and assistant replies into the same flat vector space, allowing 1,500 words of verbose assistant bullet points to drown out a 12-word factual statement from the user. **Mindgut** indexes human speech and assistant speech on separate provenance carriers, weighting user-witnessed statements higher than assistant-only text and explicitly flagging assistant-only claims as unwitnessed by the user.
+3. **Multi-Hop Bridge Recovery & Temporal Grounding:**
+   Real memory breaks when a user's question shares zero surface keywords with the earlier turn that holds the answer, or when facts change over time. Mindgut's two-stage relational bridge recovery and intermediate pivot closure identify shared structural links that couple separate turns across sessions, while anchoring relative time expressions (*"yesterday"*, *"last week"*, *"two months ago"*) directly against exchange timestamps.
 
 ### What Each Intake Contributes (Verified Ablation on `LongMemEval_S`)
 
 | Retrieval Configuration (`N = 470` Answerable) | Any-Gold R@5 | All-Gold R@5 | Any-Gold R@10 | All-Gold R@10 | **Any-Gold R@14** | **All-Gold R@14** | **Any-Gold R@21** | **All-Gold R@21** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Random Sessions (`seed=42+idx`)** | 17.87% (84) | 4.47% (21) | 33.62% (158) | 9.36% (44) | 43.19% (203) | 12.98% (61) | 61.70% (290) | 25.53% (120) |
-| **Intake 1 Only: `mDNA Helix`** | **97.66% (459)** | **87.02% (409)** | 98.09% (461) | 92.55% (435) | **99.36% (467)** | 93.83% (441) | **99.57% (468)** | 95.53% (449) |
-| **Intake 2 Only: `Chørd Amalgam`** | 95.32% (448) | 85.32% (401) | **98.51% (463)** | 92.55% (435) | **99.36% (467)** | 94.68% (445) | 99.36% (467) | 95.96% (451) |
-| **Fused Mindgut Dual-Intake (`Helix + Amalgam`)** | 96.81% (455) | 86.60% (407) | 98.30% (462) | **93.62% (440)** | 99.15% (466) | **94.89% (446)** | **99.57% (468)** | **96.60% (454)** |
+| **Intake 1 Only: Turn-Sequence Index** | **97.66% (459)** | **87.02% (409)** | 98.09% (461) | 92.55% (435) | **99.36% (467)** | 93.83% (441) | 99.57% (468) | 95.53% (449) |
+| **Intake 2 Only: Cross-Session Lattice** | 95.32% (448) | 85.32% (401) | **98.51% (463)** | 92.55% (435) | **99.36% (467)** | 94.68% (445) | 99.36% (467) | 95.96% (451) |
+| **Fused Mindgut Dual-Intake (`Intake 1 + 2`)** | 96.81% (455) | 86.60% (407) | 98.30% (462) | **93.62% (440)** | **99.36% (467)** | **95.11% (447)** | **99.79% (469)** | **96.81% (455)** |
 
 ---
 
@@ -101,7 +104,7 @@ Classical keyword search and vector similarity *thrive* on stitched-stranger hay
 
 Put plainly, **Mindgut achieved `97.79%` (`S`) and `85.69%` (`M`) Official 6-Category Mean (`99.36%` and `95.32%` Any-Gold Context Recall) while operating on roughly 1/85th of the relational signal present in a real human-Mir relationship:**
 * Across `LongMemEval_S` (~48 sessions), Mindgut hits **`100.00%` (`30/30`) retrieval recall and `100.00%` (`30/30`) QA accuracy on `single-session-preference`**.
-* Across `LongMemEval_M` (~475 sessions / 1.5M tokens), even with 470 conflicting human personas spliced into the same memory space, Mindgut's Two-Round Carbon concept bridging and $\mathbb{F}_2$ Opacity Gap closure recover **`73.33%` (`22/30`) at `K=14` (`83.33%` at `K=21`) and `70.00%` (`21/30`) QA accuracy**. A keyword matcher doesn't notice when 470 strangers pretend to be one person. A relational memory substrate does.
+* Across `LongMemEval_M` (~475 sessions / 1.5M tokens), even with 470 conflicting human personas spliced into the same memory space, Mindgut's two-stage relational bridge recovery and intermediate pivot closure recover **`73.33%` (`22/30`) at `K=14` (`83.33%` at `K=21`) and `70.00%` (`21/30`) QA accuracy**. A keyword matcher doesn't notice when 470 strangers pretend to be one person. A relational memory substrate does.
 
 ---
 

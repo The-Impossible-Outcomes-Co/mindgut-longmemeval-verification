@@ -13,7 +13,7 @@ external downloads or API keys:
             Cross-verifies all 1,000 `ans_sessions` and `ans_turns` (`has_answer` gold
             strand coordinates) against `reference/official_ground_truth.json.gz`, and
             recomputes and asserts every cell of Table 1, Table 2, and all 32 cells of
-            Table 5 (`Random`, `mDNA Helix Only`, `Chørd Amalgam Only`,
+            Table 5 (`Random`, `Intake 1 Only (Turn-Sequence Index)`, `Intake 2 Only (Cross-Session Lattice)`,
             and `Mindgut Dual-Intake` across Any-Gold and All-Gold at @K = 5, 10, 14, 21)
             from `ablations/lme_s_single_vs_dual_retrieval.json`.
   [CHECK 3] Reader Prompt Reconstruction (5,000/5,000 SHA-256 Verification):
@@ -263,9 +263,9 @@ def verify_check_2_retrieval(gt_all: Dict[str, Any]) -> Dict[str, List[Dict[str,
 
     expected_table5 = [
         ("Random Sessions (seed=42+idx)", "random_top_sessions", {5: (84, 21), 10: (158, 44), 14: (203, 61), 21: (290, 120)}),
-        ("mDNA Helix Only (limit=40)", "helix_only_top_sessions", {5: (459, 409), 10: (461, 435), 14: (467, 441), 21: (468, 449)}),
-        ("Chørd Amalgam Only (limit=40)", "amalgam_only_top_sessions", {5: (448, 401), 10: (463, 435), 14: (467, 445), 21: (467, 451)}),
-        ("Mindgut Dual-Intake (Helix + Amalgam)", "dual_intake_top_sessions", {5: (455, 407), 10: (462, 440), 14: (466, 446), 21: (468, 454)}),
+        ("Intake 1 Only: Turn-Sequence Index", "intake_1_only_top_sessions", {5: (459, 409), 10: (461, 435), 14: (467, 441), 21: (468, 449)}),
+        ("Intake 2 Only: Cross-Session Lattice", "intake_2_only_top_sessions", {5: (448, 401), 10: (463, 435), 14: (467, 445), 21: (467, 451)}),
+        ("Mindgut Dual-Intake (Intake 1 + 2)", "dual_intake_top_sessions", {5: (455, 407), 10: (462, 440), 14: (467, 447), 21: (469, 455)}),
     ]
 
     print("  [PASS] Table 5 Retrieval Engine Ablation (All 32 Cells Verified across N=470 Answerable Questions):")

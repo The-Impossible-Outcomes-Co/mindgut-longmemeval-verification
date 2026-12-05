@@ -2,17 +2,18 @@
 
 **Mindgut Research · Engineering & Verification Whitepaper (`v2.3.25` · November 2026)**
 
+* **Primary Narrative Whitepaper (Typeset Edition):** `Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf`
 * **Companion Overview (General AI, Science & Enterprise Edition):** `MINDGUT_LONGMEMEVAL_OVERVIEW.pdf` (`OVERVIEW.md`)
 * **Benchmark:** `LongMemEval` (Wu et al., ICLR 2025, MIT License)
 * **Splits:** `LongMemEval_S` (500 Qs, mean 47.7 sessions / ~115K tok; 23,867 sessions; 277 MB) & `LongMemEval_M` (500 Qs, mean 475.3 sessions / ~1.5M tok; 237,655 sessions; 2.74 GB)
-* **Memory & Retrieval Substrate:** **Mindgut** Dual-Intake Deterministic Python CPU Engine (`mDNA Helix` + `Chørd Amalgam`, `v2.3.25`; 0 Embeddings, 0 Write-Time LLMs, `$0.00` Ingest), the retrieval substrate that powers **Mir**
+* **Memory & Retrieval Substrate:** **Mindgut** Dual-Intake Deterministic Python CPU Engine (`v2.3.25`; 0 Embeddings, 0 Write-Time LLMs, `$0.00` Ingest), the retrieval substrate that powers **Mir**
 * **Official Judge:** `gpt-4o-2024-08-06` (`temperature=0`, `max_tokens=10`, unmodified `evaluate_qa.py` templates; 5,000/5,000 verbatim `judge_raw` strings verified)
 
 ---
 
 ## Abstract
 
-Long-term conversational memory for large language models faces a fundamental architectural trade-off: full-context prompting degrades in accuracy (`60.6%-64.0%` on `LongMemEval_S` in Wu et al., ICLR 2025, Fig. 3(b)) and incurs high per-query token cost (`~$1,875` across 500 queries at 1.5M tokens/query at `$2.50/1M` input tokens), whereas contemporary agentic memory systems rely on write-time LLM extraction pipelines or vector/graph databases during ingestion. We evaluate **Mindgut**, the deterministic, zero-LLM-ingestion, zero-embedding Dual-Intake Python memory substrate (`mDNA Helix` + `Chørd Amalgam`) that facilitates **Mir**, across the full 500-question **`LongMemEval_S`** (~115K tokens/question) and 500-question **`LongMemEval_M`** (~1.5M tokens/question, ~750M tokens total) benchmarks across 10 reader runs spanning Anthropic, OpenAI, and Google DeepMind models.
+Long-term conversational memory for large language models faces a fundamental architectural trade-off: full-context prompting degrades in accuracy (`60.6%-64.0%` on `LongMemEval_S` in Wu et al., ICLR 2025, Fig. 3(b)) and incurs high per-query token cost (`~$1,875` across 500 queries at 1.5M tokens/query at `$2.50/1M` input tokens), whereas contemporary agentic memory systems rely on write-time LLM extraction pipelines or vector/graph databases during ingestion. We evaluate **Mindgut**, the deterministic, zero-LLM-ingestion, zero-embedding Dual-Intake Python memory substrate that facilitates **Mir**, across the full 500-question **`LongMemEval_S`** (~115K tokens/question) and 500-question **`LongMemEval_M`** (~1.5M tokens/question, ~750M tokens total) benchmarks across 10 reader runs spanning Anthropic, OpenAI, and Google DeepMind models.
 
 > **Mindgut (The Gut) vs. Mir (The Mind):** **Mindgut** (`mindgut` in Python) is the memory and retrieval substrate, the *gut* that digests, crystallizes, indexes, and retrieves verbatim provenance on CPU. **Mir** is the *mind* that Mindgut enables. Throughout this benchmark, Stage 1 retrieval is performed entirely by **Mindgut** on CPU, and Stage 2 passes Mindgut's retrieved context directly to standard reader LLMs (`claude-fable-5-2`, `gpt-6-astra`, `gemini-4-argon`, `gemini-4-hydrogen`, `claude-sonnet-4-6`, `gpt-5-mini`, and `gpt-4o-2024-08-06`).
 
@@ -49,10 +50,10 @@ Across the 500 questions in each split, **470 are answerable** and **30 are fals
 
 1. **Stage 1: Mindgut Deterministic Dual-Intake CPU Retrieval (`$0.00` Ingestion & Query Cost):**
    For each question, **Mindgut** (`mindgut` in Python) ingests the raw `haystack_sessions` and `haystack_dates` on CPU without calling any LLM or embedding model:
-   - **Intake 1 (`mDNA Helix`):** Indexes sequential user (Carbon) and assistant (Silicon) dialogue turns in paired even/odd crystal slots as addressable strands, preserving asymmetric speaker provenance (`2.5×-3.0×` Carbon witness authority vs. `0.8×` Silicon) and resolving multi-hop relational closures via $\mathbb{F}_2$ Opacity Gap pivot cancellation (`(A, M) ⊕ (M, R) -> D`).
-   - **Intake 2 (`Chørd Amalgam`):** Crystallizes all sessions into a cross-session relational lattice with Two-Round Carbon concept bridging (`round2_coupled_ghosts`) to capture distributed multi-session facts and implicit user preferences even when surface phrasing diverges.
+   - **Intake 1 (Turn-Sequence Index):** Indexes sequential user and assistant dialogue turns as addressable coordinate records, preserving asymmetric speaker provenance (weighting user-witnessed statements higher than assistant-only text) and resolving multi-hop relational closures via intermediate pivot recovery.
+   - **Intake 2 (Cross-Session Relational Lattice):** Crystallizes all sessions into a cross-session relational lattice with two-stage concept bridging to capture distributed multi-session facts and implicit user preferences even when surface phrasing diverges.
    - **Cold Crystallization vs. Warm Live Query Timing:** Because `LongMemEval` spawns a brand-new disposable multi-session history for every question, `retrieval/lme_{s,m}_retrieval.json` separately logs `cold_ingest_sec` (one-time JSON parse + full structural crystallization from scratch: `1.129s` mean on `S`, `10.915s` mean on `M`) and `reach_query_ms` (live Dual-Intake geometric query against the warm in-memory index: **`38.8 ms` median on `S`**, **`183.1 ms` median on `M`**).
-   - **How Mindgut Feeds Mir in Production vs. Leaderboard Protocol:** Under `LongMemEval`'s official leaderboard protocol (Track 1), up to $K_{\text{reader}} = 14$ retrieved sessions (~35,000-43,800 tokens) are passed to the reader LLM. In live production, **Mindgut never dumps 35,000 tokens into Mir**: Mindgut resolves open relational tension into a **two-sentence surgical bridge** ($\le 320$ characters from Carbon, $\le 320$ characters from Silicon) and expands triadically (`1 → 3 → 9 → 27`, typically **1 to 4 verbatim exchanges** / ~300-2,400 tokens total). Section 5 evaluates both Track 1 (14-Session Leaderboard Protocol) and Track 2 (Native 4-Strand Exchange Window Mode vs. `BM25`).
+   - **How Mindgut Feeds Mir in Production vs. Leaderboard Protocol:** Under `LongMemEval`'s official leaderboard protocol (Track 1), up to $K_{\text{reader}} = 14$ retrieved sessions (~35,000-43,800 tokens) are passed to the reader LLM. In live production, **Mindgut never dumps 35,000 tokens into Mir**: Mindgut resolves open relational tension into a **two-sentence surgical bridge** ($\le 320$ characters from the user, $\le 320$ characters from Mir) and expands along linked premises (bounded at 41 exchanges maximum, typically **1 to 4 verbatim exchanges** / ~300-2,400 tokens total). Section 5 evaluates both Track 1 (14-Session Leaderboard Protocol) and Track 2 (Native 4-Strand Exchange Window Mode vs. `BM25`).
 2. **Stage 2: Chronological Context Assembly & Single-Pass Reader Generation:**
    Up to $K_{\text{reader}} = 14$ retrieved sessions are selected and sorted in chronological order (`haystack_dates`), matching the official `LongMemEval` presentation order. All 10 reader runs across `LongMemEval_S` and `LongMemEval_M` use clean chronological session headers (`### Session {i}:`) with zero retrieval-rank header annotations (`include_rank_header=False`).
 3. **Stage 3: Unmodified Official Judge (`gpt-4o-2024-08-06`, `temperature=0`, 100% Verbatim Audit):**
@@ -103,10 +104,10 @@ Across the 500 questions in each split, **470 are answerable** and **30 are fals
 | **`multi-session` (133 / 121)** | **93.98% (125)** | 89.47% (119) | 87.97% (117) | 84.96% (113) | 84.21% (112) | 82.71% (110) | 64.66% (86) | **71.43% (95)** | 70.68% (94) | 52.63% (70) |
 | **`temporal-reasoning` (133 / 127)** | **95.49% (127)** | 91.73% (122) | 91.73% (122) | 90.23% (120) | 90.23% (120) | 85.71% (114) | 81.20% (108) | **81.95% (109)** | **81.95% (109)** | 68.42% (91) |
 | **`knowledge-update` (78 / 72)** | **98.72% (77)** | 97.44% (76) | 96.15% (75) | 94.87% (74) | 96.15% (75) | 89.74% (70) | 87.18% (68) | **93.59% (73)** | 92.31% (72) | 84.62% (66) |
-| **Official 6-Category Task Mean** | **97.79%** | **96.44%** | **95.98%** | **94.45%** | **92.88%** | **91.62%** | **80.21%** | **85.69%** | **84.05%** | **70.91%** |
-| **Answerable Accuracy (`N = 470`)** | **96.81% (455)** | **95.11% (447)** | **95.11% (447)** | 92.98% (437) | 91.91% (432) | 90.21% (424) | 80.64% (379) | **84.04% (395)** | 83.19% (391) | 70.00% (329) |
-| **Overall Accuracy (`N = 500`)** | **96.80% (484)** | **94.60% (473)** | **94.00% (470)** | 92.40% (462) | 91.80% (459) | 89.40% (447) | 80.40% (402) | **84.40% (422)** | 83.40% (417) | 71.00% (355) |
-| **Abstention Slice (`N = 30`)** | **96.67% (29)** | 86.67% (26) | 76.67% (23) | 83.33% (25) | 90.00% (27) | 76.67% (23) | 76.67% (23) | **90.00% (27)** | 86.67% (26) | 86.67% (26) |
+| **Official 6-Category Task Mean** | **97.79%** | **96.44%** | **95.98%** | **94.45%** | **92.88%** | **91.62%** | **80.21%** | **85.69%** | **85.59%** | **70.67%** |
+| **Answerable Accuracy (`N = 470`)** | **96.81% (455)** | **95.11% (447)** | **95.11% (447)** | 92.98% (437) | 91.91% (432) | 90.21% (424) | 80.64% (379) | **84.04% (395)** | **84.04% (395)** | 69.79% (328) |
+| **Overall Accuracy (`N = 500`)** | **96.80% (484)** | **94.60% (473)** | **94.00% (470)** | 92.40% (462) | 91.80% (459) | 89.40% (447) | 80.40% (402) | **84.40% (422)** | 84.20% (421) | 70.60% (353) |
+| **Abstention Slice (`N = 30`)** | **96.67% (29)** | 86.67% (26) | 76.67% (23) | 83.33% (25) | 90.00% (27) | 76.67% (23) | 76.67% (23) | **90.00% (27)** | 86.67% (26) | 83.33% (25) |
 
 ---
 
@@ -114,14 +115,14 @@ Across the 500 questions in each split, **470 are answerable** and **30 are fals
 
 ### A. Table 5: Single-Engine vs. Dual-Intake Retrieval Ablation (`ablations/lme_s_single_vs_dual_retrieval.json`, All 32 Cells Verified)
 
-To isolate the contribution of each intake in Mindgut's Dual-Intake architecture, `ablations/lme_s_single_vs_dual_retrieval.json` contains the full 500-question per-question ranked session lists across four configurations: (1) deterministic `Random` sessions (`seed = 42 + idx`), (2) `mDNA Helix Only` (`limit = 40`), (3) `Chørd Amalgam Only` (`limit = 40`), and (4) the fused `Mindgut Dual-Intake` engine (`mDNA Helix` + `Chørd Amalgam`):
+To isolate the contribution of each intake in Mindgut's Dual-Intake architecture, `ablations/lme_s_single_vs_dual_retrieval.json` contains the full 500-question per-question ranked session lists across four configurations: (1) deterministic `Random` sessions (`seed = 42 + idx`), (2) `Intake 1 Only: Turn-Sequence Index` (`limit = 40`), (3) `Intake 2 Only: Cross-Session Lattice` (`limit = 40`), and (4) the fused `Mindgut Dual-Intake` engine (`Intake 1 + 2`):
 
 | Retrieval Engine | Any-Gold R@5 | All-Gold R@5 | Any-Gold R@10 | All-Gold R@10 | **Any-Gold R@14** | **All-Gold R@14** | **Any-Gold R@21** | **All-Gold R@21** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Random Sessions (`seed=42+idx`)** | 17.87% (84) | 4.47% (21) | 33.62% (158) | 9.36% (44) | 43.19% (203) | 12.98% (61) | 61.70% (290) | 25.53% (120) |
-| **mDNA Helix Only (`limit=40`)** | **97.66% (459)** | **87.02% (409)** | 98.09% (461) | 92.55% (435) | **99.36% (467)** | 93.83% (441) | **99.57% (468)** | 95.53% (449) |
-| **Chørd Amalgam Only (`limit=40`)** | 95.32% (448) | 85.32% (401) | **98.51% (463)** | 92.55% (435) | **99.36% (467)** | 94.68% (445) | 99.36% (467) | 95.96% (451) |
-| **Mindgut Dual-Intake (Helix + Amalgam)** | 96.81% (455) | 86.60% (407) | 98.30% (462) | **93.62% (440)** | 99.15% (466) | **94.89% (446)** | **99.57% (468)** | **96.60% (454)** |
+| **Intake 1 Only: Turn-Sequence Index (`limit=40`)** | **97.66% (459)** | **87.02% (409)** | 98.09% (461) | 92.55% (435) | **99.36% (467)** | 93.83% (441) | 99.57% (468) | 95.53% (449) |
+| **Intake 2 Only: Cross-Session Lattice (`limit=40`)** | 95.32% (448) | 85.32% (401) | **98.51% (463)** | 92.55% (435) | **99.36% (467)** | 94.68% (445) | 99.36% (467) | 95.96% (451) |
+| **Mindgut Dual-Intake (`Intake 1 + 2`)** | 96.81% (455) | 86.60% (407) | 98.30% (462) | **93.62% (440)** | **99.36% (467)** | **95.11% (447)** | **99.79% (469)** | **96.81% (455)** |
 
 ### B. Track 2: Native 4-Strand Mode (`~2,400 Tokens`) & 1.5M-Token Multi-Session vs. Standard `BM25`
 

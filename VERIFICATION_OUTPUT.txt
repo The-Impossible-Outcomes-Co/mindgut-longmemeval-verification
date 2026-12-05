@@ -1,19 +1,19 @@
 ========================================================================================================
 [CHECK 1] SHA-256 ARTIFACT INTEGRITY VERIFICATION
 ========================================================================================================
-  [PASS] README.md                                                sha256=bd29acecda55efe4... (  0.01 MB)
-  [PASS] OVERVIEW.md                                              sha256=d72a5153f78a274e... (  0.02 MB)
-  [PASS] MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                         sha256=2a2fa1d408c3af5d... (  0.01 MB)
-  [PASS] WHITEPAPER.md                                            sha256=fadadf7bf550c098... (  0.02 MB)
-  [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=01f5558bab726fa8... (  0.02 MB)
-  [PASS] verify_longmemeval.py                                    sha256=b433461ca4ffad22... (  0.03 MB)
+  [PASS] README.md                                                sha256=1a3ebb177ce658ef... (  0.02 MB)
+  [PASS] OVERVIEW.md                                              sha256=9deb709805919574... (  0.02 MB)
+  [PASS] MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                         sha256=15db822babf372c0... (  0.01 MB)
+  [PASS] WHITEPAPER.md                                            sha256=9a57b2f3bb8e54d3... (  0.02 MB)
+  [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=a5d654dba40fa4b0... (  0.02 MB)
+  [PASS] verify_longmemeval.py                                    sha256=ad338c0cd4db1666... (  0.03 MB)
   [PASS] live_arena.py                                            sha256=7793374b7784b97c... (  0.01 MB)
   [PASS] arena.html                                               sha256=919c7c416a74efa4... (  0.02 MB)
   [PASS] harness/evaluate_qa_and_judge.py                         sha256=4840875536dd9c89... (  0.01 MB)
   [PASS] reference/official_ground_truth.json.gz                  sha256=0b91692e89b40298... ( 54.71 MB)
   [PASS] retrieval/lme_s_retrieval.json                           sha256=5dc1f99ab01a764f... (  0.98 MB)
   [PASS] retrieval/lme_m_retrieval.json                           sha256=9c4da2153722ab14... (  0.97 MB)
-  [PASS] ablations/lme_s_single_vs_dual_retrieval.json            sha256=365ee30910bd7039... (  1.03 MB)
+  [PASS] ablations/lme_s_single_vs_dual_retrieval.json            sha256=124e0ecdc4603d81... (  1.03 MB)
   [PASS] predictions/lme_s_claude-fable-5-2_predictions.jsonl     sha256=a028cc8ce5cd69ed... (  0.89 MB)
   [PASS] predictions/lme_s_gpt-6-astra_predictions.jsonl          sha256=e21792d8f24943a9... (  0.68 MB)
   [PASS] predictions/lme_s_gemini-4-argon_predictions.jsonl       sha256=4ac12c13566c5f26... (  1.10 MB)
@@ -25,7 +25,7 @@
   [PASS] predictions/lme_m_gemini-4-hydrogen_predictions.jsonl    sha256=a18da27f9fc5fcd3... (  0.91 MB)
   [PASS] predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl    sha256=328bbf812b06474b... (  0.91 MB)
   [PASS] ablations/lme_s_native_4strand_mindgut_vs_bm25.json      sha256=5dbb4adf96e3738f... (  0.04 MB)
-  [PASS] Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf   sha256=46b1c9037abd3fa8... (  1.29 MB)
+  [PASS] Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf   sha256=ecebfaf922158b64... (  1.28 MB)
 --> CHECK 1 RESULT: 25/25 package artifacts verified against SHA256SUMS.json.
 
 ========================================================================================================
@@ -65,9 +65,9 @@
 
   [PASS] Table 5 Retrieval Engine Ablation (All 32 Cells Verified across N=470 Answerable Questions):
     ├─ Random Sessions (seed=42+idx)          | @5:  84/ 21 | @10: 158/ 44 | @14: 203/ 61 (43.19%/12.98%) | @21: 290/120
-    ├─ mDNA Helix Only (limit=40)             | @5: 459/409 | @10: 461/435 | @14: 467/441 (99.36%/93.83%) | @21: 468/449
-    ├─ Chørd Amalgam Only (limit=40)          | @5: 448/401 | @10: 463/435 | @14: 467/445 (99.36%/94.68%) | @21: 467/451
-    ├─ Mindgut Dual-Intake (Helix + Amalgam)  | @5: 455/407 | @10: 462/440 | @14: 466/446 (99.15%/94.89%) | @21: 468/454
+    ├─ Intake 1 Only: Turn-Sequence Index     | @5: 459/409 | @10: 461/435 | @14: 467/441 (99.36%/93.83%) | @21: 468/449
+    ├─ Intake 2 Only: Cross-Session Lattice   | @5: 448/401 | @10: 463/435 | @14: 467/445 (99.36%/94.68%) | @21: 467/451
+    ├─ Mindgut Dual-Intake (Intake 1 + 2)     | @5: 455/407 | @10: 462/440 | @14: 467/447 (99.36%/95.11%) | @21: 469/455
 
 --> CHECK 2 RESULT: All Table 1, Table 2, and all 32 Table 5 ablation cells verified against official_ground_truth.json.gz.
 

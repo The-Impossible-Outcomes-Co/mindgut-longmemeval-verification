@@ -1,9 +1,13 @@
 # Mindgut Deterministic Memory Substrate: Official `LongMemEval` Verification Package (`S` & `M`)
 
-This self-contained verification package contains the complete Stage 1 retrieval outputs, per-question Single-Engine vs. Dual-Intake retrieval ablations (`Random`, `mDNA Helix Only`, `Chørd Amalgam Only`, and `Mindgut Dual-Intake`), Native 4-Strand (`~2,400-token`) vs. `BM25` ablations, verbatim presented & gold session dialogue transcripts, single-pass reader predictions, SHA-256 prompt hashes, and official `gpt-4o-2024-08-06` judge verdicts for **Mindgut** (the deterministic, zero-LLM-ingestion, zero-embedding Dual-Intake Python memory substrate, `v2.3.25`, that powers **Mir**) on the **LongMemEval** benchmark (Wu et al., ICLR 2025, `xiaowu0162/LongMemEval`).
+This self-contained verification package contains the complete Stage 1 retrieval outputs, per-question Single-Engine vs. Dual-Intake retrieval ablations (`Random`, `Intake 1 Only: Turn-Sequence Index`, `Intake 2 Only: Cross-Session Lattice`, and `Mindgut Dual-Intake`), Native 4-Strand (`~2,400-token`) vs. `BM25` ablations, verbatim presented & gold session dialogue transcripts, single-pass reader predictions, SHA-256 prompt hashes, and official `gpt-4o-2024-08-06` judge verdicts for **Mindgut** (the deterministic, zero-LLM-ingestion, zero-embedding Dual-Intake Python memory substrate, `v2.3.25`, that powers **Mir**) on the **LongMemEval** benchmark (Wu et al., ICLR 2025, `xiaowu0162/LongMemEval`).
 
 > **Architectural Distinction: Mindgut (The Gut) vs. Mir (The Mind):**
 > **Mindgut** (`mindgut` in Python) is the deterministic memory and retrieval substrate, the *gut* that digests, crystallizes, indexes, and retrieves verbatim provenance on CPU with zero vector embeddings, zero GPUs, and zero write-time LLM calls. **Mir** is the *mind* that lives on top of what Mindgut enables. Mindgut is the product and the retrieval engine; in this benchmark, we pair **Mindgut**'s Stage 1 retrieval directly with 7 standard reader LLMs (`claude-fable-5-2`, `gpt-6-astra`, `gemini-4-argon`, `gemini-4-hydrogen`, `claude-sonnet-4-6`, `gpt-5-mini`, and `gpt-4o-2024-08-06`) so every stage can be audited independently.
+
+* **Primary Narrative Whitepaper (Typeset Edition):** [`Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf`](Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf)
+* **Engineering & Verification Tables Specification:** [`MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf`](MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf) ([`WHITEPAPER.md`](WHITEPAPER.md))
+* **Executive Overview:** [`MINDGUT_LONGMEMEVAL_OVERVIEW.pdf`](MINDGUT_LONGMEMEVAL_OVERVIEW.pdf) ([`OVERVIEW.md`](OVERVIEW.md))
 
 ---
 
@@ -16,8 +20,8 @@ python3 verify_longmemeval.py
 ```
 
 ### What `verify_longmemeval.py` Verifies Out-of-the-Box:
-* **`[CHECK 1]` SHA-256 Artifact Integrity:** Verifies all **25 package files** (`15` data & ablation artifacts + `9` harness, whitepaper/overview documentation, and local inspector files) against `SHA256SUMS.json`.
-* **`[CHECK 2]` Retrieval Recall@1/@3/@5/@10/@14/@21, Per-Category Breakdown, Turn Localization, & All 32 Cells of Table 5:** Cross-verifies all 1,000 `ans_sessions` and `ans_turns` (`has_answer` gold strand coordinates) against `reference/official_ground_truth.json.gz`, and recomputes and asserts **every cell** of Table 1 (`Any-Gold Session Recall`, `All-Gold Session Recall`, `Turn Exact`, `Turn Win±1` (`|Δseq| ≤ 2`), and `Reader Context Recall @K=14`), Table 2 (per-category `@K=5`, `@K=10`, and `@K=14` recall on both `S` and `M`), and **all 32 cells of Table 5** (`Random`, `mDNA Helix Only`, `Chørd Amalgam Only`, and `Mindgut Dual-Intake` across `Any-Gold` and `All-Gold` at `@K = 5, 10, 14, 21`) from `ablations/lme_s_single_vs_dual_retrieval.json`.
+* **`[CHECK 1]` SHA-256 Artifact Integrity:** Verifies all **25 package files** (`15` data & ablation artifacts + `10` harness, whitepaper/overview documentation, and local inspector files) against `SHA256SUMS.json`.
+* **`[CHECK 2]` Retrieval Recall@1/@3/@5/@10/@14/@21, Per-Category Breakdown, Turn Localization, & All 32 Cells of Table 5:** Cross-verifies all 1,000 `ans_sessions` and `ans_turns` (`has_answer` gold strand coordinates) against `reference/official_ground_truth.json.gz`, and recomputes and asserts **every cell** of Table 1 (`Any-Gold Session Recall`, `All-Gold Session Recall`, `Turn Exact`, `Turn Win±1` (`|Δseq| ≤ 2`), and `Reader Context Recall @K=14`), Table 2 (per-category `@K=5`, `@K=10`, and `@K=14` recall on both `S` and `M`), and **all 32 cells of Table 5** (`Random`, `Intake 1 Only: Turn-Sequence Index`, `Intake 2 Only: Cross-Session Lattice`, and `Mindgut Dual-Intake` across `Any-Gold` and `All-Gold` at `@K = 5, 10, 14, 21`) from `ablations/lme_s_single_vs_dual_retrieval.json`.
 * **`[CHECK 3]` Full 5,000/5,000 Reader Prompt Reconstruction & SHA-256 Verification:** Cryptographically verifies all **14,392 unique verbatim dialogue sessions** in `reference/official_ground_truth.json.gz` (`20,492` question-session pairs: `9,846` on `S` + `10,646` on `M`), rebuilds all **5,000/5,000 exact CoT reader prompts** from the verbatim dialogue turns across all 10 model runs (`3,500` on `S` + `1,500` on `M`), and verifies **5,000/5,000 `prompt_sha256` matches**.
 * **`[CHECK 4]` Official `LongMemEval` 6-Category, Answerable, & Overall QA Accuracy + Complete 5,000/5,000 Judge Audit:** Cryptographically pins the canonical SHA-256 digest of the official `get_anscheck_prompt()` templates (`xiaowu0162/LongMemEval/src/evaluation/evaluate_qa.py`), rebuilds all **5,000 official judge prompts**, verifies all **5,000/5,000 verbatim raw API replies (`judge_raw`)** and boolean verdicts (`correct`) with zero blank rows, and recomputes exact `print_qa_metrics.py` 6-category task-averaged accuracy, Answerable Accuracy (`/470`), Overall Accuracy (`/500`), and Abstention Accuracy (`/30`) across all 10 model runs.
 
@@ -53,7 +57,7 @@ python3 harness/evaluate_qa_and_judge.py --split M --predictions predictions/lme
 | **`LongMemEval_S`** | 500 (470 ans / 30 abs) | mean 47.7 sessions (~115K tok; 23,867 total) | `1.129s` | **`38.8 ms`** | 96.81% (455/470) | 98.30% (462/470) | **99.36% (467)** / **95.11% (447)** | **99.79% (469)** / **96.81% (455)** |
 | **`LongMemEval_M`** | 500 (470 ans / 30 abs) | mean 475.3 sessions (~1.5M tok; 237,655 total) | `10.915s` | **`183.1 ms`** | 89.36% (420/470) | 93.62% (440/470) | **95.32% (448)** / **85.11% (400)** | **96.17% (452)** / **87.45% (411)** |
 
-*Engine Scope & Auditability:* Stage 1 runs on **Mindgut**'s deterministic Python CPU memory engine (`v2.3.25`), which couples `mDNA Helix` turn-level indexing (with $\mathbb{F}_2$ Opacity Gap pivot closure) and the `Chørd Amalgam` cross-session relational lattice (with Two-Round Carbon entity/concept bridging) in a single pass (`limit=40` strands). Because `LongMemEval` spawns a disposable multi-session history per question, every row in `retrieval/lme_{s,m}_retrieval.json` separately records `cold_ingest_sec` (cold JSON parse + full structural crystallization from scratch) and `reach_query_ms` (live geometric query against the warm in-memory index).
+*Engine Scope & Auditability:* Stage 1 runs on **Mindgut**'s deterministic Python CPU memory engine (`v2.3.25`), which couples a turn-sequence provenance index (`Intake 1`) with a cross-session relational lattice (`Intake 2`) in a single pass (`limit=40` strands). Because `LongMemEval` spawns a disposable multi-session history per question, every row in `retrieval/lme_{s,m}_retrieval.json` separately records `cold_ingest_sec` (cold JSON parse + full structural crystallization from scratch) and `reach_query_ms` (live geometric query against the warm in-memory index).
 
 ### Stage 2: End-to-End QA Accuracy (`gpt-4o-2024-08-06` Official Judge, `temperature=0`)
 
@@ -81,9 +85,9 @@ python3 harness/evaluate_qa_and_judge.py --split M --predictions predictions/lme
 | Retrieval Engine (`ablations/lme_s_single_vs_dual_retrieval.json`) | Any-Gold R@5 | All-Gold R@5 | Any-Gold R@10 | All-Gold R@10 | **Any-Gold R@14** | **All-Gold R@14** | **Any-Gold R@21** | **All-Gold R@21** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Random Sessions (`seed=42+idx`)** | 17.87% (84) | 4.47% (21) | 33.62% (158) | 9.36% (44) | 43.19% (203) | 12.98% (61) | 61.70% (290) | 25.53% (120) |
-| **mDNA Helix Only (`limit=40`)** | **97.66% (459)** | **87.02% (409)** | 98.09% (461) | 92.55% (435) | **99.36% (467)** | 93.83% (441) | **99.57% (468)** | 95.53% (449) |
-| **Chørd Amalgam Only (`limit=40`)** | 95.32% (448) | 85.32% (401) | **98.51% (463)** | 92.55% (435) | **99.36% (467)** | 94.68% (445) | 99.36% (467) | 95.96% (451) |
-| **Mindgut Dual-Intake (Helix + Amalgam)** | 96.81% (455) | 86.60% (407) | 98.30% (462) | **93.62% (440)** | 99.15% (466) | **94.89% (446)** | **99.57% (468)** | **96.60% (454)** |
+| **Intake 1 Only: Turn-Sequence Index (`limit=40`)** | **97.66% (459)** | **87.02% (409)** | 98.09% (461) | 92.55% (435) | **99.36% (467)** | 93.83% (441) | 99.57% (468) | 95.53% (449) |
+| **Intake 2 Only: Cross-Session Lattice (`limit=40`)** | 95.32% (448) | 85.32% (401) | **98.51% (463)** | 92.55% (435) | **99.36% (467)** | 94.68% (445) | 99.36% (467) | 95.96% (451) |
+| **Mindgut Dual-Intake (`Intake 1 + 2`)** | 96.81% (455) | 86.60% (407) | 98.30% (462) | **93.62% (440)** | **99.36% (467)** | **95.11% (447)** | **99.79% (469)** | **96.81% (455)** |
 
 ### B. Native 4-Strand (`~2,400-Token`) Mode vs. Standard `BM25` (`ablations/lme_s_native_4strand_mindgut_vs_bm25.json`)
 
@@ -99,6 +103,7 @@ When the 14-session (~43,775-token) context buffer is stripped away and `gpt-4o-
 ```text
 .
 ├── README.md                                              # Quick-start verification guide & summary tables
+├── Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf # Primary Narrative Whitepaper (7-page typeset edition)
 ├── OVERVIEW.md                                            # General AI, Science & Enterprise Overview (Markdown source)
 ├── MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                       # Typeset PDF edition of OVERVIEW.md (General / Business / Science)
 ├── WHITEPAPER.md                                          # Engineering & Verification Whitepaper (Markdown source)
@@ -116,7 +121,7 @@ When the 14-session (~43,775-token) context buffer is stripped away and `gpt-4o-
 │   ├── lme_s_retrieval.json                               # Ranked sessions, turns, cold_ingest_sec & reach_query_ms (500 S Qs)
 │   └── lme_m_retrieval.json                               # Ranked sessions, turns, cold_ingest_sec & reach_query_ms (500 M Qs)
 ├── ablations/
-│   ├── lme_s_single_vs_dual_retrieval.json                # 500-question per-question Random / Helix / Amalgam / Dual-Intake ablation
+│   ├── lme_s_single_vs_dual_retrieval.json                # 500-question per-question Random / Intake 1 / Intake 2 / Dual-Intake ablation
 │   └── lme_s_native_4strand_mindgut_vs_bm25.json          # Native 4-Strand (~2,400-token) Mindgut vs. BM25 head-to-head QA ablation
 └── predictions/
     ├── lme_s_claude-fable-5-2_predictions.jsonl           # LongMemEval_S: Mindgut + claude-fable-5-2 (484/500, 97.79% 6-Cat)
