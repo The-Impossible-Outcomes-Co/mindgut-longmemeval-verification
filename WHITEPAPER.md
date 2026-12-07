@@ -1,6 +1,6 @@
 # Mindgut: Deterministic Long-Term Memory at 115K to 1.5M Tokens on the Official `LongMemEval` Benchmark
 
-**Mindgut Research · Engineering & Verification Whitepaper (`v2.3.25` · November 2026)**
+**The Impøssible Outcomes Company · Engineering & Verification Whitepaper (`v2.3.25` · November 2026)**
 
 * **Primary Narrative Whitepaper (Typeset Edition):** `Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf`
 * **Companion Overview (General AI, Science & Enterprise Edition):** `MINDGUT_LONGMEMEVAL_OVERVIEW.pdf` (`OVERVIEW.md`)

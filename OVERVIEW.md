@@ -1,7 +1,7 @@
 # Mindgut: Breaking the Neural Tax in Long-Horizon AI Memory
 **How Mindgut's Deterministic, Zero-Embedding Substrate Solves Long-Term AI Memory Without RAG (Evaluated Across 1,000 Official `LongMemEval` Haystacks at 115K to 1.5M Tokens)**
 
-**Mindgut Research · General AI, Science & Enterprise Edition (`v2.3.25` · November 2026)**
+**The Impøssible Outcomes Company · General AI, Science & Enterprise Edition (`v2.3.25` · November 2026)**
 
 * **Primary Narrative Whitepaper (Typeset Edition):** `Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf`
 * **Companion Engineering Specification:** `MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf` (`WHITEPAPER.md`)

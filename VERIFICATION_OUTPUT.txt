@@ -1,10 +1,10 @@
 ========================================================================================================
 [CHECK 1] SHA-256 ARTIFACT INTEGRITY VERIFICATION
 ========================================================================================================
-  [PASS] README.md                                                sha256=1a3ebb177ce658ef... (  0.02 MB)
-  [PASS] OVERVIEW.md                                              sha256=9deb709805919574... (  0.02 MB)
-  [PASS] MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                         sha256=15db822babf372c0... (  0.01 MB)
-  [PASS] WHITEPAPER.md                                            sha256=9a57b2f3bb8e54d3... (  0.02 MB)
+  [PASS] README.md                                                sha256=cdc993c28e389be7... (  0.02 MB)
+  [PASS] OVERVIEW.md                                              sha256=24e0f46e1a509c60... (  0.02 MB)
+  [PASS] MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                         sha256=479ad379925439db... (  0.01 MB)
+  [PASS] WHITEPAPER.md                                            sha256=d72d39c30f8c2794... (  0.02 MB)
   [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=ecebfaf922158b64... (  1.28 MB)
   [PASS] verify_longmemeval.py                                    sha256=ad338c0cd4db1666... (  0.03 MB)
   [PASS] live_arena.py                                            sha256=7793374b7784b97c... (  0.01 MB)
