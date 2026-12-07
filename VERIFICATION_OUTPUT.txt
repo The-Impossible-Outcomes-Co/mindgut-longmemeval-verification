@@ -5,7 +5,7 @@
   [PASS] OVERVIEW.md                                              sha256=9deb709805919574... (  0.02 MB)
   [PASS] MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                         sha256=15db822babf372c0... (  0.01 MB)
   [PASS] WHITEPAPER.md                                            sha256=9a57b2f3bb8e54d3... (  0.02 MB)
-  [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=a5d654dba40fa4b0... (  0.02 MB)
+  [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=ecebfaf922158b64... (  1.28 MB)
   [PASS] verify_longmemeval.py                                    sha256=ad338c0cd4db1666... (  0.03 MB)
   [PASS] live_arena.py                                            sha256=7793374b7784b97c... (  0.01 MB)
   [PASS] arena.html                                               sha256=919c7c416a74efa4... (  0.02 MB)
