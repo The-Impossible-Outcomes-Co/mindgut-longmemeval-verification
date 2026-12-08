@@ -5,11 +5,11 @@
   "date": "2026-11-30",
   "files": {
     "README.md": "cdc993c28e389be79d35afb72420e6ac5c35626c78d77a365c4078a1f18c8e8a",
-    "OVERVIEW.md": "24e0f46e1a509c60c1dde2e77a5b9bb7d3cb901a219a84e57ed1e6053aa2a055",
+    "OVERVIEW.md": "d74b602198718ccddfc626d4b17880e41b3901bf22156c2bb1254db157570754",
     "MINDGUT_LONGMEMEVAL_OVERVIEW.pdf": "479ad379925439db7331667c255bea643f6d685fa752c1b6aa1287bedc31edb4",
-    "WHITEPAPER.md": "d72d39c30f8c2794cca8e68d7e83f6a329068e4010d89501c535604e9cacf9ca",
+    "WHITEPAPER.md": "b1c363de4f2cff2c017458cd9ea4ce65b7432f2007f86e2a067881e1a3defa3c",
     "MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf": "ecebfaf922158b6454f3a46c9fcf042f427481f5868e93d8b9e3ef1f7787c916",
-    "verify_longmemeval.py": "ad338c0cd4db16668e8fcbba0571a4d4c0af8e45747d8ca1c0c4ab8e81efc1df",
+    "verify_longmemeval.py": "27b862c08cda956412ddb9388ab4a7139e16aac66230fc6b7ab4ba0ba0758f9a",
     "live_arena.py": "7793374b7784b97c7767f2a22784c7d4f7dbf38eec3bb60fb0f3180eb6712a09",
     "arena.html": "919c7c416a74efa4e2a941f2967106d3520ca160389f9acd4bf435ef86a78d88",
     "harness/evaluate_qa_and_judge.py": "4840875536dd9c89f89295175e2a6d6f39870b3a3a2bb09b3f001d4445fb55e2",
@@ -28,6 +28,10 @@
     "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": "a18da27f9fc5fcd3fbff5bd729f87bc45fd9f35e8eaf30c280ebde8c757489bc",
     "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": "328bbf812b06474b4926b514c74df709a328beb2252bc9e59c7c389c3ef2a830",
     "ablations/lme_s_native_4strand_mindgut_vs_bm25.json": "5dbb4adf96e3738f7c27c89042cdcdafd085803cb30d8d89b3af281f10b6ae20",
-    "Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf": "ecebfaf922158b6454f3a46c9fcf042f427481f5868e93d8b9e3ef1f7787c916"
+    "Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf": "ecebfaf922158b6454f3a46c9fcf042f427481f5868e93d8b9e3ef1f7787c916",
+    "LLM_README.md": "9efb36113b856eb7c67cfb9e3376089dba5de1655bd866963e90a8be11fb4649",
+    "ablations/lme_s_full500_mindgut_vs_bm25.json": "91cd5efb21ae6c0d270a91ed5ca82aeb0f883bb7837cc3026405c82c3ef5e4d1",
+    "ablations/lme_m_full500_mindgut_vs_bm25.json": "3efac31edd2c83d278104b17895b963ff55e3af3ac65e3dae8116fef0da3b504",
+    "VERIFICATION_OUTPUT.txt": "5b2a4e012d52d607e1da22d738f773d193097793ce2e6883b84641bc476848c3"
   }
 }

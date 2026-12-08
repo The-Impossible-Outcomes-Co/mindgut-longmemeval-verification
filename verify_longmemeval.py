@@ -515,6 +515,52 @@ def verify_check_4_qa_and_judge(all_preds: Dict[str, List[Dict[str, Any]]]) -> N
     )
 
 
+
+
+def verify_check_5_bm25_vs_mindgut() -> None:
+    print("=" * 104)
+    print("CHECK 5: Full 1,000-Question (500 S + 500 M) Mindgut vs. Standard Okapi BM25 Audit")
+    print("=" * 104)
+    expected_bm25 = {
+        ("S", 5): (407, 394, 91, 82, 414, 169, 438, 282),
+        ("S", 10): (440, 424, 108, 98, 435, 197, 452, 329),
+        ("S", 14): (447, 436, 110, 104, 435, 197, 452, 329),
+        ("M", 5): (340, 332, 64, 61, 370, 23, 392, 43),
+        ("M", 10): (382, 363, 80, 68, 398, 33, 420, 55),
+        ("M", 14): (400, 379, 90, 75, 398, 33, 420, 55),
+    }
+    for split, rel_path in [
+        ("S", "ablations/lme_s_full500_mindgut_vs_bm25.json"),
+        ("M", "ablations/lme_m_full500_mindgut_vs_bm25.json"),
+    ]:
+        full_p = os.path.join(PKG_DIR, rel_path)
+        with open(full_p, "r", encoding="utf-8") as f:
+            rows = json.load(f)
+        if len(rows) != 500:
+            raise AssertionError(f"Expected 500 rows in {rel_path}, got {len(rows)}")
+        non_abs = [r for r in rows if not r.get("is_abstention") and r.get("ans_sessions")]
+        n = len(non_abs)
+        ms = [r for r in non_abs if r["question_type"] == "multi-session"]
+        print(f"  Split LongMemEval_{split} (500 total / {n} answerable / {len(ms)} multi-session):")
+        for k in (5, 10, 14):
+            mg_all = sum(1 for r in non_abs if set(r["ans_sessions"]).issubset(set(r["mindgut_top_sessions"][:k])))
+            bm_all = sum(1 for r in non_abs if set(r["ans_sessions"]).issubset(set(r["bm25_top_sessions"][:k])))
+            mg_ms = sum(1 for r in ms if set(r["ans_sessions"]).issubset(set(r["mindgut_top_sessions"][:k])))
+            bm_ms = sum(1 for r in ms if set(r["ans_sessions"]).issubset(set(r["bm25_top_sessions"][:k])))
+            mg_te = sum(1 for r in non_abs if set(r["ans_turns"]) & set(r["mindgut_top_turns"][:k]))
+            bm_te = sum(1 for r in non_abs if set(r["ans_turns"]) & set(r["bm25_top_turns"][:k]))
+            mg_tw = sum(1 for r in non_abs if any(abs(pt - gt) <= 2 for pt in r["mindgut_top_turns"][:k] for gt in r["ans_turns"]))
+            bm_tw = sum(1 for r in non_abs if any(abs(pt - gt) <= 2 for pt in r["bm25_top_turns"][:k] for gt in r["ans_turns"]))
+            got = (mg_all, bm_all, mg_ms, bm_ms, mg_te, bm_te, mg_tw, bm_tw)
+            if got != expected_bm25[(split, k)]:
+                raise AssertionError(f"BM25 comparison mismatch on {split}@K={k}: got {got}, expected {expected_bm25[(split, k)]}")
+            print(
+                f"    @K={k:2d} | All-Gold Sess: Mindgut {mg_all:3d}/{n} ({mg_all/n*100:5.2f}%) vs BM25 {bm_all:3d}/{n} ({bm_all/n*100:5.2f}%) | "
+                f"Multi-Sess All-Gold: Mindgut {mg_ms:3d}/{len(ms)} ({mg_ms/len(ms)*100:5.2f}%) vs BM25 {bm_ms:3d}/{len(ms)} ({bm_ms/len(ms)*100:5.2f}%) | "
+                f"Turn Win±1: Mindgut {mg_tw:3d}/{n} ({mg_tw/n*100:5.2f}%) vs BM25 {bm_tw:3d}/{n} ({bm_tw/n*100:5.2f}%)"
+            )
+    print("--> CHECK 5 RESULT: Full 1,000-question (500 S + 500 M) Mindgut vs. Okapi BM25 session & turn comparison verified.\n")
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Verify the Mindgut LongMemEval Package.")
     parser.add_argument(
@@ -532,9 +578,10 @@ def main() -> None:
     ret_map = verify_check_2_retrieval(gt_all)
     all_preds = verify_check_3_prompts(gt_all, ret_map, data_dir=args.data_dir)
     verify_check_4_qa_and_judge(all_preds)
+    verify_check_5_bm25_vs_mindgut()
 
     print("=" * 104)
-    print("ALL 4 VERIFICATION CHECKS PASSED WITH 0 DISCREPANCIES.")
+    print("ALL 5 VERIFICATION CHECKS PASSED WITH 0 DISCREPANCIES.")
     print("=" * 104)
 
 

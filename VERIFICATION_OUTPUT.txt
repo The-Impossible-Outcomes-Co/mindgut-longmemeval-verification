@@ -2,11 +2,11 @@
 [CHECK 1] SHA-256 ARTIFACT INTEGRITY VERIFICATION
 ========================================================================================================
   [PASS] README.md                                                sha256=cdc993c28e389be7... (  0.02 MB)
-  [PASS] OVERVIEW.md                                              sha256=24e0f46e1a509c60... (  0.02 MB)
+  [PASS] OVERVIEW.md                                              sha256=d74b602198718ccd... (  0.02 MB)
   [PASS] MINDGUT_LONGMEMEVAL_OVERVIEW.pdf                         sha256=479ad379925439db... (  0.01 MB)
-  [PASS] WHITEPAPER.md                                            sha256=d72d39c30f8c2794... (  0.02 MB)
+  [PASS] WHITEPAPER.md                                            sha256=b1c363de4f2cff2c... (  0.02 MB)
   [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=ecebfaf922158b64... (  1.28 MB)
-  [PASS] verify_longmemeval.py                                    sha256=ad338c0cd4db1666... (  0.03 MB)
+  [PASS] verify_longmemeval.py                                    sha256=27b862c08cda9564... (  0.03 MB)
   [PASS] live_arena.py                                            sha256=7793374b7784b97c... (  0.01 MB)
   [PASS] arena.html                                               sha256=919c7c416a74efa4... (  0.02 MB)
   [PASS] harness/evaluate_qa_and_judge.py                         sha256=4840875536dd9c89... (  0.01 MB)
@@ -26,7 +26,10 @@
   [PASS] predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl    sha256=328bbf812b06474b... (  0.91 MB)
   [PASS] ablations/lme_s_native_4strand_mindgut_vs_bm25.json      sha256=5dbb4adf96e3738f... (  0.04 MB)
   [PASS] Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf   sha256=ecebfaf922158b64... (  1.28 MB)
---> CHECK 1 RESULT: 25/25 package artifacts verified against SHA256SUMS.json.
+  [PASS] LLM_README.md                                            sha256=9efb36113b856eb7... (  0.01 MB)
+  [PASS] ablations/lme_s_full500_mindgut_vs_bm25.json             sha256=91cd5efb21ae6c0d... (  0.78 MB)
+  [PASS] ablations/lme_m_full500_mindgut_vs_bm25.json             sha256=3efac31edd2c83d2... (  0.79 MB)
+--> CHECK 1 RESULT: 28/28 package artifacts verified against SHA256SUMS.json.
 
 ========================================================================================================
 [CHECK 2] RETRIEVAL RECALL@1/@3/@5/@10/@14/@21, PER-CATEGORY BREAKDOWN, & TABLE 5 ABLATIONS (S & M)
@@ -124,5 +127,18 @@
 --> CHECK 4 RESULT: All 10 QA runs and 5,000/5,000 official `gpt-4o-2024-08-06` judge prompts verified (5,000 with verbatim raw API text + 0 boolean-recorded verdicts).
 
 ========================================================================================================
-ALL 4 VERIFICATION CHECKS PASSED WITH 0 DISCREPANCIES.
+CHECK 5: Full 1,000-Question (500 S + 500 M) Mindgut vs. Standard Okapi BM25 Audit
+========================================================================================================
+  Split LongMemEval_S (500 total / 470 answerable / 121 multi-session):
+    @K= 5 | All-Gold Sess: Mindgut 407/470 (86.60%) vs BM25 394/470 (83.83%) | Multi-Sess All-Gold: Mindgut  91/121 (75.21%) vs BM25  82/121 (67.77%) | Turn Win±1: Mindgut 438/470 (93.19%) vs BM25 282/470 (60.00%)
+    @K=10 | All-Gold Sess: Mindgut 440/470 (93.62%) vs BM25 424/470 (90.21%) | Multi-Sess All-Gold: Mindgut 108/121 (89.26%) vs BM25  98/121 (80.99%) | Turn Win±1: Mindgut 452/470 (96.17%) vs BM25 329/470 (70.00%)
+    @K=14 | All-Gold Sess: Mindgut 447/470 (95.11%) vs BM25 436/470 (92.77%) | Multi-Sess All-Gold: Mindgut 110/121 (90.91%) vs BM25 104/121 (85.95%) | Turn Win±1: Mindgut 452/470 (96.17%) vs BM25 329/470 (70.00%)
+  Split LongMemEval_M (500 total / 470 answerable / 121 multi-session):
+    @K= 5 | All-Gold Sess: Mindgut 340/470 (72.34%) vs BM25 332/470 (70.64%) | Multi-Sess All-Gold: Mindgut  64/121 (52.89%) vs BM25  61/121 (50.41%) | Turn Win±1: Mindgut 392/470 (83.40%) vs BM25  43/470 ( 9.15%)
+    @K=10 | All-Gold Sess: Mindgut 382/470 (81.28%) vs BM25 363/470 (77.23%) | Multi-Sess All-Gold: Mindgut  80/121 (66.12%) vs BM25  68/121 (56.20%) | Turn Win±1: Mindgut 420/470 (89.36%) vs BM25  55/470 (11.70%)
+    @K=14 | All-Gold Sess: Mindgut 400/470 (85.11%) vs BM25 379/470 (80.64%) | Multi-Sess All-Gold: Mindgut  90/121 (74.38%) vs BM25  75/121 (61.98%) | Turn Win±1: Mindgut 420/470 (89.36%) vs BM25  55/470 (11.70%)
+--> CHECK 5 RESULT: Full 1,000-question (500 S + 500 M) Mindgut vs. Okapi BM25 session & turn comparison verified.
+
+========================================================================================================
+ALL 5 VERIFICATION CHECKS PASSED WITH 0 DISCREPANCIES.
 ========================================================================================================
