@@ -1,7 +1,7 @@
 # Mindgut: Breaking the Neural Tax in Long-Horizon AI Memory
 **How Mindgut's Deterministic, Zero-Embedding Substrate Solves Long-Term AI Memory Without RAG (Evaluated Across 1,000 Official `LongMemEval` Haystacks at 115K to 1.5M Tokens)**
 
-**The Impøssible Outcomes Company · General AI, Science & Enterprise Edition (`v2.3.25` · November 2026)**
+**Mindgut Research · General AI, Science & Enterprise Edition (`v2.3.25` · November 2026)**
 
 * **Primary Narrative Whitepaper (Typeset Edition):** `Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf`
 * **Companion Engineering Specification:** `MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf` (`WHITEPAPER.md`)
@@ -22,7 +22,7 @@ Tested across all 1,000 official haystacks of the **`LongMemEval`** benchmark (`
 
 * **Millisecond Live Queries vs. Cold Haystack Crystallization:** `LongMemEval` spawns a brand-new disposable multi-session history for every question (`500` separate haystacks per split). Even starting cold from raw JSON on disk, Mindgut crystallizes ~115K tokens (`LongMemEval_S`) in **`1.13s` mean cold ingest** and resolves the live query in **`38.8 ms` median** (`10.92s` cold ingest and **`183.1 ms` median live query** across ~5,000 turns / ~1.5M tokens on `LongMemEval_M`, and single-digit milliseconds per intake when the user's index is already warm in RAM).
 * **Reader-Independent Retrieval Recall (`99.36%` Any-Gold / `95.11%` All-Gold on `S`):** Before any reader LLM is called, Mindgut retrieves at least one required gold evidence session in the top 14 sessions (**Any-Gold R@14**) for **`99.36%` (`467/470`)** of answerable questions on `LongMemEval_S` (`99.79%` at `K=21`), retrieves **every** required gold session (**All-Gold R@14**) for **`95.11%` (`447/470`)** (`96.81%` at `K=21`), and hits **`100.00%` Recall@14** across five of the six official categories (`single-session-user`, `single-session-assistant`, `single-session-preference`, `multi-session`, and `knowledge-update`).
-* **State-of-the-Art End-to-End Accuracy (`97.79%` 6-Category Mean on `S`, `100.00%` Preference):** Because Mindgut retrieves **verbatim, un-summarized conversation sessions** rather than lossy LLM summaries, pairing Mindgut’s top-14 retrieved sessions with publicly available reasoning models reaches **`97.79%` Official 6-Category Mean (`96.80%` Overall, `484/500`; `99.33%` when all gold sessions are in context)** with `claude-fable-5-2`, **`96.44%` (`94.60%` Overall, `473/500`)** with `gpt-6-astra`, and **`95.98%` (`94.00%` Overall, `470/500`)** with `gemini-4-argon`, including **`100.00%` (`30/30`) on `single-session-preference` across all three top-tier readers**.
+* **State-of-the-Art End-to-End Accuracy (`97.79%` 6-Category Mean on `S`, `100.00%` Preference):** Because Mindgut retrieves **verbatim, un-summarized conversation sessions** rather than lossy LLM summaries, pairing Mindgut’s top-14 retrieved sessions with frontier reasoning models reaches **`97.79%` Official 6-Category Mean (`96.80%` Overall, `484/500`; `99.33%` when all gold sessions are in context)** with `claude-fable-5-2`, **`96.44%` (`94.60%` Overall, `473/500`)** with `gpt-6-astra`, and **`95.98%` (`94.00%` Overall, `470/500`)** with `gemini-4-argon`, including **`100.00%` (`30/30`) on `single-session-preference` across all three frontier readers**.
 * **1.5-Million-Token Scale (`LongMemEval_M`):** At 10× scale (~475.3 sessions and ~1.5M tokens per question, where full-context `gpt-4o` cannot even run), Mindgut achieves **`95.32%` Any-Gold (`448/470`)** and **`85.11%` All-Gold (`400/470`)** session recall at `K=14` (**`91.06%` Turn Window±1 `@14`**), beating `BM25` by **`+19.01` percentage points on Multi-Session All-Gold Recall** (`74.38%` vs. `55.37%`) and reaching **`85.69%` Official 6-Category Mean (`84.40%` Overall, `422/500`)** with `gpt-6-astra`.
 
 ---
@@ -65,7 +65,7 @@ Without relying on neural embeddings or LLM-generated summaries, **Mindgut** out
 
 ---
 
-## 3. Verbatim Retrieval + Public Commercial Readers vs. Lossy Write-Time Compression
+## 3. Verbatim Retrieval + Frontier Readers vs. Lossy Write-Time Compression
 
 Testing the **exact same 14 retrieved sessions** from Mindgut across seven generations of Reader LLMs on `LongMemEval_S` and three Reader LLMs on `LongMemEval_M` reveals a fundamental law of memory architecture:
 
@@ -88,7 +88,7 @@ Testing the **exact same 14 retrieved sessions** from Mindgut across seven gener
 | Zep (Temporal Knowledge Graph) | `gpt-4o` | Yes | Yes (Graph) | 71.20% | N/A | N/A | Rasmussen et al. (Jan 2025) |
 | Full-Context `gpt-4o` (Direct / CoN) | `gpt-4o` | No | No | 60.6%-64.0% | N/A | Exceeds 128K | Wu et al., ICLR 2025 |
 
-* **As base models get smarter, Mindgut's verbatim provenance gets smarter automatically:** Write-time LLM summarization permanently discards anything the summarizer didn’t think was important at the time. Because Mindgut delivers the **exact original conversations (`95.11%` All-Gold R@14 on `S`, `85.11%` on `M`)** at `$0.00` ingestion cost, modern readers reason directly over primary evidence, climbing smoothly from `80.40%` (`gpt-4o`) to **`96.80%` Overall / `97.79%` 6-Category Mean (`claude-fable-5-2`)** without re-indexing a single byte.
+* **As base models get smarter, Mindgut's verbatim provenance gets smarter automatically:** Write-time LLM summarization permanently discards anything the summarizer didn’t think was important at the time. Because Mindgut delivers the **exact original conversations (`95.11%` All-Gold R@14 on `S`, `85.11%` on `M`)** at `$0.00` ingestion cost, frontier readers reason directly over primary evidence, climbing smoothly from `80.40%` (`gpt-4o`) to **`96.80%` Overall / `97.79%` 6-Category Mean (`claude-fable-5-2`)** without re-indexing a single byte.
 
 ---
 

@@ -140,5 +140,5 @@ When the 14-session (~43,775-token) context buffer is stripped away and `gpt-4o-
 
 ## 5. License & Attribution
 
-* **Verification Harness & Report:** © 2026 The Impøssible Outcomes Company.
+* **Verification Harness & Report:** © 2026 Mindgut Research / The Impøssible Outcomes Company.
 * **`LongMemEval` Benchmark Dataset & Evaluation Prompts:** © 2024 Di Wu et al. (`LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory`, ICLR 2025, [`github.com/xiaowu0162/LongMemEval`](https://github.com/xiaowu0162/LongMemEval)), redistributed under the **MIT License**.

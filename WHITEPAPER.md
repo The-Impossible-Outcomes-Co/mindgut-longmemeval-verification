@@ -1,6 +1,6 @@
 # Mindgut: Deterministic Long-Term Memory at 115K to 1.5M Tokens on the Official `LongMemEval` Benchmark
 
-**The Impøssible Outcomes Company · Engineering & Verification Whitepaper (`v2.3.25` · November 2026)**
+**Mindgut Research · Engineering & Verification Whitepaper (`v2.3.25` · November 2026)**
 
 * **Primary Narrative Whitepaper (Typeset Edition):** `Mindgut_LongMemEval_Benchmark_Whitepaper_113026321.pdf`
 * **Companion Overview (General AI, Science & Enterprise Edition):** `MINDGUT_LONGMEMEVAL_OVERVIEW.pdf` (`OVERVIEW.md`)
@@ -154,9 +154,9 @@ Stuffing 14 full sessions (~35,000-43,775 tokens) into a frontier reader acts as
 | **Zep (Temporal Knowledge Graph)** | `gpt-4o` | Yes | Yes (Graph) | 71.20% | N/A | N/A | Rasmussen et al., `arXiv:2501.13956` (Jan 2025) |
 | **Full-Context `gpt-4o` (Direct / CoN)** | `gpt-4o` | No | No | 60.6%-64.0% | N/A | Exceeds 128K | Wu et al., ICLR 2025 (`arXiv:2410.10813`, Fig. 3(b)) |
 
-*Reader-Matched vs. Multi-Reader Analysis:*
+*Reader-Matched vs. Frontier-Reader Analysis:*
 * **Matched Smaller/Older Readers (`gpt-5-mini` and `gpt-4o`):** When evaluated with `gpt-5-mini` or `gpt-4o-2024-08-06`, Mindgut (`89.40%` on `gpt-5-mini`; `80.40%` on `gpt-4o`) trails systems that execute LLM observation/fact-extraction pipelines during ingestion (`Mastra OM` `94.87%` on `gpt-5-mini` and `84.23%` on `gpt-4o`; `EmergenceMem Internal` `86.00%` on `gpt-4o`) by `3.8-5.6` percentage points, because write-time LLM summarization pre-distills multi-session facts before the smaller reader sees the context. Among systems that do *not* call LLMs at write time, Mindgut on `gpt-4o` (`80.40%`) exceeds `Mastra RAG topK-20` (`80.05%`) without requiring vector embeddings.
-* **High-Reasoning Readers (`claude-fable-5-2`, `gpt-6-astra`, `gemini-4-argon`):** Because Mindgut's zero-LLM Dual-Intake engine retrieves verbatim, un-summarized dialogue sessions (`99.36%` Any-Gold and `95.11%` All-Gold R@14 on `LongMemEval_S`), stronger reasoning readers can synthesize directly across raw turns without lossy write-time compression, reaching **`94.00%` (`470/500`, `95.98%` 6-category mean)** with `gemini-4-argon`, **`94.60%` (`473/500`, `96.44%` 6-category mean)** with `gpt-6-astra`, and **`96.80%` (`484/500`, `97.79%` 6-category mean; `99.33%` on questions where all gold sessions are in context)** with `claude-fable-5-2`.
+* **Frontier Readers (`claude-fable-5-2`, `gpt-6-astra`, `gemini-4-argon`):** Because Mindgut's zero-LLM Dual-Intake engine retrieves verbatim, un-summarized dialogue sessions (`99.36%` Any-Gold and `95.11%` All-Gold R@14 on `LongMemEval_S`), stronger reasoning readers can synthesize directly across raw turns without lossy write-time compression, reaching **`94.00%` (`470/500`, `95.98%` 6-category mean)** with `gemini-4-argon`, **`94.60%` (`473/500`, `96.44%` 6-category mean)** with `gpt-6-astra`, and **`96.80%` (`484/500`, `97.79%` 6-category mean; `99.33%` on questions where all gold sessions are in context)** with `claude-fable-5-2`.
 
 ---
 
