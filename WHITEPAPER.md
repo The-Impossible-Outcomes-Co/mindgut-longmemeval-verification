@@ -165,7 +165,7 @@ Stuffing 14 full sessions (~35,000-43,775 tokens) into a frontier reader acts as
 Any researcher can verify all retrieval metrics, all 32 cells of the Table 5 retrieval ablation, all 5,000 reconstructed reader prompts and `prompt_sha256` digests, and all 5,000 official QA judge evaluations (`5,000/5,000` verbatim `judge_raw` strings) in under 15 seconds using only the Python 3 standard library:
 
 ```bash
-# 1. Run all 4 deterministic checks out-of-the-box (0 external downloads, 0 API keys):
+# 1. Run all 5 deterministic checks out-of-the-box (0 external downloads, 0 API keys):
 python3 verify_longmemeval.py
 
 # 2. Optional: Cross-verify against raw HuggingFace JSONs (277 MB S + 2.74 GB M):

@@ -45,7 +45,7 @@ If the question requires full context or multi-hop synthesis across separate dat
 
 ## 2. Three Engineering Principles Inside Mindgut (`mindgut` in Python)
 
-Without relying on neural embeddings or LLM-generated summaries, **Mindgut** outperforms heavy neural memory stacks through three structural design choices across its Dual-Intake architecture:
+Without relying on neural embeddings or LLM-generated summaries, **Mindgut** achieves high-recall verbatim retrieval (outperforming vector RAG on matched `gpt-4o` and reaching `97.79%` 6-category mean with frontier readers at `$0.00` write-time LLM cost) through three structural design choices across its Dual-Intake architecture:
 
 1. **Store First, Aggregate Later:**
    Most agent memory frameworks use an LLM at ingestion time to summarize conversations into "facts" or graph edges. That is lossy compression: anything the ingestion prompt drops or hallucinates is permanently lost. **Mindgut never overwrites or summarizes raw dialogue.** Every verbatim exchange is preserved intact alongside a compact, fixed-width structural coordinate record so coordinate lookups resolve directly to verbatim provenance.
@@ -113,7 +113,7 @@ Put plainly, **Mindgut achieved `97.79%` (`S`) and `85.69%` (`M`) Official 6-Cat
 Everything required to audit these results is included in this verification package with zero external dependencies beyond the Python 3 standard library:
 
 ```bash
-# 1. Run all 4 cryptographic & metric verification checks in ~15 seconds:
+# 1. Run all 5 cryptographic & metric verification checks in ~15 seconds:
 python3 verify_longmemeval.py
 
 # 2. Launch the interactive local browser arena to inspect all 1,000 haystacks & 5,000 answers:

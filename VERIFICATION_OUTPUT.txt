@@ -1,18 +1,20 @@
 ========================================================================================================
 [CHECK 1] SHA-256 ARTIFACT INTEGRITY VERIFICATION
 ========================================================================================================
-  [PASS] LLM_README.md                                            sha256=67417fcbf1e2483e... (  0.01 MB)
+  [PASS] LLM_README.md                                            sha256=2254ff97979b88d1... (  0.02 MB)
   [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=46fa47827b0ec808... (  1.41 MB)
-  [PASS] OVERVIEW.md                                              sha256=b3a4a0dc6c517644... (  0.02 MB)
-  [PASS] README.md                                                sha256=5b1371d54629ef2c... (  0.01 MB)
-  [PASS] WHITEPAPER.md                                            sha256=07dd296788db4554... (  0.02 MB)
+  [PASS] OVERVIEW.md                                              sha256=d5c2cbe30ae8b114... (  0.02 MB)
+  [PASS] README.md                                                sha256=2254ff97979b88d1... (  0.02 MB)
+  [PASS] WHITEPAPER.md                                            sha256=efece98af662116d... (  0.02 MB)
   [PASS] ablations/lme_m_full500_mindgut_vs_bm25.json             sha256=79ab38db06e01d08... (  0.92 MB)
   [PASS] ablations/lme_s_full500_mindgut_vs_bm25.json             sha256=894eb8c1dd2310fa... (  0.89 MB)
   [PASS] ablations/lme_s_native_4strand_mindgut_vs_bm25.json      sha256=5dbb4adf96e3738f... (  0.04 MB)
   [PASS] ablations/lme_s_single_vs_dual_retrieval.json            sha256=124e0ecdc4603d81... (  1.03 MB)
   [PASS] arena.html                                               sha256=919c7c416a74efa4... (  0.02 MB)
+  [PASS] blind_challenge.py                                       sha256=58ba36f12fa197db... (  0.04 MB)
+  [PASS] blind_verifier_widget.html                               sha256=939cb58208e655e4... (  0.11 MB)
   [PASS] harness/evaluate_qa_and_judge.py                         sha256=4840875536dd9c89... (  0.01 MB)
-  [PASS] live_arena.py                                            sha256=5da78e1ca10b2d82... (  0.01 MB)
+  [PASS] live_arena.py                                            sha256=642d282bfe3f1d2c... (  0.01 MB)
   [PASS] predictions/lme_m_gemini-4-hydrogen_predictions.jsonl    sha256=a18da27f9fc5fcd3... (  0.91 MB)
   [PASS] predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl    sha256=328bbf812b06474b... (  0.91 MB)
   [PASS] predictions/lme_m_gpt-6-astra_predictions.jsonl          sha256=4198fdaebd44123a... (  0.68 MB)
@@ -26,8 +28,8 @@
   [PASS] reference/official_ground_truth.json.gz                  sha256=0b91692e89b40298... ( 54.71 MB)
   [PASS] retrieval/lme_m_retrieval.json                           sha256=9c4da2153722ab14... (  0.97 MB)
   [PASS] retrieval/lme_s_retrieval.json                           sha256=5dc1f99ab01a764f... (  0.98 MB)
-  [PASS] verify_longmemeval.py                                    sha256=0c9aea4611e0a131... (  0.03 MB)
---> CHECK 1 RESULT: 26/26 package artifacts verified against SHA256SUMS.json.
+  [PASS] verify_longmemeval.py                                    sha256=fe69e325d03f5d19... (  0.03 MB)
+--> CHECK 1 RESULT: 28/28 package artifacts verified against SHA256SUMS.json.
 
 ========================================================================================================
 [CHECK 2] RETRIEVAL RECALL@1/@3/@5/@10/@14/@21, PER-CATEGORY BREAKDOWN, & TABLE 5 ABLATIONS (S & M)

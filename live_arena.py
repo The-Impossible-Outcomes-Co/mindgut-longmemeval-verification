@@ -68,7 +68,18 @@ class ArenaHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         if parsed.path in ("/", "/longmemeval", "/longmemeval/"):
             html_path = os.path.join(PKG_DIR, "arena.html")
-            body = open(html_path, "rb").read()
+            with open(html_path, "rb") as fh:
+                body = fh.read()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if parsed.path in ("/blind", "/blind/", "/blind_verifier_widget.html"):
+            html_path = os.path.join(PKG_DIR, "blind_verifier_widget.html")
+            with open(html_path, "rb") as fh:
+                body = fh.read()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))

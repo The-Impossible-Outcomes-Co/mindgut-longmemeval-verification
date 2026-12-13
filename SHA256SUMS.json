@@ -1,16 +1,18 @@
 {
-  "LLM_README.md": "67417fcbf1e2483efc8e6ef70a7a7dd7910501f04205cef101bd27c39b6a9e19",
+  "LLM_README.md": "2254ff97979b88d1d228091552ecba525392682c17a6e1ea7231f6cc78b54e7a",
   "MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf": "46fa47827b0ec8089f890ed84deb345e1e10f6af7eb7a192ebfe9a2e9bc0d2b2",
-  "OVERVIEW.md": "b3a4a0dc6c517644aa7fa5fdbff740e0c894fdcfcdc0c23d847ee90edb6957cc",
-  "README.md": "5b1371d54629ef2cb27a0e7bb02596c0b4ab4a0409dca09f586b94876e04986b",
-  "WHITEPAPER.md": "07dd296788db4554868d27dd5dfc1f98824b206d09e6b078611c0102032e47fb",
+  "OVERVIEW.md": "d5c2cbe30ae8b114f82627b2ca0884a75b6c65d136ddf74a5332cfc7b8700ce4",
+  "README.md": "2254ff97979b88d1d228091552ecba525392682c17a6e1ea7231f6cc78b54e7a",
+  "WHITEPAPER.md": "efece98af662116db6a7538d59d25ccc6be4af49cd8ed01df3a5bc9dac1c361f",
   "ablations/lme_m_full500_mindgut_vs_bm25.json": "79ab38db06e01d08869e425ee3c349c7dde861e08b1b30ed3b4d676d7288be9f",
   "ablations/lme_s_full500_mindgut_vs_bm25.json": "894eb8c1dd2310fa0edaa5a1edbca5ad761791b8de03c447bcf55f0751830f42",
   "ablations/lme_s_native_4strand_mindgut_vs_bm25.json": "5dbb4adf96e3738f7c27c89042cdcdafd085803cb30d8d89b3af281f10b6ae20",
   "ablations/lme_s_single_vs_dual_retrieval.json": "124e0ecdc4603d8181ac201f0cadec276c6542f826ce103a0d5465ea848b5ad8",
   "arena.html": "919c7c416a74efa4e2a941f2967106d3520ca160389f9acd4bf435ef86a78d88",
+  "blind_challenge.py": "58ba36f12fa197dba71d8e9695d173201b41db18ba054d5bb0509ad4b5a9afef",
+  "blind_verifier_widget.html": "939cb58208e655e4d16aebf7f00e1b77b830f8052a5efc313426c112ef059a10",
   "harness/evaluate_qa_and_judge.py": "4840875536dd9c89f89295175e2a6d6f39870b3a3a2bb09b3f001d4445fb55e2",
-  "live_arena.py": "5da78e1ca10b2d82d14057b0928d9f1f4fba48e6dd6c3c3edf3c9d6755b23b79",
+  "live_arena.py": "642d282bfe3f1d2c829fd6187cc10af36013487b772bdc29567d1592621094a4",
   "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": "a18da27f9fc5fcd3fbff5bd729f87bc45fd9f35e8eaf30c280ebde8c757489bc",
   "predictions/lme_m_gpt-4o-2024-08-06_predictions.jsonl": "328bbf812b06474b4926b514c74df709a328beb2252bc9e59c7c389c3ef2a830",
   "predictions/lme_m_gpt-6-astra_predictions.jsonl": "4198fdaebd44123a165c3fa5a84a7ce2d4c2561fe2e92f5afc1243cb2f23c8c7",
@@ -24,5 +26,5 @@
   "reference/official_ground_truth.json.gz": "0b91692e89b402984561b90c9bec133c9a9710d473a761e420dd0ff0aba6b54a",
   "retrieval/lme_m_retrieval.json": "9c4da2153722ab14bd2c1d334ed148c727052acb94d5be1f423829ca51348b50",
   "retrieval/lme_s_retrieval.json": "5dc1f99ab01a764f843d04c3e59ffd32aa2431f05579960d895db321044f1b47",
-  "verify_longmemeval.py": "0c9aea4611e0a131ea3f80c2522a7e0617662eb84174c768c84ffb146af37e90"
+  "verify_longmemeval.py": "fe69e325d03f5d19f3bd4bd1d512df8cc3024e2734efb4961892f7cb77caa8e5"
 }
