@@ -1,9 +1,9 @@
 ========================================================================================================
 [CHECK 1] SHA-256 ARTIFACT INTEGRITY VERIFICATION
 ========================================================================================================
+  [PASS] ../README.md                                             sha256=69d2b0217370036e... (  0.02 MB)
   [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=46fa47827b0ec808... (  1.41 MB)
   [PASS] OVERVIEW.md                                              sha256=d5c2cbe30ae8b114... (  0.02 MB)
-  [PASS] README.md                                                sha256=b9e51f2b61a5c5d6... (  0.02 MB)
   [PASS] WHITEPAPER.md                                            sha256=efece98af662116d... (  0.02 MB)
   [PASS] ablations/lme_m_full500_mindgut_vs_bm25.json             sha256=79ab38db06e01d08... (  0.92 MB)
   [PASS] ablations/lme_s_full500_mindgut_vs_bm25.json             sha256=894eb8c1dd2310fa... (  0.89 MB)
