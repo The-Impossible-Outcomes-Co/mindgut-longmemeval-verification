@@ -1,7 +1,7 @@
 ========================================================================================================
 [CHECK 1] SHA-256 ARTIFACT INTEGRITY VERIFICATION
 ========================================================================================================
-  [PASS] ../README.md                                             sha256=69d2b0217370036e... (  0.02 MB)
+  [PASS] ../README.md                                             sha256=c56ee30556bd3d23... (  0.02 MB)
   [PASS] MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                       sha256=46fa47827b0ec808... (  1.41 MB)
   [PASS] OVERVIEW.md                                              sha256=d5c2cbe30ae8b114... (  0.02 MB)
   [PASS] WHITEPAPER.md                                            sha256=efece98af662116d... (  0.02 MB)
@@ -10,8 +10,8 @@
   [PASS] ablations/lme_s_native_4strand_mindgut_vs_bm25.json      sha256=5dbb4adf96e3738f... (  0.04 MB)
   [PASS] ablations/lme_s_single_vs_dual_retrieval.json            sha256=124e0ecdc4603d81... (  1.03 MB)
   [PASS] arena.html                                               sha256=919c7c416a74efa4... (  0.02 MB)
-  [PASS] blind_challenge.py                                       sha256=58ba36f12fa197db... (  0.04 MB)
-  [PASS] blind_verifier_widget.html                               sha256=939cb58208e655e4... (  0.11 MB)
+  [PASS] blind_challenge.py                                       sha256=63d0f61f066dc4a0... (  0.04 MB)
+  [PASS] blind_verifier_widget.html                               sha256=2a5d7c9fb8bfc48e... (  0.11 MB)
   [PASS] harness/evaluate_qa_and_judge.py                         sha256=4840875536dd9c89... (  0.01 MB)
   [PASS] live_arena.py                                            sha256=642d282bfe3f1d2c... (  0.01 MB)
   [PASS] predictions/lme_m_gemini-4-hydrogen_predictions.jsonl    sha256=a18da27f9fc5fcd3... (  0.91 MB)

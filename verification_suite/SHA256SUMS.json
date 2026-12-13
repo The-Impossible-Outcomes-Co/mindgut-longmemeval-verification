@@ -1,5 +1,5 @@
 {
-  "../README.md": "69d2b0217370036e39c7f55283bd9bf41ce34417f6c2398d6b1bceb002fe239a",
+  "../README.md": "c56ee30556bd3d23e79b891d8dffa331b230bf2e8e09e2e584bef7e9ba536327",
   "MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf": "46fa47827b0ec8089f890ed84deb345e1e10f6af7eb7a192ebfe9a2e9bc0d2b2",
   "OVERVIEW.md": "d5c2cbe30ae8b114f82627b2ca0884a75b6c65d136ddf74a5332cfc7b8700ce4",
   "WHITEPAPER.md": "efece98af662116db6a7538d59d25ccc6be4af49cd8ed01df3a5bc9dac1c361f",
@@ -8,8 +8,8 @@
   "ablations/lme_s_native_4strand_mindgut_vs_bm25.json": "5dbb4adf96e3738f7c27c89042cdcdafd085803cb30d8d89b3af281f10b6ae20",
   "ablations/lme_s_single_vs_dual_retrieval.json": "124e0ecdc4603d8181ac201f0cadec276c6542f826ce103a0d5465ea848b5ad8",
   "arena.html": "919c7c416a74efa4e2a941f2967106d3520ca160389f9acd4bf435ef86a78d88",
-  "blind_challenge.py": "58ba36f12fa197dba71d8e9695d173201b41db18ba054d5bb0509ad4b5a9afef",
-  "blind_verifier_widget.html": "939cb58208e655e4d16aebf7f00e1b77b830f8052a5efc313426c112ef059a10",
+  "blind_challenge.py": "63d0f61f066dc4a0cbe3b2e1f242bf98b92c28bd14fada66afe450083572b2b3",
+  "blind_verifier_widget.html": "2a5d7c9fb8bfc48e787ab47819be27a3d5854c051954c19746d4cc9cd462ad19",
   "harness/evaluate_qa_and_judge.py": "4840875536dd9c89f89295175e2a6d6f39870b3a3a2bb09b3f001d4445fb55e2",
   "live_arena.py": "642d282bfe3f1d2c829fd6187cc10af36013487b772bdc29567d1592621094a4",
   "predictions/lme_m_gemini-4-hydrogen_predictions.jsonl": "a18da27f9fc5fcd3fbff5bd729f87bc45fd9f35e8eaf30c280ebde8c757489bc",

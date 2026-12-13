@@ -40,7 +40,20 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 
 DEFAULT_LOCAL_ENDPOINT = "http://127.0.0.1:8095"
-DEFAULT_REMOTE_ENDPOINT = "https://verify.mindgut.io"
+DEFAULT_REMOTE_ENDPOINT = "https://blackbox-verify-production.up.railway.app"
+
+
+def _build_ssl_context():
+    import ssl
+    ctx = ssl.create_default_context()
+    for ca_file in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt"):
+        if os.path.exists(ca_file):
+            try:
+                ctx.load_verify_locations(cafile=ca_file)
+                break
+            except Exception:
+                pass
+    return ctx
 HF_RAW_URLS = {
     "S": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_s_cleaned.json",
     "M": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/main/longmemeval_m_cleaned.json",
@@ -534,7 +547,7 @@ def http_post_bytes(url: str, body_bytes: bytes, timeout: float = 60.0) -> Tuple
     for attempt in range(3):
         t0 = time.perf_counter()
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
+            with urllib.request.urlopen(req, timeout=timeout, context=_build_ssl_context() if url.startswith("https://") else None) as resp:
                 raw = resp.read()
                 dt_ms = (time.perf_counter() - t0) * 1000.0
                 return json.loads(raw.decode("utf-8")), dt_ms
@@ -560,7 +573,7 @@ def http_get_json(url: str, timeout: float = 15.0) -> Dict[str, Any]:
         headers={"Accept": "application/json", "User-Agent": "Mindgut-BlindChallenge-CLI/2.3.25"},
         method="GET",
     )
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with urllib.request.urlopen(req, timeout=timeout, context=_build_ssl_context() if url.startswith("https://") else None) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
