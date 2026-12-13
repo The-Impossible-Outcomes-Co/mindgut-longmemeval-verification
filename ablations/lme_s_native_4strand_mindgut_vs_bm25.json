@@ -1,0 +1,2386 @@
+[
+  {
+    "idx": 70,
+    "question_id": "0a995998",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      351,
+      219,
+      121,
+      287
+    ],
+    "bm25_top4_strands": [
+      351,
+      125,
+      287,
+      219
+    ],
+    "ans_strands": [
+      131,
+      219,
+      351
+    ],
+    "mindgut_prompt_chars": 25900,
+    "bm25_prompt_chars": 27435,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 71,
+    "question_id": "6d550036",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      75,
+      369,
+      371,
+      373
+    ],
+    "bm25_top4_strands": [
+      75,
+      143,
+      153,
+      295
+    ],
+    "ans_strands": [
+      75,
+      173,
+      259,
+      405
+    ],
+    "mindgut_prompt_chars": 18053,
+    "bm25_prompt_chars": 28392,
+    "mindgut_correct": false,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 72,
+    "question_id": "gpt4_59c863d7",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      327,
+      157,
+      11,
+      417
+    ],
+    "bm25_top4_strands": [
+      327,
+      11,
+      79,
+      35
+    ],
+    "ans_strands": [
+      11,
+      327,
+      417,
+      443,
+      451
+    ],
+    "mindgut_prompt_chars": 26151,
+    "bm25_prompt_chars": 21659,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 73,
+    "question_id": "b5ef892d",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      439,
+      353,
+      229,
+      321
+    ],
+    "bm25_top4_strands": [
+      439,
+      39,
+      413,
+      229
+    ],
+    "ans_strands": [
+      321,
+      413
+    ],
+    "mindgut_prompt_chars": 22253,
+    "bm25_prompt_chars": 21957,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 74,
+    "question_id": "e831120c",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      241,
+      131,
+      239,
+      243
+    ],
+    "bm25_top4_strands": [
+      241,
+      243,
+      239,
+      131
+    ],
+    "ans_strands": [
+      131,
+      239
+    ],
+    "mindgut_prompt_chars": 10310,
+    "bm25_prompt_chars": 10310,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 75,
+    "question_id": "3a704032",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      167,
+      361,
+      405,
+      169
+    ],
+    "bm25_top4_strands": [
+      167,
+      191,
+      449,
+      157
+    ],
+    "ans_strands": [
+      9,
+      167
+    ],
+    "mindgut_prompt_chars": 23730,
+    "bm25_prompt_chars": 26838,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 76,
+    "question_id": "gpt4_d84a3211",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      471,
+      101,
+      5,
+      113
+    ],
+    "bm25_top4_strands": [
+      471,
+      5,
+      65,
+      113
+    ],
+    "ans_strands": [
+      3,
+      105,
+      117,
+      477
+    ],
+    "mindgut_prompt_chars": 33258,
+    "bm25_prompt_chars": 29769,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 77,
+    "question_id": "aae3761f",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      63,
+      299,
+      301,
+      67
+    ],
+    "bm25_top4_strands": [
+      299,
+      63,
+      331,
+      59
+    ],
+    "ans_strands": [
+      59,
+      71,
+      299
+    ],
+    "mindgut_prompt_chars": 18387,
+    "bm25_prompt_chars": 16982,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 78,
+    "question_id": "gpt4_f2262a51",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      399,
+      153,
+      397,
+      23
+    ],
+    "bm25_top4_strands": [
+      153,
+      331,
+      207,
+      19
+    ],
+    "ans_strands": [
+      25,
+      61,
+      65,
+      157,
+      161
+    ],
+    "mindgut_prompt_chars": 13976,
+    "bm25_prompt_chars": 22903,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No"
+  },
+  {
+    "idx": 79,
+    "question_id": "dd2973ad",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      253,
+      33,
+      249,
+      353
+    ],
+    "bm25_top4_strands": [
+      253,
+      353,
+      249,
+      33
+    ],
+    "ans_strands": [
+      249,
+      475
+    ],
+    "mindgut_prompt_chars": 23318,
+    "bm25_prompt_chars": 23318,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 80,
+    "question_id": "c4a1ceb8",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      33,
+      215,
+      475,
+      465
+    ],
+    "bm25_top4_strands": [
+      33,
+      475,
+      215,
+      483
+    ],
+    "ans_strands": [
+      31,
+      207,
+      311,
+      475
+    ],
+    "mindgut_prompt_chars": 27249,
+    "bm25_prompt_chars": 26530,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 81,
+    "question_id": "gpt4_a56e767c",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      377,
+      329,
+      375,
+      277
+    ],
+    "bm25_top4_strands": [
+      329,
+      373,
+      77,
+      277
+    ],
+    "ans_strands": [
+      61,
+      65,
+      71,
+      289,
+      295,
+      319
+    ],
+    "mindgut_prompt_chars": 23323,
+    "bm25_prompt_chars": 27818,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 82,
+    "question_id": "6cb6f249",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      319,
+      263,
+      245,
+      257
+    ],
+    "bm25_top4_strands": [
+      319,
+      263,
+      321,
+      265
+    ],
+    "ans_strands": [
+      245,
+      257
+    ],
+    "mindgut_prompt_chars": 24031,
+    "bm25_prompt_chars": 14914,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "yes",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 83,
+    "question_id": "46a3abf7",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      87,
+      175,
+      363,
+      325
+    ],
+    "bm25_top4_strands": [
+      87,
+      455,
+      161,
+      173
+    ],
+    "ans_strands": [
+      77,
+      165,
+      363
+    ],
+    "mindgut_prompt_chars": 24004,
+    "bm25_prompt_chars": 21687,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 84,
+    "question_id": "36b9f61e",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      165,
+      139,
+      171,
+      341
+    ],
+    "bm25_top4_strands": [
+      165,
+      341,
+      171,
+      169
+    ],
+    "ans_strands": [
+      139,
+      163,
+      343
+    ],
+    "mindgut_prompt_chars": 25385,
+    "bm25_prompt_chars": 15249,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 85,
+    "question_id": "28dc39ac",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      217,
+      19,
+      211,
+      259
+    ],
+    "bm25_top4_strands": [
+      19,
+      211,
+      217,
+      259
+    ],
+    "ans_strands": [
+      19,
+      125,
+      211,
+      259,
+      305
+    ],
+    "mindgut_prompt_chars": 29538,
+    "bm25_prompt_chars": 29538,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 86,
+    "question_id": "gpt4_2f8be40d",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      81,
+      83,
+      97,
+      87
+    ],
+    "bm25_top4_strands": [
+      171,
+      93,
+      173,
+      407
+    ],
+    "ans_strands": [
+      57,
+      93,
+      423
+    ],
+    "mindgut_prompt_chars": 25404,
+    "bm25_prompt_chars": 28510,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 87,
+    "question_id": "2e6d26dc",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      31,
+      305,
+      35,
+      309
+    ],
+    "bm25_top4_strands": [
+      39,
+      305,
+      35,
+      413
+    ],
+    "ans_strands": [
+      31,
+      137,
+      209,
+      305
+    ],
+    "mindgut_prompt_chars": 16454,
+    "bm25_prompt_chars": 16199,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 88,
+    "question_id": "gpt4_15e38248",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      419,
+      243,
+      335,
+      23
+    ],
+    "bm25_top4_strands": [
+      301,
+      307,
+      419,
+      305
+    ],
+    "ans_strands": [
+      53,
+      291,
+      333,
+      335,
+      419
+    ],
+    "mindgut_prompt_chars": 27497,
+    "bm25_prompt_chars": 15324,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 89,
+    "question_id": "88432d0a",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      79,
+      393,
+      463,
+      379
+    ],
+    "bm25_top4_strands": [
+      367,
+      283,
+      79,
+      379
+    ],
+    "ans_strands": [
+      99,
+      239,
+      393,
+      415
+    ],
+    "mindgut_prompt_chars": 29151,
+    "bm25_prompt_chars": 24780,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 90,
+    "question_id": "80ec1f4f",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      287,
+      335,
+      351,
+      129
+    ],
+    "bm25_top4_strands": [
+      333,
+      351,
+      285,
+      287
+    ],
+    "ans_strands": [
+      277,
+      329
+    ],
+    "mindgut_prompt_chars": 16983,
+    "bm25_prompt_chars": 16023,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 91,
+    "question_id": "d23cf73b",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      443,
+      471,
+      97,
+      333
+    ],
+    "bm25_top4_strands": [
+      443,
+      207,
+      203,
+      95
+    ],
+    "ans_strands": [
+      203,
+      333,
+      443,
+      463
+    ],
+    "mindgut_prompt_chars": 26129,
+    "bm25_prompt_chars": 21573,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 92,
+    "question_id": "gpt4_7fce9456",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      255,
+      245,
+      321,
+      437
+    ],
+    "bm25_top4_strands": [
+      245,
+      255,
+      321,
+      437
+    ],
+    "ans_strands": [
+      245,
+      315,
+      327,
+      397,
+      399,
+      435
+    ],
+    "mindgut_prompt_chars": 26543,
+    "bm25_prompt_chars": 26543,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 93,
+    "question_id": "d682f1a2",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      399,
+      77,
+      261,
+      205
+    ],
+    "bm25_top4_strands": [
+      261,
+      27,
+      399,
+      205
+    ],
+    "ans_strands": [
+      77,
+      279,
+      399
+    ],
+    "mindgut_prompt_chars": 19634,
+    "bm25_prompt_chars": 23178,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No"
+  },
+  {
+    "idx": 94,
+    "question_id": "7024f17c",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      227,
+      241,
+      267,
+      57
+    ],
+    "bm25_top4_strands": [
+      55,
+      227,
+      271,
+      241
+    ],
+    "ans_strands": [
+      45,
+      227
+    ],
+    "mindgut_prompt_chars": 22665,
+    "bm25_prompt_chars": 26122,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 95,
+    "question_id": "gpt4_5501fe77",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      419,
+      451,
+      469,
+      429
+    ],
+    "bm25_top4_strands": [
+      419,
+      451,
+      429,
+      231
+    ],
+    "ans_strands": [
+      419,
+      451,
+      461
+    ],
+    "mindgut_prompt_chars": 26499,
+    "bm25_prompt_chars": 19338,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 96,
+    "question_id": "gpt4_2ba83207",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      271,
+      403,
+      443,
+      477
+    ],
+    "bm25_top4_strands": [
+      405,
+      303,
+      347,
+      293
+    ],
+    "ans_strands": [
+      269,
+      293,
+      397,
+      447
+    ],
+    "mindgut_prompt_chars": 26349,
+    "bm25_prompt_chars": 17834,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 97,
+    "question_id": "2318644b",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      211,
+      185,
+      171,
+      215
+    ],
+    "bm25_top4_strands": [
+      211,
+      167,
+      209,
+      213
+    ],
+    "ans_strands": [
+      171,
+      211
+    ],
+    "mindgut_prompt_chars": 27398,
+    "bm25_prompt_chars": 17278,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 98,
+    "question_id": "2ce6a0f2",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      327,
+      379,
+      69,
+      245
+    ],
+    "bm25_top4_strands": [
+      69,
+      247,
+      327,
+      379
+    ],
+    "ans_strands": [
+      67,
+      241,
+      375,
+      395
+    ],
+    "mindgut_prompt_chars": 23917,
+    "bm25_prompt_chars": 24615,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 99,
+    "question_id": "gpt4_d12ceb0e",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      179,
+      187,
+      181,
+      277
+    ],
+    "bm25_top4_strands": [
+      179,
+      1,
+      451,
+      57
+    ],
+    "ans_strands": [
+      57,
+      179,
+      277
+    ],
+    "mindgut_prompt_chars": 20516,
+    "bm25_prompt_chars": 23473,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 100,
+    "question_id": "00ca467f",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      123,
+      3,
+      419,
+      421
+    ],
+    "bm25_top4_strands": [
+      419,
+      93,
+      31,
+      37
+    ],
+    "ans_strands": [
+      3,
+      413
+    ],
+    "mindgut_prompt_chars": 21763,
+    "bm25_prompt_chars": 23970,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 101,
+    "question_id": "b3c15d39",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      1,
+      11,
+      287,
+      297
+    ],
+    "bm25_top4_strands": [
+      297,
+      11,
+      1,
+      287
+    ],
+    "ans_strands": [
+      11,
+      287
+    ],
+    "mindgut_prompt_chars": 18075,
+    "bm25_prompt_chars": 18075,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 102,
+    "question_id": "gpt4_31ff4165",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      327,
+      149,
+      317,
+      293
+    ],
+    "bm25_top4_strands": [
+      149,
+      327,
+      407,
+      157
+    ],
+    "ans_strands": [
+      139,
+      151,
+      153,
+      293,
+      317,
+      431
+    ],
+    "mindgut_prompt_chars": 20401,
+    "bm25_prompt_chars": 20553,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 103,
+    "question_id": "eeda8a6d",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      47,
+      95,
+      377,
+      55
+    ],
+    "bm25_top4_strands": [
+      93,
+      327,
+      377,
+      381
+    ],
+    "ans_strands": [
+      91,
+      377
+    ],
+    "mindgut_prompt_chars": 23012,
+    "bm25_prompt_chars": 21830,
+    "mindgut_correct": false,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 104,
+    "question_id": "2788b940",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      375,
+      431,
+      399,
+      9
+    ],
+    "bm25_top4_strands": [
+      17,
+      403,
+      225,
+      195
+    ],
+    "ans_strands": [
+      9,
+      11,
+      375,
+      399,
+      425
+    ],
+    "mindgut_prompt_chars": 21638,
+    "bm25_prompt_chars": 28690,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 105,
+    "question_id": "60bf93ed",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      107,
+      169,
+      109,
+      207
+    ],
+    "bm25_top4_strands": [
+      107,
+      169,
+      475,
+      205
+    ],
+    "ans_strands": [
+      107,
+      169
+    ],
+    "mindgut_prompt_chars": 19965,
+    "bm25_prompt_chars": 22103,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 106,
+    "question_id": "9d25d4e0",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      323,
+      149,
+      363,
+      75
+    ],
+    "bm25_top4_strands": [
+      359,
+      355,
+      363,
+      149
+    ],
+    "ans_strands": [
+      67,
+      75,
+      323,
+      331,
+      353
+    ],
+    "mindgut_prompt_chars": 23838,
+    "bm25_prompt_chars": 21721,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 107,
+    "question_id": "129d1232",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      429,
+      169,
+      431,
+      367
+    ],
+    "bm25_top4_strands": [
+      429,
+      431,
+      169,
+      433
+    ],
+    "ans_strands": [
+      169,
+      367,
+      429
+    ],
+    "mindgut_prompt_chars": 26632,
+    "bm25_prompt_chars": 24884,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 108,
+    "question_id": "60472f9c",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      259,
+      299,
+      367,
+      301
+    ],
+    "bm25_top4_strands": [
+      259,
+      255,
+      301,
+      299
+    ],
+    "ans_strands": [
+      299,
+      367
+    ],
+    "mindgut_prompt_chars": 19248,
+    "bm25_prompt_chars": 19554,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 109,
+    "question_id": "gpt4_194be4b3",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      63,
+      93,
+      281,
+      353
+    ],
+    "bm25_top4_strands": [
+      353,
+      137,
+      439,
+      93
+    ],
+    "ans_strands": [
+      7,
+      61,
+      101,
+      353
+    ],
+    "mindgut_prompt_chars": 21323,
+    "bm25_prompt_chars": 16602,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 110,
+    "question_id": "a9f6b44c",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      181,
+      375,
+      343,
+      5
+    ],
+    "bm25_top4_strands": [
+      343,
+      5,
+      375,
+      181
+    ],
+    "ans_strands": [
+      137,
+      181,
+      375,
+      381
+    ],
+    "mindgut_prompt_chars": 18060,
+    "bm25_prompt_chars": 18060,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 111,
+    "question_id": "d851d5ba",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      145,
+      89,
+      345,
+      141
+    ],
+    "bm25_top4_strands": [
+      145,
+      147,
+      141,
+      149
+    ],
+    "ans_strands": [
+      89,
+      139,
+      339,
+      397
+    ],
+    "mindgut_prompt_chars": 32965,
+    "bm25_prompt_chars": 14331,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 112,
+    "question_id": "5a7937c8",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      249,
+      345,
+      47,
+      341
+    ],
+    "bm25_top4_strands": [
+      341,
+      345,
+      359,
+      249
+    ],
+    "ans_strands": [
+      47,
+      249,
+      341
+    ],
+    "mindgut_prompt_chars": 24472,
+    "bm25_prompt_chars": 22661,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 113,
+    "question_id": "gpt4_ab202e7f",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      291,
+      453,
+      171,
+      451
+    ],
+    "bm25_top4_strands": [
+      453,
+      237,
+      175,
+      41
+    ],
+    "ans_strands": [
+      33,
+      101,
+      279,
+      335,
+      443
+    ],
+    "mindgut_prompt_chars": 18188,
+    "bm25_prompt_chars": 26339,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 114,
+    "question_id": "gpt4_e05b82a6",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      219,
+      49,
+      453,
+      397
+    ],
+    "bm25_top4_strands": [
+      49,
+      453,
+      455,
+      397
+    ],
+    "ans_strands": [
+      49,
+      219,
+      397,
+      453
+    ],
+    "mindgut_prompt_chars": 18957,
+    "bm25_prompt_chars": 17535,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 115,
+    "question_id": "gpt4_731e37d7",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      287,
+      295,
+      297,
+      203
+    ],
+    "bm25_top4_strands": [
+      287,
+      295,
+      297,
+      289
+    ],
+    "ans_strands": [
+      199,
+      209,
+      243,
+      255
+    ],
+    "mindgut_prompt_chars": 16935,
+    "bm25_prompt_chars": 13881,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 116,
+    "question_id": "edced276",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      7,
+      11,
+      193,
+      15
+    ],
+    "bm25_top4_strands": [
+      7,
+      193,
+      11,
+      45
+    ],
+    "ans_strands": [
+      7,
+      193,
+      195
+    ],
+    "mindgut_prompt_chars": 21129,
+    "bm25_prompt_chars": 24886,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 117,
+    "question_id": "10d9b85a",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      317,
+      423,
+      319,
+      343
+    ],
+    "bm25_top4_strands": [
+      155,
+      5,
+      119,
+      319
+    ],
+    "ans_strands": [
+      317,
+      423
+    ],
+    "mindgut_prompt_chars": 27017,
+    "bm25_prompt_chars": 32785,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 118,
+    "question_id": "e3038f8c",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      253,
+      151,
+      87,
+      255
+    ],
+    "bm25_top4_strands": [
+      89,
+      255,
+      283,
+      25
+    ],
+    "ans_strands": [
+      71,
+      85,
+      97,
+      145
+    ],
+    "mindgut_prompt_chars": 24587,
+    "bm25_prompt_chars": 31200,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 119,
+    "question_id": "2b8f3739",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      479,
+      435,
+      381,
+      157
+    ],
+    "bm25_top4_strands": [
+      381,
+      435,
+      485,
+      157
+    ],
+    "ans_strands": [
+      99,
+      431,
+      479
+    ],
+    "mindgut_prompt_chars": 27502,
+    "bm25_prompt_chars": 30796,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 120,
+    "question_id": "1a8a66a6",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      385,
+      13,
+      15,
+      21
+    ],
+    "bm25_top4_strands": [
+      13,
+      315,
+      389,
+      15
+    ],
+    "ans_strands": [
+      13,
+      89,
+      385
+    ],
+    "mindgut_prompt_chars": 14752,
+    "bm25_prompt_chars": 15591,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 121,
+    "question_id": "c2ac3c61",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      497,
+      153,
+      503,
+      495
+    ],
+    "bm25_top4_strands": [
+      497,
+      495,
+      153,
+      163
+    ],
+    "ans_strands": [
+      163,
+      503
+    ],
+    "mindgut_prompt_chars": 31340,
+    "bm25_prompt_chars": 25188,
+    "mindgut_correct": false,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 122,
+    "question_id": "bf659f65",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      31,
+      35,
+      33,
+      473
+    ],
+    "bm25_top4_strands": [
+      31,
+      39,
+      33,
+      165
+    ],
+    "ans_strands": [
+      31,
+      325,
+      467
+    ],
+    "mindgut_prompt_chars": 18964,
+    "bm25_prompt_chars": 18349,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 123,
+    "question_id": "gpt4_372c3eed",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      41,
+      385,
+      69,
+      37
+    ],
+    "bm25_top4_strands": [
+      427,
+      429,
+      1,
+      337
+    ],
+    "ans_strands": [
+      35,
+      241,
+      385
+    ],
+    "mindgut_prompt_chars": 32061,
+    "bm25_prompt_chars": 16217,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 124,
+    "question_id": "gpt4_2f91af09",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      495,
+      183,
+      377,
+      501
+    ],
+    "bm25_top4_strands": [
+      495,
+      59,
+      497,
+      183
+    ],
+    "ans_strands": [
+      59,
+      377,
+      495
+    ],
+    "mindgut_prompt_chars": 31516,
+    "bm25_prompt_chars": 23350,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 125,
+    "question_id": "81507db6",
+    "question_type": "multi-session",
+    "mindgut_top4_strands": [
+      153,
+      313,
+      83,
+      317
+    ],
+    "bm25_top4_strands": [
+      153,
+      133,
+      279,
+      469
+    ],
+    "ans_strands": [
+      153,
+      279,
+      313
+    ],
+    "mindgut_prompt_chars": 23168,
+    "bm25_prompt_chars": 17357,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 132,
+    "question_id": "8a2466db",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      85,
+      239,
+      253,
+      9
+    ],
+    "bm25_top4_strands": [
+      85,
+      249,
+      253,
+      235
+    ],
+    "ans_strands": [
+      85
+    ],
+    "mindgut_prompt_chars": 29481,
+    "bm25_prompt_chars": 27692,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 133,
+    "question_id": "06878be2",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      339,
+      67,
+      175,
+      43
+    ],
+    "bm25_top4_strands": [
+      43,
+      67,
+      387,
+      87
+    ],
+    "ans_strands": [
+      315,
+      323,
+      329
+    ],
+    "mindgut_prompt_chars": 29026,
+    "bm25_prompt_chars": 25914,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 134,
+    "question_id": "75832dbd",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      163,
+      197,
+      185,
+      395
+    ],
+    "bm25_top4_strands": [
+      211,
+      349,
+      45,
+      49
+    ],
+    "ans_strands": [
+      77
+    ],
+    "mindgut_prompt_chars": 39929,
+    "bm25_prompt_chars": 19602,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 135,
+    "question_id": "0edc2aef",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      387,
+      429,
+      431,
+      299
+    ],
+    "bm25_top4_strands": [
+      431,
+      91,
+      387,
+      425
+    ],
+    "ans_strands": [
+      389
+    ],
+    "mindgut_prompt_chars": 15035,
+    "bm25_prompt_chars": 22827,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No"
+  },
+  {
+    "idx": 136,
+    "question_id": "35a27287",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      407,
+      417,
+      253,
+      435
+    ],
+    "bm25_top4_strands": [
+      407,
+      417,
+      411,
+      457
+    ],
+    "ans_strands": [
+      407,
+      409,
+      417
+    ],
+    "mindgut_prompt_chars": 31708,
+    "bm25_prompt_chars": 26714,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 137,
+    "question_id": "32260d93",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      403,
+      415,
+      373,
+      325
+    ],
+    "bm25_top4_strands": [
+      373,
+      263,
+      401,
+      245
+    ],
+    "ans_strands": [
+      411
+    ],
+    "mindgut_prompt_chars": 31986,
+    "bm25_prompt_chars": 23325,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 138,
+    "question_id": "195a1a1b",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      243,
+      463,
+      423,
+      245
+    ],
+    "bm25_top4_strands": [
+      499,
+      159,
+      291,
+      247
+    ],
+    "ans_strands": [
+      503
+    ],
+    "mindgut_prompt_chars": 24169,
+    "bm25_prompt_chars": 22768,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 139,
+    "question_id": "afdc33df",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      75,
+      79,
+      393,
+      71
+    ],
+    "bm25_top4_strands": [
+      75,
+      79,
+      393,
+      71
+    ],
+    "ans_strands": [
+      75,
+      77,
+      79
+    ],
+    "mindgut_prompt_chars": 29431,
+    "bm25_prompt_chars": 29431,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 140,
+    "question_id": "caf03d32",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      477,
+      481,
+      475,
+      375
+    ],
+    "bm25_top4_strands": [
+      475,
+      481,
+      477,
+      145
+    ],
+    "ans_strands": [
+      475,
+      477
+    ],
+    "mindgut_prompt_chars": 14940,
+    "bm25_prompt_chars": 18586,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 141,
+    "question_id": "54026fce",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      255,
+      247,
+      231,
+      249
+    ],
+    "bm25_top4_strands": [
+      249,
+      245,
+      33,
+      27
+    ],
+    "ans_strands": [
+      245
+    ],
+    "mindgut_prompt_chars": 22191,
+    "bm25_prompt_chars": 20048,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 142,
+    "question_id": "06f04340",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      323,
+      205,
+      327,
+      53
+    ],
+    "bm25_top4_strands": [
+      205,
+      321,
+      331,
+      323
+    ],
+    "ans_strands": [
+      141
+    ],
+    "mindgut_prompt_chars": 25234,
+    "bm25_prompt_chars": 21478,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 143,
+    "question_id": "6b7dfb22",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      97,
+      95,
+      1,
+      93
+    ],
+    "bm25_top4_strands": [
+      1,
+      49,
+      37,
+      17
+    ],
+    "ans_strands": [
+      97
+    ],
+    "mindgut_prompt_chars": 19370,
+    "bm25_prompt_chars": 24313,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 144,
+    "question_id": "1a1907b4",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      139,
+      61,
+      341,
+      285
+    ],
+    "bm25_top4_strands": [
+      341,
+      57,
+      229,
+      227
+    ],
+    "ans_strands": [
+      61
+    ],
+    "mindgut_prompt_chars": 25349,
+    "bm25_prompt_chars": 23488,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 145,
+    "question_id": "09d032c9",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      93,
+      91,
+      327,
+      33
+    ],
+    "bm25_top4_strands": [
+      93,
+      327,
+      131,
+      61
+    ],
+    "ans_strands": [
+      293
+    ],
+    "mindgut_prompt_chars": 19491,
+    "bm25_prompt_chars": 23024,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No"
+  },
+  {
+    "idx": 146,
+    "question_id": "38146c39",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      371,
+      367,
+      519,
+      287
+    ],
+    "bm25_top4_strands": [
+      363,
+      329,
+      221,
+      15
+    ],
+    "ans_strands": [
+      363
+    ],
+    "mindgut_prompt_chars": 24398,
+    "bm25_prompt_chars": 21712,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 147,
+    "question_id": "d24813b1",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      89,
+      79,
+      127,
+      87
+    ],
+    "bm25_top4_strands": [
+      87,
+      439,
+      373,
+      447
+    ],
+    "ans_strands": [
+      403
+    ],
+    "mindgut_prompt_chars": 16664,
+    "bm25_prompt_chars": 20723,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 148,
+    "question_id": "57f827a0",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      81,
+      335,
+      83,
+      91
+    ],
+    "bm25_top4_strands": [
+      81,
+      83,
+      335,
+      451
+    ],
+    "ans_strands": [
+      335
+    ],
+    "mindgut_prompt_chars": 17144,
+    "bm25_prompt_chars": 18135,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 149,
+    "question_id": "95228167",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      269,
+      267,
+      235,
+      275
+    ],
+    "bm25_top4_strands": [
+      385,
+      319,
+      235,
+      377
+    ],
+    "ans_strands": [
+      267
+    ],
+    "mindgut_prompt_chars": 23243,
+    "bm25_prompt_chars": 26273,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 150,
+    "question_id": "505af2f5",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      79,
+      191,
+      233,
+      107
+    ],
+    "bm25_top4_strands": [
+      107,
+      231,
+      79,
+      109
+    ],
+    "ans_strands": [
+      79
+    ],
+    "mindgut_prompt_chars": 24146,
+    "bm25_prompt_chars": 22448,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 151,
+    "question_id": "75f70248",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      281,
+      217,
+      289,
+      5
+    ],
+    "bm25_top4_strands": [
+      281,
+      125,
+      179,
+      27
+    ],
+    "ans_strands": [
+      281
+    ],
+    "mindgut_prompt_chars": 26958,
+    "bm25_prompt_chars": 22506,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 152,
+    "question_id": "d6233ab6",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      113,
+      59,
+      7,
+      117
+    ],
+    "bm25_top4_strands": [
+      163,
+      165,
+      59,
+      249
+    ],
+    "ans_strands": [
+      113,
+      117
+    ],
+    "mindgut_prompt_chars": 20842,
+    "bm25_prompt_chars": 21550,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 153,
+    "question_id": "1da05512",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      407,
+      379,
+      377,
+      405
+    ],
+    "bm25_top4_strands": [
+      377,
+      381,
+      383,
+      385
+    ],
+    "ans_strands": [
+      375,
+      379
+    ],
+    "mindgut_prompt_chars": 21854,
+    "bm25_prompt_chars": 20117,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 154,
+    "question_id": "fca70973",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      329,
+      429,
+      405,
+      333
+    ],
+    "bm25_top4_strands": [
+      329,
+      405,
+      429,
+      249
+    ],
+    "ans_strands": [
+      429
+    ],
+    "mindgut_prompt_chars": 15597,
+    "bm25_prompt_chars": 14802,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 155,
+    "question_id": "b6025781",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      191,
+      239,
+      185,
+      111
+    ],
+    "bm25_top4_strands": [
+      189,
+      191,
+      239,
+      185
+    ],
+    "ans_strands": [
+      185
+    ],
+    "mindgut_prompt_chars": 20562,
+    "bm25_prompt_chars": 14062,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 156,
+    "question_id": "a89d7624",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      361,
+      339,
+      167,
+      373
+    ],
+    "bm25_top4_strands": [
+      339,
+      381,
+      373,
+      241
+    ],
+    "ans_strands": [
+      339,
+      341
+    ],
+    "mindgut_prompt_chars": 26806,
+    "bm25_prompt_chars": 24968,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 157,
+    "question_id": "b0479f84",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      115,
+      383,
+      243,
+      295
+    ],
+    "bm25_top4_strands": [
+      383,
+      115,
+      145,
+      385
+    ],
+    "ans_strands": [
+      383
+    ],
+    "mindgut_prompt_chars": 23973,
+    "bm25_prompt_chars": 21407,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 158,
+    "question_id": "1d4e3b97",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      417,
+      411,
+      127,
+      413
+    ],
+    "bm25_top4_strands": [
+      127,
+      411,
+      405,
+      123
+    ],
+    "ans_strands": [
+      413,
+      415
+    ],
+    "mindgut_prompt_chars": 19984,
+    "bm25_prompt_chars": 23664,
+    "mindgut_correct": true,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 159,
+    "question_id": "07b6f563",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      393,
+      273,
+      389,
+      125
+    ],
+    "bm25_top4_strands": [
+      121,
+      389,
+      285,
+      95
+    ],
+    "ans_strands": [
+      387,
+      389
+    ],
+    "mindgut_prompt_chars": 25889,
+    "bm25_prompt_chars": 21763,
+    "mindgut_correct": true,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "Yes.",
+    "bm25_judge_raw": "Yes."
+  },
+  {
+    "idx": 160,
+    "question_id": "1c0ddc50",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      113,
+      139,
+      165,
+      117
+    ],
+    "bm25_top4_strands": [
+      113,
+      139,
+      133,
+      137
+    ],
+    "ans_strands": [
+      345,
+      349
+    ],
+    "mindgut_prompt_chars": 25925,
+    "bm25_prompt_chars": 20693,
+    "mindgut_correct": false,
+    "bm25_correct": false,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "No."
+  },
+  {
+    "idx": 161,
+    "question_id": "0a34ad58",
+    "question_type": "single-session-preference",
+    "mindgut_top4_strands": [
+      141,
+      143,
+      137,
+      145
+    ],
+    "bm25_top4_strands": [
+      135,
+      151,
+      137,
+      171
+    ],
+    "ans_strands": [
+      135,
+      139
+    ],
+    "mindgut_prompt_chars": 16614,
+    "bm25_prompt_chars": 22966,
+    "mindgut_correct": false,
+    "bm25_correct": true,
+    "mindgut_judge_raw": "No.",
+    "bm25_judge_raw": "Yes."
+  }
+]
