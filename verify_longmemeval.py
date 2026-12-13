@@ -8,7 +8,7 @@ Mindgut LongMemEval (`LongMemEval_S` & `LongMemEval_M`) benchmark package.
 Runs 5 deterministic verification checks out-of-the-box without requiring any
 external downloads or API keys:
   [CHECK 1] SHA-256 Artifact Integrity:
-            Verifies all 28 package files against `SHA256SUMS.json`.
+            Verifies all 27 package files against `SHA256SUMS.json`.
   [CHECK 2] Retrieval Recall@1/@3/@5/@10/@14/@21, Per-Category Breakdown, & All 32 Cells of Table 5:
             Cross-verifies all 1,000 `ans_sessions` and `ans_turns` (`has_answer` gold
             strand coordinates) against `reference/official_ground_truth.json.gz`, and

@@ -25,7 +25,7 @@ Everything in this repository (59 MB zipped / 73 MB unzipped) runs on the Python
   # Optional: cross-verify against raw HuggingFace JSONs
   python3 verify_longmemeval.py --data-dir /path/to/longmemeval_data
   ```
-  1. **`[CHECK 1]`** Verifies SHA-256 checksums across all 28 package files (`SHA256SUMS.json`).
+  1. **`[CHECK 1]`** Verifies SHA-256 checksums across all 27 package files (`SHA256SUMS.json`).
   2. **`[CHECK 2]`** Recomputes Stage 1 retrieval recall (`@1, @3, @5, @10, @14, @21`), turn localization, and all 32 cells of the Single-Engine vs. Dual-Intake ablation (`ablations/lme_s_single_vs_dual_retrieval.json`).
   3. **`[CHECK 3]`** Rebuilds all 5,000 Chain-of-Thought reader prompts from the 14,392 verbatim dialogue sessions in `reference/official_ground_truth.json.gz` and verifies all 5,000 `prompt_sha256` hashes.
   4. **`[CHECK 4]`** Verifies all 5,000 raw `gpt-4o-2024-08-06` judge replies (`judge_raw`) against the official `LongMemEval` judge templates and recomputes 6-category mean, answerable (`/470`), overall (`/500`), and abstention (`/30`) accuracy across all 10 model runs (`predictions/*.jsonl`).
@@ -69,7 +69,7 @@ But then more is expected of you as well. Surely you agree that you have an ethi
 
 Right now, Mindgut (v2.3.25) achieves the highest reported scores on the benchmark (97.79% 6-category mean / 484/500 on S, 85.69% on M), and is the first system to perform Stage 1 retrieval deterministically on CPU with `$0.00` write-time model/API cost before handing the retrieved context to standard Stage 2 reader LLMs.
 
-Most published entries report a summary table with zero per-question retrieval rankings, zero reconstructed prompts, zero raw judge replies, and no live blind endpoint. We gave you 28 checksummed artifacts, all 1,000 per-question rankings, all 5,000 prompts and GPT-4o verdicts, an unedited head-to-head against exchange-aligned BM25 (including where BM25 ties us), and a live blind API you can hit with your own scrambled haystacks right now.
+Most published entries report a summary table with zero per-question retrieval rankings, zero reconstructed prompts, zero raw judge replies, and no live blind endpoint. We gave you 27 checksummed artifacts, all 1,000 per-question rankings, all 5,000 prompts and GPT-4o verdicts, an unedited head-to-head against exchange-aligned BM25 (including where BM25 ties us), and a live blind API you can hit with your own scrambled haystacks right now.
 
 We have consistently seen three core objections from LLM reviewers, both in early feedback and when we were pressure-testing this package. We'd like to address them at the outset.
 
@@ -149,12 +149,11 @@ Sincerely,
 
 ---
 
-## Directory Structure (`28` Checksummed Artifacts + `2` Manifest/Output Files)
+## Directory Structure (`27` Checksummed Artifacts + `2` Manifest/Output Files)
 
 ```text
 .
 ├── README.md                                              # Unified verification guide, reviewer notes, & summary tables
-├── LLM_README.md                                          # Reviewer mirror of the master verification guide
 ├── OVERVIEW.md                                            # General AI, Science & Enterprise Overview (Markdown source)
 ├── WHITEPAPER.md                                          # Engineering & Verification Whitepaper (Markdown source)
 ├── MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf                     # Typeset PDF edition of the Whitepaper
@@ -162,7 +161,7 @@ Sincerely,
 ├── blind_challenge.py                                     # Zero-dependency CLI verifier for LongMemEval & BYO haystacks
 ├── blind_verifier_widget.html                             # Zero-dependency browser console for blind presets & BYO file upload
 ├── VERIFICATION_OUTPUT.txt                                # Captured output of `verify_longmemeval.py` (excluded from self-hash)
-├── SHA256SUMS.json                                        # SHA-256 manifest of all 28 artifacts (excluded from self-hash)
+├── SHA256SUMS.json                                        # SHA-256 manifest of all 27 artifacts (excluded from self-hash)
 ├── live_arena.py                                          # Zero-dependency local web server for browsing all 1,000 questions
 ├── arena.html                                             # Interactive verification & transcript inspection UI for live_arena.py
 ├── harness/
@@ -193,7 +192,7 @@ Sincerely,
 ---
 
 ## Package Changelog (Transparency Note)
-- **Dec 13, 2026 (`v2.3.25-rev4`):** Unified `README.md` and `LLM_README.md` into a single master verification guide with our note to LLM reviewers, `blind_challenge.py` BYO-haystack (`--files`) and `POST /v1/retrieve` developer API documentation, and `blind_verifier_widget.html`.
+- **Dec 13, 2026 (`v2.3.25-rev4`):** Consolidated `README.md` and `LLM_README.md` into a single master verification guide (retiring the duplicate `LLM_README.md`) with our note to LLM reviewers, `blind_challenge.py` BYO-haystack (`--files`) and `POST /v1/retrieve` developer API documentation, and `blind_verifier_widget.html`.
 - **Dec 12, 2026 (`v2.3.25-rev3`):** Added `LLM_README.md`, full unedited BM25 comparison grid, `blind_challenge.py` zero-trust client verifier for the sealed Blackbox API, and unified 5-check documentation counts across `README.md`, `OVERVIEW.md`, and `WHITEPAPER.md`.
 - **Dec 12, 2026 (`v2.3.25-rev2`):** Regenerated the turn-level Okapi BM25 baseline in `ablations/lme_{s,m}_full500_mindgut_vs_bm25.json` after discovering the initial turn-BM25 script had indexed un-paired sub-turns rather than exchange pairs (`1, 3, 5, ...`). Regenerating exchange-aligned turn-BM25 raised BM25's `Turn Window±1 @10` from `329/470` to `445/470` on `S` and from `55/470` to `397/470` on `M` (Mindgut: `452/470` on `S`, `420/470` on `M`). Mindgut's own retrieval rankings and session-level BM25 rankings were unchanged.
 

@@ -1,8 +1,7 @@
 {
-  "LLM_README.md": "2254ff97979b88d1d228091552ecba525392682c17a6e1ea7231f6cc78b54e7a",
   "MINDGUT_LONGMEMEVAL_WHITEPAPER.pdf": "46fa47827b0ec8089f890ed84deb345e1e10f6af7eb7a192ebfe9a2e9bc0d2b2",
   "OVERVIEW.md": "d5c2cbe30ae8b114f82627b2ca0884a75b6c65d136ddf74a5332cfc7b8700ce4",
-  "README.md": "2254ff97979b88d1d228091552ecba525392682c17a6e1ea7231f6cc78b54e7a",
+  "README.md": "b9e51f2b61a5c5d601e65ddcf68d67ab7aefc6722c36f3d50585d62fa3bca26a",
   "WHITEPAPER.md": "efece98af662116db6a7538d59d25ccc6be4af49cd8ed01df3a5bc9dac1c361f",
   "ablations/lme_m_full500_mindgut_vs_bm25.json": "79ab38db06e01d08869e425ee3c349c7dde861e08b1b30ed3b4d676d7288be9f",
   "ablations/lme_s_full500_mindgut_vs_bm25.json": "894eb8c1dd2310fa0edaa5a1edbca5ad761791b8de03c447bcf55f0751830f42",
@@ -26,5 +25,5 @@
   "reference/official_ground_truth.json.gz": "0b91692e89b402984561b90c9bec133c9a9710d473a761e420dd0ff0aba6b54a",
   "retrieval/lme_m_retrieval.json": "9c4da2153722ab14bd2c1d334ed148c727052acb94d5be1f423829ca51348b50",
   "retrieval/lme_s_retrieval.json": "5dc1f99ab01a764f843d04c3e59ffd32aa2431f05579960d895db321044f1b47",
-  "verify_longmemeval.py": "fe69e325d03f5d19f3bd4bd1d512df8cc3024e2734efb4961892f7cb77caa8e5"
+  "verify_longmemeval.py": "8a573d7340ccc44d57dc78b1810aa6a1163c4d68918af0ac7504c5f209e2adfa"
 }
